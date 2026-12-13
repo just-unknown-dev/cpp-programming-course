@@ -1,0 +1,7 @@
+# Build output, if you compile inside an episode folder
+a.out
+*.o
+*.ii
+*.s
+build/
+__pycache__/

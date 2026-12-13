@@ -1,0 +1,40 @@
+# C++ Programming Course - Beginner to Advanced · the code
+
+The programs, practice problems and saved runs behind **C++ Programming Course - Beginner to Advanced**, a course on the Just Known YouTube channel for students and interview prep: from a first program through memory and pointers, classes, templates and the standard library, data structures, algorithms and interview patterns, to advanced C++. Modern C++23 (with C++26 features shown as previews), every program compiled and run with both GCC and Clang.
+
+Every command and output in the videos comes from a real run of this code in one pinned Docker image: each episode's runs are saved next to its code as `output_*.txt`.
+
+## The episodes
+
+### Act I · First Steps
+
+| Episode | Code |
+|---|---|
+| CPP01 · What Is C++? Your First Program | [`cpp01-what-is-cpp/`](cpp01-what-is-cpp/) |
+
+The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
+
+## Running it
+
+Everything runs in one Docker image, so you don't need a compiler installed.
+
+1. Install **Docker** (Docker Desktop on Windows and macOS).
+2. Build the course image once, from this folder:
+   ```
+   docker build -t justknown/cpp-course:1 toolchain
+   ```
+   It's GCC 16.2.0 with libstdc++ (the official `gcc` image, pinned by digest) plus Clang 23.1 with libc++, CMake, Ninja, gdb, lldb and GoogleTest: see [`toolchain/README.md`](toolchain/README.md).
+3. Open a shell in the folder with your code:
+   ```
+   docker run --rm -it -v "$PWD:/work" justknown/cpp-course:1
+   ```
+   and build as in the videos: `g++ -std=c++23 -Wall -o hello hello.cpp`, then `./hello`.
+
+On Windows, in Git Bash put `MSYS_NO_PATHCONV=1` in front of the command and use `"$(pwd -W)"` instead of `"$PWD"`; in PowerShell use `"${PWD}:/work"`.
+
+No Docker? [Compiler Explorer](https://godbolt.org) runs any single-file example in the browser: pick x86-64 gcc 16.2 or clang 23.1, add `-std=c++23` to the options, and tick "Execute the code" in the compiler's Output menu.
+
+## Notes
+
+- The saved runs are the originals, from one laptop (Intel Core i7-13700HX, Docker Desktop); each episode's `code/TOOLCHAIN.txt` lists the exact compiler versions. Executable sizes change with compiler versions, and timings change on every run and every machine.
+- `make_cppNN_data.py` in each episode turned the saved runs into the video's data file. It isn't needed to run the examples and won't run outside the video project.

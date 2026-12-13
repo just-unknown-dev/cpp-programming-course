@@ -1,0 +1,44 @@
+
+== versions
+g++ (GCC) 16.2.0
+Debian clang version 23.1.8 (++20261201073837+07d1eed783f3-1~exp1~20261201193948.103)
+cmake version 3.31.6
+ninja 1.12.1
+GNU gdb (Debian 16.3-1) 16.3
+lldb version 23.1.8
+clang-23 1:23.1.8~++20261201073837+07d1eed783f3-1~exp1~20261201193948.103
+cmake 3.31.6-2
+gdb 16.3-1
+libc++-23-dev 1:23.1.8~++20261201073837+07d1eed783f3-1~exp1~20261201193948.103
+libgtest-dev 1.16.0-1
+ninja-build 1.12.1-1
+
+== scores.cpp and bytes.cpp with g++
+total = 253
+24 bytes
+
+== scores.cpp and bytes.cpp with clang++ -stdlib=libc++
+total = 253
+24 bytes
+
+== gdb: watch total in sum() (every change: total, x), then sizeof(scores) in main
+total changed: total = 90, x = 90
+total changed: total = 165, x = 75
+total changed: total = 253, x = 88
+$1 = 24
+
+== AddressSanitizer (g++): reading one past the end
+==90==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6de04dde001c at pc 0x000000401363 bp 0x7ffd5670cc90 sp 0x7ffd5670cc88
+
+== LeakSanitizer (clang++): a new[] never deleted
+==95==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 400 byte(s) in 1 object(s) allocated from:
+
+== UBSan (clang++): signed overflow
+overflow.cpp:6:17: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+
+== ThreadSanitizer (g++): two threads, one counter
+WARNING: ThreadSanitizer: data race (pid=109)
+
+== CMake + Ninja + GoogleTest (g++)
+[  PASSED  ] 2 tests.
