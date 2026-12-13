@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -O0 -o ub ub.cpp
+$ ./ub
+true
+$ g++ -std=c++23 -Wall -O2 -o ub ub.cpp
+$ ./ub
+true

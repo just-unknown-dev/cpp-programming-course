@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o memory memory.cpp
+$ ./memory
+age   0x7ffc3772a7ac  size 4
+price 0x7ffc3772a7a0  size 8
+grade 0x7ffc3772a79f  size 1
+$ ./memory
+age   0x7ffd9a5d9b3c  size 4
+price 0x7ffd9a5d9b30  size 8
+grade 0x7ffd9a5d9b2f  size 1

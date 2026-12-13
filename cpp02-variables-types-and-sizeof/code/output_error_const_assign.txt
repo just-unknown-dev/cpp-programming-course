@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o const_assign errors/const_assign.cpp
+errors/const_assign.cpp: In function 'int main()':
+errors/const_assign.cpp:5:15: error: assignment of read-only variable 'max_score'
+    5 |     max_score = 101;
+      |     ~~~~~~~~~~^~~~~

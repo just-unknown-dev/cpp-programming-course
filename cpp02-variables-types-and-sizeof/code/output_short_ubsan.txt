@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -fsanitize=undefined \
+    -o overflow overflow.cpp
+$ ./overflow
+overflow.cpp:5:19: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+-2147483648

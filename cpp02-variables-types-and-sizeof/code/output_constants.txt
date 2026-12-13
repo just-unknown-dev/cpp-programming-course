@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o constants constants.cpp
+$ ./constants
+100 86400

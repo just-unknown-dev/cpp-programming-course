@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -Wall -g -o memory memory.cpp
+$ gdb -q -batch -x peek.gdb ./memory
+Breakpoint 1 at 0x404566: file memory.cpp, line 7.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at memory.cpp:7
+7	    std::println("age   {}  size {}", static_cast<void*>(&age), sizeof(age));
+0x7fffffffe93c:	0x15	0x00	0x00	0x00
+0x7fffffffe930:	0x7b	0x14	0xae	0x47	0xe1	0xfa	0x23	0x40
+0x7fffffffe92f:	0x41

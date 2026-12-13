@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o constexpr_runtime errors/constexpr_runtime.cpp
+errors/constexpr_runtime.cpp: In function 'int main()':
+errors/constexpr_runtime.cpp:5:27: error: the value of 'players' is not usable in a constant expression
+    5 |     constexpr int seats = players * 10;
+      |                           ^~~~~~~
+errors/constexpr_runtime.cpp:4:9: note: 'int players' is not const
+    4 |     int players = 4;
+      |         ^~~~~~~

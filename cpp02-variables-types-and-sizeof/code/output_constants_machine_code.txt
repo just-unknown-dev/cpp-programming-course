@@ -1,0 +1,22 @@
+$ objdump -d -C -M intel --no-addresses --disassemble=main constants | sed -n "/<main>:/,/^$/p"
+<main>:
+	55                   	push   rbp
+	48 89 e5             	mov    rbp,rsp
+	48 83 ec 20          	sub    rsp,0x20
+	c7 45 ec 64 00 00 00 	mov    DWORD PTR [rbp-0x14],0x64
+	c7 45 e8 80 51 01 00 	mov    DWORD PTR [rbp-0x18],0x15180
+	48 c7 45 f0 05 00 00 	mov    QWORD PTR [rbp-0x10],0x5
+	00 
+	48 c7 45 f8 6a c3 41 	mov    QWORD PTR [rbp-0x8],0x41c36a
+	00 
+	48 8d 4d e8          	lea    rcx,[rbp-0x18]
+	48 8d 55 ec          	lea    rdx,[rbp-0x14]
+	48 8b 75 f0          	mov    rsi,QWORD PTR [rbp-0x10]
+	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+	48 89 f7             	mov    rdi,rsi
+	48 89 c6             	mov    rsi,rax
+	e8 00 36 00 00       	call   <void std::println<int const&, int const&>(std::basic_format_string<char, std::type_identity<int const&>::type, std::type_identity<int const&>::type>, int const&, int const&)>
+	b8 00 00 00 00       	mov    eax,0x0
+	c9                   	leave
+	c3                   	ret
+

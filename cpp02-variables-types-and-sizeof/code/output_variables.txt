@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o variables variables.cpp
+$ ./variables
+21 9.99 A true 8000000000

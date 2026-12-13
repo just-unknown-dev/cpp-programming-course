@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o midpoint midpoint.cpp
+$ ./midpoint
+-97483648
+2050000000
+2050000000

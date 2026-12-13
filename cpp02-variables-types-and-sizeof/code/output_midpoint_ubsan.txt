@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -fsanitize=undefined -o midpoint midpoint.cpp
+$ ./midpoint
+midpoint.cpp:6:29: runtime error: signed integer overflow: 2000000000 + 2100000000 cannot be represented in type 'int'
+-97483648
+2050000000
+2050000000

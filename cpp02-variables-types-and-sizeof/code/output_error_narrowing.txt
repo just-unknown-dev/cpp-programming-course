@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o narrowing errors/narrowing.cpp
+errors/narrowing.cpp: In function 'int main()':
+errors/narrowing.cpp:4:11: error: narrowing conversion of '3.7000000000000002e+0' from 'double' to 'int' [-Wnarrowing]
+    4 |     int b{3.7};
+      |           ^~~

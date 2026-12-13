@@ -1,0 +1,6 @@
+$ clang++ -std=c++23 -O0 -o ub ub.cpp
+$ ./ub
+false
+$ clang++ -std=c++23 -O2 -o ub ub.cpp
+$ ./ub
+true

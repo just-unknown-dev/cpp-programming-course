@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o swap swap.cpp
+$ ./swap
+a = 7, b = 3
+a = 3, b = 7

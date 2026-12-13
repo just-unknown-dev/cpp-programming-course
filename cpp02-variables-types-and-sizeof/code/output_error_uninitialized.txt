@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o uninitialized errors/uninitialized.cpp
+errors/uninitialized.cpp: In function 'int main()':
+errors/uninitialized.cpp:5:23: warning: 'score' is used uninitialized [-Wuninitialized]
+    5 |     int total = score + 10;
+      |                 ~~~~~~^~~~
+errors/uninitialized.cpp:4:9: note: 'score' was declared here
+    4 |     int score;
+      |         ^~~~~

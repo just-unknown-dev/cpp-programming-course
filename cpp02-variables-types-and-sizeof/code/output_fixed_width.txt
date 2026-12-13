@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o fixed_width fixed_width.cpp
+$ ./fixed_width
+int32_t 4
+int64_t 8
+uint8_t 1

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o swap_wrong swap_wrong.cpp
+$ ./swap_wrong
+a = 7, b = 7

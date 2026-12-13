@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o truncate truncate.cpp
+$ ./truncate
+3
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o truncate truncate.cpp
+truncate.cpp:4:13: warning: implicit conversion from 'double' to 'int' changes value from 3.7 to 3 [-Wliteral-conversion]
+    4 |     int a = 3.7;
+      |         ~   ^~~
+1 warning generated.

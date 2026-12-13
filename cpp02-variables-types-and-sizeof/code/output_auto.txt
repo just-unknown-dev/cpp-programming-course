@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o auto auto.cpp
+$ ./auto
+4 8 8 1 1
