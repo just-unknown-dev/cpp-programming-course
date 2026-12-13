@@ -4,6 +4,8 @@ Episode 1 of *C++ Programming Course - Beginner to Advanced*. What a program is,
 
 The code, its saved runs and how to reproduce them are in [`code/`](code/): start with [`code/README.md`](code/README.md).
 
+The course playlist: https://www.youtube.com/playlist?list=PLN5YJ94dOh-s
+
 ## Problem time
 
 ### 1 · Predict the output

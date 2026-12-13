@@ -2,6 +2,8 @@
 
 The programs, practice problems and saved runs behind **C++ Programming Course - Beginner to Advanced**, a course on the Just Known YouTube channel for students and interview prep: from a first program through memory and pointers, classes, templates and the standard library, data structures, algorithms and interview patterns, to advanced C++. Modern C++23 (with C++26 features shown as previews), every program compiled and run with both GCC and Clang.
 
+The playlist: https://www.youtube.com/playlist?list=PLN5YJ94dOh-s
+
 Every command and output in the videos comes from a real run of this code in one pinned Docker image: each episode's runs are saved next to its code as `output_*.txt`.
 
 ## The episodes
