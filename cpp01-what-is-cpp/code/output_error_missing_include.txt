@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o hello errors/missing_include.cpp
+errors/missing_include.cpp: In function 'int main()':
+errors/missing_include.cpp:2:10: error: 'println' is not a member of 'std'
+    2 |     std::println("Hello, world!");
+      |          ^~~~~~~
+errors/missing_include.cpp:1:1: note: 'std::println' is defined in header '<print>'; this is probably fixable by adding '#include <print>'
+  +++ |+#include <print>
+    1 | int main() {

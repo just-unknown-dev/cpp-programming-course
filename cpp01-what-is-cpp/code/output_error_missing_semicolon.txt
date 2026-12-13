@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o hello errors/missing_semicolon.cpp
+errors/missing_semicolon.cpp: In function 'int main()':
+errors/missing_semicolon.cpp:4:34: error: expected ';' before '}' token
+    4 |     std::println("Hello, world!")
+      |                                  ^
+      |                                  ;
+    5 | }
+      | ~                                 

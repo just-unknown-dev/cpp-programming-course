@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o name_card name_card.cpp
+$ ./name_card
++----------------------+
+|  Ana                 |
+|  C++ student         |
+|  Episode 1 of 52     |
++----------------------+

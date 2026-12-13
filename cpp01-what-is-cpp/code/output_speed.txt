@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -O2 -o primes speed/primes.cpp
+$ time ./primes
+148933 primes below 2,000,000
+
+real	0m0.245s
+user	0m0.243s
+sys	0m0.000s
+$ time python3 speed/primes.py
+148933 primes below 2,000,000
+
+real	0m12.646s
+user	0m12.634s
+sys	0m0.004s

@@ -1,0 +1,2 @@
+$ g++ -std=c++23 -H -fsyntax-only hello.cpp 2>&1 | awk '/^\./ {print $2}' | sort -u | wc -l
+235

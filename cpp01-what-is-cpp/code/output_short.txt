@@ -1,0 +1,7 @@
+$ wc -l hello.cpp
+5 hello.cpp
+$ g++ -std=c++23 -E hello.cpp | wc -l
+67225
+$ clang++ -std=c++23 -stdlib=libc++ \
+    -E hello.cpp | wc -l
+44510

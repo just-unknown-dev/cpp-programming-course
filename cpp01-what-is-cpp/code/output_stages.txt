@@ -1,0 +1,19 @@
+$ wc -l hello.cpp
+5 hello.cpp
+$ g++ -std=c++23 -Wall -save-temps -o hello hello.cpp
+$ wc -l hello.ii hello.s
+  67225 hello.ii
+  40650 hello.s
+ 107875 total
+$ ls -l hello.cpp hello.ii hello.s hello.o hello
+-rwxr-xr-x 1 root root  246744 Dec 13 13:03 hello
+-rwxr-xr-x 1 root root      68 Dec 13 13:03 hello.cpp
+-rw-r--r-- 1 root root 1773953 Dec 13 13:03 hello.ii
+-rw-r--r-- 1 root root  471104 Dec 13 13:03 hello.o
+-rw-r--r-- 1 root root 1147127 Dec 13 13:03 hello.s
+$ file hello
+hello: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, not stripped
+$ g++ -std=c++23 -E -P hello.cpp | grep -c .
+47900
+$ clang++ -std=c++23 -stdlib=libc++ -E hello.cpp | wc -l
+44510

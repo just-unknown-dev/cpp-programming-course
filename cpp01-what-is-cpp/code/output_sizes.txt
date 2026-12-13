@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o empty empty.cpp
+$ g++ -std=c++23 -Wall -o hello_cout hello_cout.cpp
+$ g++ -std=c++23 -Wall -o hello hello.cpp
+$ ls -l empty hello_cout hello
+-rwxr-xr-x 1 root root  15504 Dec 13 13:03 empty
+-rwxr-xr-x 1 root root 246744 Dec 13 13:03 hello
+-rwxr-xr-x 1 root root  15856 Dec 13 13:03 hello_cout

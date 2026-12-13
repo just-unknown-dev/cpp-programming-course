@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o hello errors/misspelled_main.cpp
+errors/misspelled_main.cpp: In function 'int mian()':
+errors/misspelled_main.cpp:5:1: warning: no return statement in function returning non-void [-Wreturn-type]
+    5 | }
+      | ^
+/usr/bin/ld: /lib/x86_64-linux-gnu/crt1.o: in function `_start':
+(.text+0x17): undefined reference to `main'
+collect2: error: ld returned 1 exit status

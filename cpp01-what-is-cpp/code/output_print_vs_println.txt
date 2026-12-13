@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o print_vs_println print_vs_println.cpp
+$ ./print_vs_println
+Hello, world!
+Bye.

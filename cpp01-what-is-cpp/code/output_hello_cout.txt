@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o hello_cout hello_cout.cpp
+$ ./hello_cout
+Hello, world!

@@ -1,0 +1,3 @@
+$ head -c 4 hello | od -A n -t x1 -c
+  7f  45  4c  46
+ 177   E   L   F

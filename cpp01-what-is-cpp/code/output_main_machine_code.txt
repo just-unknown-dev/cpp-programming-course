@@ -1,0 +1,18 @@
+$ objdump -d -C -M intel --no-addresses --disassemble=main hello | sed -n "/<main>:/,/^$/p"
+<main>:
+	55                   	push   rbp
+	48 89 e5             	mov    rbp,rsp
+	48 83 ec 10          	sub    rsp,0x10
+	48 c7 45 f0 0d 00 00 	mov    QWORD PTR [rbp-0x10],0xd
+	00 
+	48 c7 45 f8 6a c3 41 	mov    QWORD PTR [rbp-0x8],0x41c36a
+	00 
+	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+	48 89 d7             	mov    rdi,rdx
+	48 89 c6             	mov    rsi,rax
+	e8 f8 2e 00 00       	call   <void std::println<>(std::basic_format_string<char>)>
+	b8 00 00 00 00       	mov    eax,0x0
+	c9                   	leave
+	c3                   	ret
+

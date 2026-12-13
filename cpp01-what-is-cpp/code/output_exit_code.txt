@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o exit_code exit_code.cpp
+$ ./exit_code
+Something went wrong.
+$ echo $?
+3
+$ ./hello
+Hello, world!
+$ echo $?
+0

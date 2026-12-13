@@ -1,0 +1,3 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o hello-clang hello.cpp
+$ ./hello-clang
+Hello, world!
