@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o incr incr.cpp
+$ ./incr
+a = 5, i = 6
+b = 6, j = 6

@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o hms_first hms_first.cpp
+$ ./hms_first
+3725
+01:62:05

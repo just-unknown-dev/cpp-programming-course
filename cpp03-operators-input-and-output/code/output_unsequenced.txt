@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -Wall -o unsequenced unsequenced.cpp
+unsequenced.cpp: In function 'int main()':
+unsequenced.cpp:5:14: warning: operation on 'i' may be undefined [-Wsequence-point]
+    5 |     int n = i++ + ++i;
+      |             ~^~
+$ ./unsequenced
+12
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o unsequenced unsequenced.cpp
+unsequenced.cpp:5:14: warning: multiple unsequenced modifications to 'i' [-Wunsequenced]
+    5 |     int n = i++ + ++i;
+      |              ^    ~~
+1 warning generated.
+$ ./unsequenced
+12

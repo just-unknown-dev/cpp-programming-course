@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o arith arith.cpp
+$ ./arith
+22 12 85
+3 2
+2
+3.4

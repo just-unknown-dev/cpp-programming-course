@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o getline getline.cpp
+$ ./getline
+Age? 21
+Name? Ada Lovelace
+Hi Ada Lovelace! Next year you'll be 22.

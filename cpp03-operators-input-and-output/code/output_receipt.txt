@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o receipt receipt.cpp
+$ ./receipt
+Coffee     3.50
+Bagel      2.25
+Total      5.75

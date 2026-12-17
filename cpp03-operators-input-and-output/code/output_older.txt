@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o older older.cpp
+$ ./older
+3.50
+3.50
+3.50
+90

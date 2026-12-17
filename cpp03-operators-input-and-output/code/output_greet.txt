@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o greet greet.cpp
+$ ./greet
+Age? 21
+Name? Ada Lovelace
+Hi Ada! Next year you'll be 22.
+$ ./greet
+Age? twenty
+Name? Hi ! Next year you'll be 1.

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o score score.cpp
+$ ./score
+You scored 0%

@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -O2 -c incr_asm.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn incr_asm.o | sed -n "/<post(int&)>:/,\$p"
+<post(int&)>:
+	add    DWORD PTR [rdi],0x1
+	ret
+	data16 cs nop WORD PTR [rax+rax*1+0x0]
+	nop
+
+<pre(int&)>:
+	add    DWORD PTR [rdi],0x1
+	ret

@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o casts casts.cpp
+$ ./casts
+3
+-3
+66
+B

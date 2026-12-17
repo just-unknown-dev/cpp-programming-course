@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o parity_bug parity_bug.cpp
+parity_bug.cpp: In function 'int main()':
+parity_bug.cpp:5:23: warning: suggest parentheses around comparison in operand of '&' [-Wparentheses]
+    5 |     bool even = n & 1 == 0;
+      |                     ~~^~~~
+$ ./parity_bug
+false

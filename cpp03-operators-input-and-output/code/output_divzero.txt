@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o divzero divzero.cpp
+$ ./divzero
+How many people? 4
+Each slice: 3
+$ ./divzero
+How many people? 0
+Floating point exception (core dumped)

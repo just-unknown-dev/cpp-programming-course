@@ -1,0 +1,27 @@
+$ g++ -std=c++23 -O0 -c incr_asm.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn incr_asm.o | sed -n "/<post(int&)>:/,\$p"
+<post(int&)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    QWORD PTR [rbp-0x8],rdi
+	mov    rax,QWORD PTR [rbp-0x8]
+	mov    eax,DWORD PTR [rax]
+	lea    edx,[rax+0x1]
+	mov    rax,QWORD PTR [rbp-0x8]
+	mov    DWORD PTR [rax],edx
+	nop
+	pop    rbp
+	ret
+
+<pre(int&)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    QWORD PTR [rbp-0x8],rdi
+	mov    rax,QWORD PTR [rbp-0x8]
+	mov    eax,DWORD PTR [rax]
+	lea    edx,[rax+0x1]
+	mov    rax,QWORD PTR [rbp-0x8]
+	mov    DWORD PTR [rax],edx
+	nop
+	pop    rbp
+	ret

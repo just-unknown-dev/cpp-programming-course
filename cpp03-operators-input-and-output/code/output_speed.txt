@@ -1,0 +1,27 @@
+$ seq 1 5000000 > numbers.txt
+$ g++ -std=c++23 -O2 -o sum sum.cpp
+$ time ./sum < numbers.txt
+12500002500000
+
+real	0m0.930s
+user	0m0.905s
+sys	0m0.024s
+$ g++ -std=c++23 -O2 -o sum_fast sum_fast.cpp
+$ time ./sum_fast < numbers.txt
+12500002500000
+
+real	0m0.132s
+user	0m0.112s
+sys	0m0.020s
+$ g++ -std=c++23 -O2 -o lines_endl lines_endl.cpp
+$ time ./lines_endl > out.txt
+
+real	0m0.518s
+user	0m0.167s
+sys	0m0.351s
+$ g++ -std=c++23 -O2 -o lines_newline lines_newline.cpp
+$ time ./lines_newline > out.txt
+
+real	0m0.046s
+user	0m0.035s
+sys	0m0.012s

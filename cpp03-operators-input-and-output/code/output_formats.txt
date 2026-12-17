@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o formats formats.cpp
+$ ./formats
+3.14159265
+3.14
+[    42]
+[42    ]
+[  42  ]
+[000042]
+ff 101

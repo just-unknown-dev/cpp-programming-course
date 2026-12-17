@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -o fixed score_fixed.cpp
+$ ./fixed
+You scored 90%

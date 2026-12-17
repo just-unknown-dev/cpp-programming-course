@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o parity parity.cpp
+$ ./parity
+1 -1
+true false
+true true
+true true
+11111111111111111111111111111001

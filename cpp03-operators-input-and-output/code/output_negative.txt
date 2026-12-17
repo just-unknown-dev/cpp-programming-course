@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o negative negative.cpp
+$ ./negative
+-3 -2
+-3 2

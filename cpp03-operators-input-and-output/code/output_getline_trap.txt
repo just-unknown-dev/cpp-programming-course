@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o getline_trap getline_trap.cpp
+$ ./getline_trap
+Age? 21
+Name? Hi ! Next year you'll be 22.
