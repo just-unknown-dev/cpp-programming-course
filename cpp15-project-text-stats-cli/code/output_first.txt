@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o first first.cpp
+$ ./first < stories/lighthouse.txt
+ 19  the
+  5  a
+  4  light.
+  4  of
+  3  Mara

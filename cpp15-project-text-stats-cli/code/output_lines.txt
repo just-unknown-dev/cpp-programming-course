@@ -1,0 +1,7 @@
+$ wc -l stats.hpp stats.cpp main.cpp tests/stats_test.cpp CMakeLists.txt
+  32 stats.hpp
+  65 stats.cpp
+  50 main.cpp
+  58 tests/stats_test.cpp
+  18 CMakeLists.txt
+ 223 total

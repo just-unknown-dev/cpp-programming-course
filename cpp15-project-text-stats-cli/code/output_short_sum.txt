@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -o sum short_sum.cpp
+$ ./sum 40 2
+sum: 42
+$ ./sum 1 2 3 4 5
+sum: 15

@@ -1,0 +1,10 @@
+$ build/release/textstats stories/lighthouse.txt
+lines    29
+words    203
+bytes    1096
+longest  thunderstorm
+     22  the
+     11  light
+      6  a
+      5  dark
+      4  mara

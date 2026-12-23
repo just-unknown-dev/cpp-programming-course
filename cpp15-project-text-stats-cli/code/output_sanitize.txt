@@ -1,0 +1,74 @@
+$ build/sanitize/textstats stories
+=================================================================
+==422==ERROR: AddressSanitizer: stack-use-after-return on address 0x73e49c7198d0 at pc 0x77e49f107094 bp 0x7ffce102a300 sp 0x7ffce1029ac0
+READ of size 12 at 0x73e49c7198d0 thread T0
+    #0 0x77e49f107093 in memcpy (/usr/local/lib64/libasan.so.8+0x122093)
+    #1 0x0000004094ae in std::char_traits<char>::copy(char*, char const*, unsigned long) /usr/local/include/c++/16.2.0/bits/char_traits.h:432
+    #2 0x0000004884d3 in std::basic_string_view<char, std::char_traits<char> >::copy(char*, unsigned long, unsigned long) const /usr/local/include/c++/16.2.0/string_view:336
+    #3 0x00000047ec76 in std::__format::_Sink<char>::_M_write(std::basic_string_view<char, std::char_traits<char> >) /usr/local/include/c++/16.2.0/format:3369
+    #4 0x000000460ae9 in std::__format::_Sink_iter<char>::operator=(std::basic_string_view<char, std::char_traits<char> >) /usr/local/include/c++/16.2.0/format:3270
+    #5 0x000000460ae9 in std::__format::_Sink_iter<char> std::__format::__write<std::__format::_Sink_iter<char>, char>(std::__format::_Sink_iter<char>, std::basic_string_view<char, std::char_traits<char> >) /usr/local/include/c++/16.2.0/format:800
+    #6 0x000000478ddf in std::__format::_Sink_iter<char> std::__format::__formatter_str<char>::format<std::__format::_Sink_iter<char> >(std::basic_string_view<char, std::char_traits<char> >, std::basic_format_context<std::__format::_Sink_iter<char>, char>&) const /usr/local/include/c++/16.2.0/format:1401
+    #7 0x000000461996 in std::basic_format_context<std::__format::_Sink_iter<char>, char>::iterator std::formatter<std::basic_string_view<char, std::char_traits<char> >, char>::format<std::__format::_Sink_iter<char> >(std::basic_string_view<char, std::char_traits<char> >, std::basic_format_context<std::__format::_Sink_iter<char>, char>&) const /usr/local/include/c++/16.2.0/format:2789
+    #8 0x00000045bb6a in auto std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)::{lambda(auto:1&)#1}::operator()<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> >&) const /usr/local/include/c++/16.2.0/format:5185
+    #9 0x00000045e800 in decltype(auto) std::basic_format_arg<std::basic_format_context<std::__format::_Sink_iter<char>, char> >::_M_visit<std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)::{lambda(auto:1&)#1}>(std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)::{lambda(auto:1&)#1}&&) /usr/local/include/c++/16.2.0/format:4613
+    #10 0x00000045edd2 in decltype(auto) std::__format::__visit_format_arg<std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)::{lambda(auto:1&)#1}, std::basic_format_context<std::__format::_Sink_iter<char>, char> >(std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)::{lambda(auto:1&)#1}&&, std::basic_format_arg<std::basic_format_context<std::__format::_Sink_iter<char>, char> >) /usr/local/include/c++/16.2.0/format:4668
+    #11 0x00000045f135 in std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long) /usr/local/include/c++/16.2.0/format:5174
+    #12 0x00000041677b in std::__format::_Scanner<char>::_M_on_replacement_field() /usr/local/include/c++/16.2.0/format:5137
+    #13 0x00000041449f in std::__format::_Scanner<char>::_M_scan() /usr/local/include/c++/16.2.0/format:5085
+    #14 0x000000440112 in std::__format::_Sink_iter<char> std::__format::__do_vformat_to<char, 1u>(std::__format::_Sink_iter<char>, std::basic_string_view<char, std::char_traits<char> >, std::basic_format_context<std::__format::_Sink_iter<char>, char>&) /usr/local/include/c++/16.2.0/format:5325
+    #15 0x000000431c31 in std::__format::_Sink_iter<char> std::__format::__do_vformat_to<std::__format::_Sink_iter<char>, char, std::basic_format_context<std::__format::_Sink_iter<char>, char> >(std::__format::_Sink_iter<char>, std::basic_string_view<char, std::char_traits<char> >, std::basic_format_args<std::basic_format_context<std::__format::_Sink_iter<char>, char> > const&, std::locale const*) /usr/local/include/c++/16.2.0/format:5356
+    #16 0x000000438181 in std::__format::_Sink_iter<char> std::vformat_to<std::__format::_Sink_iter<char> >(std::__format::_Sink_iter<char>, std::basic_string_view<char, std::char_traits<char> >, std::basic_format_args<std::basic_format_context<std::__format::_Sink_iter<char>, char> >) requires output_iterator<std::__format::_Sink_iter<char>, char const&> /usr/local/include/c++/16.2.0/format:5445
+    #17 0x000000438181 in void std::println<std::basic_string_view<char, std::char_traits<char> > const&>(_IO_FILE*, std::basic_format_string<char, std::type_identity<std::basic_string_view<char, std::char_traits<char> > const&>::type>, std::basic_string_view<char, std::char_traits<char> > const&) /usr/local/include/c++/16.2.0/print:147
+    #18 0x000000427a63 in void std::println<std::basic_string_view<char, std::char_traits<char> > const&>(std::basic_format_string<char, std::type_identity<std::basic_string_view<char, std::char_traits<char> > const&>::type>, std::basic_string_view<char, std::char_traits<char> > const&) /usr/local/include/c++/16.2.0/print:164
+    #19 0x000000407a86 in report(text::Stats const&) /textstats/main.cpp:26
+    #20 0x000000408c35 in main /textstats/main.cpp:49
+    #21 0x77e49e430ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #22 0x77e49e430d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #23 0x000000406900 in _start (/textstats/build/sanitize/textstats+0x406900)
+
+Address 0x73e49c7198d0 is located in stack of thread T0 at offset 208 in frame
+    #0 0x0000004a2f63 in text::add(text::Stats&, std::istream&) /textstats/stats.cpp:36
+
+  This frame has 6 object(s):
+    [32, 48) '<unknown>'
+    [64, 96) 'line' (line 37)
+    [128, 160) 'piece' (line 43)
+    [192, 224) 'word' (line 46) <== Memory access at offset 208 is inside this variable
+    [256, 288) '<unknown>'
+    [320, 704) 'pieces' (line 42)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-use-after-return /textstats/main.cpp:26 in report(text::Stats const&)
+Shadow bytes around the buggy address:
+  0x73e49c719600: f5 f5 f5 f5 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x73e49c719680: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x73e49c719700: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x73e49c719780: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x73e49c719800: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0x73e49c719880: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5[f5]f5 f5 f5 f5 f5
+  0x73e49c719900: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73e49c719980: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73e49c719a00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73e49c719a80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x73e49c719b00: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==422==ABORTING

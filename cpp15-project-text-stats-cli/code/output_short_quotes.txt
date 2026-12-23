@@ -1,0 +1,9 @@
+$ ./go two words
+argc = 3
+./go
+two
+words
+$ ./go "two words"
+argc = 2
+./go
+two words

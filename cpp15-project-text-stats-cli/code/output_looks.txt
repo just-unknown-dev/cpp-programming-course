@@ -1,0 +1,4 @@
+$ ./jars_looks big.txt
+1073013 words, 26615 jars
+walk: 1250.0 labels per word
+map: 14.6 labels per word

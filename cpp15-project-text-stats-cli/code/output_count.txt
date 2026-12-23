@@ -1,0 +1,11 @@
+$ wc stories/lighthouse.txt
+  29  203 1096 stories/lighthouse.txt
+$ build/debug/textstats stories/lighthouse.txt
+lines    29
+words    203
+bytes    1096
+     22  the
+     11  light
+      6  a
+      5  dark
+      4  mara

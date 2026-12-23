@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -o args args.cpp
+$ ./args stories 42 "two words"
+argc = 4
+0: ./args
+1: stories
+2: 42
+3: two words
+$ ./args
+argc = 1
+0: ./args

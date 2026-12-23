@@ -1,0 +1,2 @@
+$ wc stories/lighthouse.txt
+  29  203 1096 stories/lighthouse.txt

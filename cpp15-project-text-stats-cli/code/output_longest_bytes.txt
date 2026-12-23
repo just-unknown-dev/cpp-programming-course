@@ -1,0 +1,10 @@
+$ build/debug/textstats stories | cat -v
+lines    69
+words    515
+bytes    2719
+longest  light^@ed^@e^@m
+     67  the
+     17  and
+     14  a
+     11  in
+     11  light

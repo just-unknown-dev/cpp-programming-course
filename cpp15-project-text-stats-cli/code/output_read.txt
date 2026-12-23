@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o read read.cpp
+$ ./read stories/express.txt | head -n 5
+ 1  THE NIGHT EXPRESS
+ 2  
+ 3  The night train has eleven carriages and one rule: nobody
+ 4  asks where you're going. They ask where you've been.
+ 5  

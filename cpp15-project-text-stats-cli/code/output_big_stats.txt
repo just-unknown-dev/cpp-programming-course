@@ -1,0 +1,10 @@
+$ build/release/textstats big.txt
+lines    100000
+words    1073013
+bytes    5927714
+longest  thunderstorm
+ 126368  the
+  32120  and
+  26541  a
+  20802  in
+  20667  light

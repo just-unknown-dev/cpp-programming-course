@@ -1,0 +1,9 @@
+$ cmake --build build/debug
+[1/4] Building CXX object CMakeFiles/stats.dir/stats.cpp.o
+[2/4] Linking CXX static library libstats.a
+[3/4] Linking CXX executable textstats
+[4/4] Linking CXX executable tests
+$ build/debug/tests --gtest_brief=1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] 4 tests from 3 test suites ran. (0 ms total)
+[  PASSED  ] 4 tests.

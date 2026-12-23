@@ -1,0 +1,27 @@
+$ ctest --test-dir build/sanitize
+Internal ctest changing into directory: /textstats/build/sanitize
+Test project /textstats/build/sanitize
+    Start 1: CleanWord.WholeDeck
+1/5 Test #1: CleanWord.WholeDeck ..............   Passed    0.02 sec
+    Start 2: Add.CountsLikeWc
+2/5 Test #2: Add.CountsLikeWc .................   Passed    0.03 sec
+    Start 3: Add.NoLineEndAtTheEnd
+3/5 Test #3: Add.NoLineEndAtTheEnd ............   Passed    0.03 sec
+    Start 4: Add.RemembersTheLongestWord
+4/5 Test #4: Add.RemembersTheLongestWord ......   Passed    0.04 sec
+    Start 5: TopWords.FewerThanAsked
+5/5 Test #5: TopWords.FewerThanAsked ..........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.22 sec
+$ build/sanitize/textstats stories
+lines    69
+words    515
+bytes    2719
+longest  thunderstorm
+     67  the
+     17  and
+     14  a
+     11  in
+     11  light

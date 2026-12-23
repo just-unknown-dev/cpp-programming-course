@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -o go go.cpp
+$ ./go hello 42
+argc = 3
+./go
+hello
+42

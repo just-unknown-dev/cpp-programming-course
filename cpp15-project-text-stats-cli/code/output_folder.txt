@@ -1,0 +1,19 @@
+$ ls stories
+bakery.txt
+express.txt
+ideas.md
+lighthouse.txt
+$ build/debug/textstats stories
+lines    69
+words    515
+bytes    2719
+     67  the
+     17  and
+     14  a
+     11  in
+     11  light
+$ wc stories/*.txt
+  21  167  835 stories/bakery.txt
+  19  145  788 stories/express.txt
+  29  203 1096 stories/lighthouse.txt
+  69  515 2719 total

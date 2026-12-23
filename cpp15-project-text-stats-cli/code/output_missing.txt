@@ -1,0 +1,10 @@
+$ ./read nowhere.txt
+can't open nowhere.txt
+$ echo $?
+1
+$ ./read nowhere.txt > lines.txt
+can't open nowhere.txt
+$ wc -c lines.txt
+0 lines.txt
+$ ./read nowhere.txt && echo "all good"
+can't open nowhere.txt

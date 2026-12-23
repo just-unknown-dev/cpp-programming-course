@@ -1,0 +1,22 @@
+$ cmake --build build/debug
+[1/6] Building CXX object CMakeFiles/stats.dir/stats.cpp.o
+[2/6] Linking CXX static library libstats.a
+[3/6] Building CXX object CMakeFiles/tests.dir/tests/stats_test.cpp.o
+[4/6] Linking CXX executable tests
+[5/6] Building CXX object CMakeFiles/textstats.dir/main.cpp.o
+[6/6] Linking CXX executable textstats
+$ ctest --test-dir build/debug
+Internal ctest changing into directory: /textstats/build/debug
+Test project /textstats/build/debug
+    Start 1: CleanWord.WholeDeck
+1/4 Test #1: CleanWord.WholeDeck ..............   Passed    0.00 sec
+    Start 2: Add.CountsLikeWc
+2/4 Test #2: Add.CountsLikeWc .................   Passed    0.00 sec
+    Start 3: Add.NoLineEndAtTheEnd
+3/4 Test #3: Add.NoLineEndAtTheEnd ............   Passed    0.00 sec
+    Start 4: TopWords.FewerThanAsked
+4/4 Test #4: TopWords.FewerThanAsked ..........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.08 sec

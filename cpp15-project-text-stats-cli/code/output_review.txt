@@ -1,0 +1,64 @@
+$ g++ -std=c++23 -o day main.cpp minutes.cpp
+/usr/bin/ld: /tmp/ccIClUSe.o: in function `main':
+main.cpp:(.text+0xe): undefined reference to `minutes(int)'
+collect2: error: ld returned 1 exit status
+$ g++ -std=c++23 -c minutes.cpp
+$ nm -C minutes.o
+0000000000000000 t minutes(int)
+$ g++ -std=c++23 -o day main.cpp minutes_fixed.cpp
+$ ./day
+a day has 1440 minutes
+$ g++ -std=c++23 -o one one_file.cpp
+$ ./one
+70.7
+21.5
+$ g++ -std=c++23 -Wall -o two main.cpp temperature.cpp
+$ ./two
+70.7
+21.5
+$ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release > /dev/null
+$ cmake --build build
+[1/4] Building CXX object CMakeFiles/temperature.dir/temperature.cpp.o
+[2/4] Linking CXX static library libtemperature.a
+[3/4] Building CXX object CMakeFiles/weather.dir/main.cpp.o
+[4/4] Linking CXX executable weather
+$ ./build/weather
+70.7
+21.5
+$ g++ -std=c++23 -g -o search search.cpp
+$ ./search
+0 -1 2 -1 4 -1 
+$ g++ -std=c++23 -g -o search search_fixed.cpp
+$ ./search
+0 1 2 3 4 5 
+$ g++ -std=c++23 -Wall -o tests *.cpp -lgtest_main -lgtest
+$ ./tests --gtest_brief=1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+$ g++ -std=c++23 -O2 -o runs runs.cpp
+$ ./runs
+3
+$ g++ -std=c++23 -O1 -g -fsanitize=address,undefined -o runs runs.cpp
+$ ./runs 2>&1 | grep -E "ERROR|runs.cpp"
+==733==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c0599be0054 at pc 0x000000403ac4 bp 0x7ffe03a2efa0 sp 0x7ffe03a2ef98
+    #0 0x000000403ac3 in longest_run(std::vector<int, std::allocator<int> > const&) /review/6_sanitize/runs.cpp:9
+    #1 0x000000403ee1 in main /review/6_sanitize/runs.cpp:20
+    #7 0x000000403db4 in main /review/6_sanitize/runs.cpp:20
+SUMMARY: AddressSanitizer: heap-buffer-overflow /review/6_sanitize/runs.cpp:9 in longest_run(std::vector<int, std::allocator<int> > const&)
+$ g++ -std=c++23 -O1 -g -fsanitize=address,undefined -o runs runs_fixed.cpp
+$ ./runs
+3
+$ g++ -std=c++23 -Wall -o find find.cpp
+$ ./find radio /textstats/stories/lighthouse.txt
+/textstats/stories/lighthouse.txt:13: The rain was so loud that Mara couldn't hear the radio. The
+/textstats/stories/lighthouse.txt:19: map, no radio. Three men looked into the black and saw
+$ echo $?
+0
+$ ./find submarine /textstats/stories/lighthouse.txt
+$ echo $?
+1
+$ ./find radio nowhere.txt
+can't open nowhere.txt
+$ echo $?
+2

@@ -1,0 +1,8 @@
+$ build/release/textstats nowhere.txt
+can't open nowhere.txt
+$ echo $?
+1
+$ build/release/textstats
+usage: textstats <file>...
+$ echo $?
+1

@@ -1,0 +1,7 @@
+$ ./make_big stories/*.txt > big.txt
+$ wc big.txt
+ 100000 1073013 5927714 big.txt
+$ head -n 3 big.txt
+dunselta THE LAST LIGHT
+incorbel Far out, a fishing boat had lost its power. No screen, no
+loulga At four in the morning, the only warm place on Mill Street
