@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o show show.cpp
+$ ./show
+int: 42
+double: 2.5
+text: hello

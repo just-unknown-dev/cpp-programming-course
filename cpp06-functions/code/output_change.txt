@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o change change.cpp
+$ ./change
+1 20

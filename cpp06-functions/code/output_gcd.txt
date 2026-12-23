@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -O2 -o gcd_slow gcd_slow.cpp
+$ ./gcd_slow
+12 after 24 steps
+1 after 1134903169 steps
+$ g++ -std=c++23 -O2 -o gcd gcd.cpp
+$ ./gcd
+12 after 2 steps
+1 after 44 steps

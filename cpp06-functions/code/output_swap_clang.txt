@@ -1,0 +1,4 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o swap swap.cpp
+$ ./swap
+before: a = 1, b = 2
+after:  a = 1, b = 2

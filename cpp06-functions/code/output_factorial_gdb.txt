@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -g -o factorial factorial.cpp
+$ gdb -q -batch -ex 'break factorial if n == 1' -ex run -ex backtrace ./factorial 2>&1 | grep '^#'
+#0  factorial (n=1) at factorial.cpp:4
+#1  0x0000000000404572 in factorial (n=2) at factorial.cpp:5
+#2  0x0000000000404572 in factorial (n=3) at factorial.cpp:5
+#3  0x0000000000404572 in factorial (n=4) at factorial.cpp:5
+#4  0x0000000000404572 in factorial (n=5) at factorial.cpp:5
+#5  0x000000000040458e in main () at factorial.cpp:9

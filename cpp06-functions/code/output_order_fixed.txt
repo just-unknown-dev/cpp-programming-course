@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o order order_fixed.cpp
+$ ./order
+46.00

@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -O2 -o fits_copy fits_copy.cpp
+$ time ./fits_copy
+0 of 1000 fit
+
+real	0m0.945s
+user	0m0.936s
+sys	0m0.008s
+$ g++ -std=c++23 -O2 -o fits_ref fits_ref.cpp
+$ time ./fits_ref
+0 of 1000 fit
+
+real	0m0.006s
+user	0m0.000s
+sys	0m0.005s

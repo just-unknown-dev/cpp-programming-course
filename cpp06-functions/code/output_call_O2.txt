@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -O2 -o call call.cpp
+$ ./call
+$ echo $?
+5
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn call | sed -n "/^<add/,/ret/p; /^<five/,/ret/p"
+<add(int, int)>:
+	lea    eax,[rdi+rsi*1]
+	ret
+<five()>:
+	mov    eax,0x5
+	ret

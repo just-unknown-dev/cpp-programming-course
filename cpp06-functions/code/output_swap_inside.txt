@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o swap_inside swap_inside.cpp
+$ ./swap_inside
+before: a = 1, b = 2
+inside: a = 2, b = 1
+after:  a = 1, b = 2

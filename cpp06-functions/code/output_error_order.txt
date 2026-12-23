@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o order order.cpp
+order.cpp: In function 'int main()':
+order.cpp:4:28: error: 'with_tip' was not declared in this scope
+    4 |     std::println("{:.2f}", with_tip(40.0, 15.0));
+      |                            ^~~~~~~~

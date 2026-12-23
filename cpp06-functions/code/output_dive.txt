@@ -1,0 +1,15 @@
+$ g++ -std=c++23 -Wall -o dive dive.cpp
+dive.cpp: In function 'void dive(int)':
+dive.cpp:3:6: warning: infinite recursion detected [-Winfinite-recursion]
+    3 | void dive(int depth) {
+      |      ^~~~
+dive.cpp:5:9: note: recursive call
+    5 |     dive(depth + 1);
+      |     ~~~~^~~~~~~~~~~
+$ ./dive
+call 50000
+call 100000
+call 150000
+Segmentation fault (core dumped)
+$ ulimit -s
+8192

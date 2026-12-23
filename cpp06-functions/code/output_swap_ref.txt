@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o swap_ref swap_ref.cpp
+$ ./swap_ref
+before: a = 1, b = 2
+after:  a = 2, b = 1

@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -O2 -o power_slow power_slow.cpp
+$ ./power_slow
+376, 1000000000 multiplications
+$ g++ -std=c++23 -O2 -o power power.cpp
+$ ./power
+376, 43 multiplications

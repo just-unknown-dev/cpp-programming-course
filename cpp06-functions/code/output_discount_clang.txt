@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -O2 -o discount discount.cpp
+discount.cpp:6:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+    6 | }
+      | ^
+1 warning generated.
+$ ./discount
+age 8: 50% off
+age 30: 40% off

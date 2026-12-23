@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o go swap.cpp
+$ ./go
+1 2

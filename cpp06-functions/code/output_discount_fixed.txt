@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o discount discount_fixed.cpp
+$ ./discount
+age 8: 50% off
+age 30: 0% off

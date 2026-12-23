@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o factorial factorial.cpp
+$ ./factorial
+5! = 120

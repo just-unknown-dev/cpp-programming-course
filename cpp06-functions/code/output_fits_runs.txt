@@ -1,0 +1,10 @@
+fits_copy 0.902
+fits_copy 0.719
+fits_copy 0.901
+fits_copy 1.052
+fits_copy 1.123
+fits_ref 0.006
+fits_ref 0.006
+fits_ref 0.006
+fits_ref 0.006
+fits_ref 0.005

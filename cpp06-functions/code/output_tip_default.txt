@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o tip_default tip_default.cpp
+$ ./tip_default
+44.00
+46.00

@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o card card.cpp
+$ ./card
++----------------+
+| Ada Lovelace   |
++----------------+

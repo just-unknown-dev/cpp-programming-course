@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o ambiguous ambiguous_fixed.cpp
+$ ./ambiguous
+long long: 8200000000

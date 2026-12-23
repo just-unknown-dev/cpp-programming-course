@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -Wall -o ambiguous ambiguous.cpp
+ambiguous.cpp: In function 'int main()':
+ambiguous.cpp:12:9: error: call of overloaded 'show(long long int&)' is ambiguous
+   12 |     show(people);
+      |     ~~~~^~~~~~~~
+  • there are 2 candidates
+    • candidate 1: 'void show(int)'
+      ambiguous.cpp:3:6:
+          3 | void show(int n) {
+            |      ^~~~
+    • candidate 2: 'void show(double)'
+      ambiguous.cpp:6:6:
+          6 | void show(double d) {
+            |      ^~~~
