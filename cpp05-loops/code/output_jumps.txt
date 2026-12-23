@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o jumps jumps.cpp
+$ ./jumps
+first multiple of 7: 56
+2 4 6 8 10 

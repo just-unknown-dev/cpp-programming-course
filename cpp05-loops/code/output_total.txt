@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o total total.cpp
+$ echo 4 8 15 16 23 42 | ./total
+6 numbers, total 108

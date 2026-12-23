@@ -1,0 +1,4 @@
+$ ./liftoff > while.txt
+$ ./liftoff_for > for.txt
+$ cmp while.txt for.txt && echo same output
+same output

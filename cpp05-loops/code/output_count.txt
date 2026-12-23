@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o count count.cpp
+$ ./count
+n = 1000: 500500
+n = 2000: 2001000
+n = 4000: 8002000

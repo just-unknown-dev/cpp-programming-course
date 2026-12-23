@@ -16,6 +16,7 @@ Every command and output in the videos comes from a real run of this code in one
 | CPP02 · Variables, Types & `sizeof` | [`cpp02-variables-types-and-sizeof/`](cpp02-variables-types-and-sizeof/) |
 | CPP03 · Operators, Input & Output | [`cpp03-operators-input-and-output/`](cpp03-operators-input-and-output/) |
 | CPP04 · Making Decisions: `if`, `switch` & Logic | [`cpp04-making-decisions/`](cpp04-making-decisions/) |
+| CPP05 · Loops | [`cpp05-loops/`](cpp05-loops/) |
 
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 

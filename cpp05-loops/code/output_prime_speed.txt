@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -O2 -o prime_slow prime_slow.cpp
+$ time ./prime_slow <<< 1000000007
+1000000007 is prime
+
+real	0m3.211s
+user	0m3.179s
+sys	0m0.000s
+$ g++ -std=c++23 -O2 -o prime prime.cpp
+$ time ./prime <<< 1000000007
+1000000007 is prime
+
+real	0m0.041s
+user	0m0.002s
+sys	0m0.000s

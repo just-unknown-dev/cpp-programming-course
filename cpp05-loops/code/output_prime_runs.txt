@@ -1,0 +1,10 @@
+prime_slow 3.455
+prime_slow 2.535
+prime_slow 2.493
+prime_slow 2.269
+prime_slow 2.352
+prime 0.001
+prime 0.001
+prime 0.001
+prime 0.001
+prime 0.001

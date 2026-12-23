@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o scores scores.cpp
+$ ./scores
+total 311, average 77.75

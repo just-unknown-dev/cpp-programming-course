@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o digits digits_fixed.cpp
+$ ./digits
+-1234
+10

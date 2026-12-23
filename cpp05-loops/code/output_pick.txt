@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o pick pick.cpp
+$ ./pick
+Pick 1, 2 or 3: 7
+Pick 1, 2 or 3: 0
+Pick 1, 2 or 3: 2
+You picked 2.

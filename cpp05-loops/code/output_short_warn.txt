@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wextra -o go countdown.cpp
+countdown.cpp: In function 'int main()':
+countdown.cpp:4:32: warning: comparison of unsigned expression in '>= 0' is always true [-Wtype-limits]
+    4 |     for (unsigned int i = 3; i >= 0; --i) {
+      |                              ~~^~~~

@@ -1,0 +1,14 @@
+$ clang++ -std=c++23 -O2 -c sum_to.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn sum_to.o | sed -n "/<sum_to(int)>:/,\$p"
+<sum_to(int)>:
+	test   edi,edi
+	jle    <sum_to(int)+0x17>
+	lea    eax,[rdi-0x1]
+	lea    ecx,[rdi-0x2]
+	imul   rcx,rax
+	shr    rcx,1
+	lea    eax,[rcx+rdi*2]
+	dec    eax
+	ret
+	xor    eax,eax
+	ret

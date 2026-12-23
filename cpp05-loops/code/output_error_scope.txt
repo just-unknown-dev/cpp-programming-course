@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o scope scope.cpp
+scope.cpp: In function 'int main()':
+scope.cpp:7:24: error: 'i' was not declared in this scope
+    7 |     std::println("{}", i);
+      |                        ^

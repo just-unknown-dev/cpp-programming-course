@@ -1,0 +1,18 @@
+$ g++ -std=c++23 -O0 -c sum_to.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn sum_to.o | sed -n "/<sum_to(int)>:/,\$p"
+<sum_to(int)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    DWORD PTR [rbp-0x14],edi
+	mov    DWORD PTR [rbp-0x4],0x0
+	mov    DWORD PTR [rbp-0x8],0x1
+	jmp    <sum_to(int)+0x21>
+	mov    eax,DWORD PTR [rbp-0x8]
+	add    DWORD PTR [rbp-0x4],eax
+	add    DWORD PTR [rbp-0x8],0x1
+	mov    eax,DWORD PTR [rbp-0x8]
+	cmp    eax,DWORD PTR [rbp-0x14]
+	jle    <sum_to(int)+0x17>
+	mov    eax,DWORD PTR [rbp-0x4]
+	pop    rbp
+	ret

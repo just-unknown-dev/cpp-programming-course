@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -Wall -o prime prime.cpp
+$ ./prime
+97
+97 is prime
+$ ./prime
+91
+91 is not prime
+$ ./prime
+2
+2 is prime
+$ ./prime
+1
+1 is not prime
