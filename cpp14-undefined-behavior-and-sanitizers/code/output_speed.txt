@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -O2 -o primes primes.cpp
+$ time ./primes
+78498 primes
+
+real	0m2.147s
+user	0m2.097s
+sys	0m0.011s
+$ g++ -std=c++23 -O2 -fsanitize=address,undefined -o primes_san primes.cpp
+$ time ./primes_san
+78498 primes
+
+real	0m3.533s
+user	0m3.121s
+sys	0m0.379s

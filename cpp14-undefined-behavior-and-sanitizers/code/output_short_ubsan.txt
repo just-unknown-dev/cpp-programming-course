@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -fsanitize=undefined \
+  -o list list.cpp
+$ ./list
+list.cpp:6:21: runtime error: index 4 out of bounds for type 'int [4]'
+list.cpp:6:21: runtime error: load of address 0x000000463200 with insufficient space for an object of type 'int'
+0x000000463200: note: pointer points here
+ 50 00 00 00  00 00 0b 00 27 69 6e 74  20 5b 34 5d 27 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00
+              ^ 
+false

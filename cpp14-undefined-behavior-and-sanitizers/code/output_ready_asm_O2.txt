@@ -1,0 +1,5 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -S -o - ready.cpp | sed -n '/^main:/,/^.Lfunc_end/p'
+main:                                   # @main
+	.cfi_startproc
+# %bb.0:
+.Lfunc_end0:

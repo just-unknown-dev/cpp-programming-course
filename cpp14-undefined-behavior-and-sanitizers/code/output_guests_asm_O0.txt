@@ -1,0 +1,22 @@
+$ g++ -std=c++23 -c guests.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn guests.o | sed -n "/^<on_list(int)>:/,/^\$/p"
+<on_list(int)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    DWORD PTR [rbp-0x14],edi
+	mov    DWORD PTR [rbp-0x4],0x0
+	jmp    <on_list(int)+0x2c>
+	mov    eax,DWORD PTR [rbp-0x4]
+	cdqe
+	mov    eax,DWORD PTR [rax*4+0x0]
+	cmp    DWORD PTR [rbp-0x14],eax
+	jne    <on_list(int)+0x28>
+	mov    eax,0x1
+	jmp    <on_list(int)+0x37>
+	add    DWORD PTR [rbp-0x4],0x1
+	cmp    DWORD PTR [rbp-0x4],0x4
+	jle    <on_list(int)+0x10>
+	mov    eax,0x0
+	pop    rbp
+	ret
+

@@ -1,0 +1,46 @@
+$ g++ -std=c++23 -O2 -g -fsanitize=address -o guests guests.cpp
+$ ./guests
+12: true
+=================================================================
+==405==ERROR: AddressSanitizer: global-buffer-overflow on address 0x00000045b2f0 at pc 0x0000004039b5 bp 0x7ffd44764f90 sp 0x7ffd44764f88
+READ of size 4 at 0x00000045b2f0 thread T0
+    #0 0x0000004039b4 in on_list(int) /cpp14/guests.cpp:7
+    #1 0x0000004039b4 in main /cpp14/guests.cpp:14
+    #2 0x7d6e1d918ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x7d6e1d918d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x000000403a80 in _start (/cpp14/guests+0x403a80)
+
+0x00000045b2f0 is located 0 bytes after global variable 'guests' defined in 'guests.cpp:3:5' (0x00000045b2e0) of size 16
+SUMMARY: AddressSanitizer: global-buffer-overflow /cpp14/guests.cpp:7 in on_list(int)
+Shadow bytes around the buggy address:
+  0x00000045b000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00000045b080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00000045b100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00000045b180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00000045b200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x00000045b280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f9]f9
+  0x00000045b300: f9 f9 f9 f9 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+  0x00000045b380: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x00000045b400: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x00000045b480: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x00000045b500: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==405==ABORTING

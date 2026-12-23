@@ -1,0 +1,16 @@
+g++ | grows | true
+g++ | guests | 99: false
+g++ | doubling | 31 lines
+g++ | ready | not ready done 
+g++ -O2 | grows | true
+g++ -O2 | guests | 99: true
+g++ -O2 | doubling | 1000 lines
+g++ -O2 | ready | not ready done 
+clang++ | grows | false
+clang++ | guests | 99: false
+clang++ | doubling | 31 lines
+clang++ | ready | ready done 
+clang++ -O2 | grows | true
+clang++ -O2 | guests | 99: false
+clang++ -O2 | doubling | 1000 lines
+clang++ -O2 | ready | 

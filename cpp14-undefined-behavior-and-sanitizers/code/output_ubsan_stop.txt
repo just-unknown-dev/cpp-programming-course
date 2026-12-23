@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -g -fsanitize=undefined -fno-sanitize-recover=all -o guests guests.cpp
+$ ./guests
+12: true
+guests.cpp:7:21: runtime error: index 4 out of bounds for type 'int [4]'
+$ echo $?
+1

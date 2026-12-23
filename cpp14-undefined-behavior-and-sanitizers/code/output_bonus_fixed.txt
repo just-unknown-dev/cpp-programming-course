@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o bonus bonus_fixed.cpp
+$ ./bonus
+too many points!
+2147483600
+$ g++ -std=c++23 -O2 -o bonus bonus_fixed.cpp
+$ ./bonus
+too many points!
+2147483600

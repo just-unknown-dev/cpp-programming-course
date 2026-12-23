@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -O2 -o room room.cpp
+$ ./room
+7
+$ g++ -std=c++23 -g -fsanitize=address,undefined -O2 -o room room.cpp
+$ ./room
+7
+$ g++ -std=c++23 -O2 -D_GLIBCXX_ASSERTIONS -o room room.cpp
+$ ./room
+/usr/local/include/c++/16.2.0/bits/stl_vector.h:1253: constexpr std::vector< <template-parameter-1-1>, <template-parameter-1-2> >::reference std::vector< <template-parameter-1-1>, <template-parameter-1-2> >::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+Aborted (core dumped)

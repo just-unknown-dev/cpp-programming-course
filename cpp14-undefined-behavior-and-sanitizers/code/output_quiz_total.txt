@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o total total.cpp
+$ ./total
+total.cpp:6:25: runtime error: signed integer overflow: 2000000000 + 1000000000 cannot be represented in type 'int'
+-1294967296

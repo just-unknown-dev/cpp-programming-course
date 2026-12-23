@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o guests guests.cpp
+$ ./guests
+12: true
+99: false

@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o guests guests_fixed.cpp
+$ ./guests
+12: true
+99: false
+$ g++ -std=c++23 -O2 -o guests guests_fixed.cpp
+$ ./guests
+12: true
+99: false
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o guests guests_fixed.cpp
+$ ./guests
+12: true
+99: false

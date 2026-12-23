@@ -1,0 +1,4 @@
+$ clang++ -dM -E -x c++ /dev/null | grep __SIZEOF_LONG__
+#define __SIZEOF_LONG__ 8
+$ clang++ --target=x86_64-pc-windows-msvc -dM -E -x c++ /dev/null | grep __SIZEOF_LONG__
+#define __SIZEOF_LONG__ 4

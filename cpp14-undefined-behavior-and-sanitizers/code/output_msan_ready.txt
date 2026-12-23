@@ -1,0 +1,12 @@
+$ clang++ -std=c++23 -stdlib=libc++ -g -fsanitize=memory -o ready ready.cpp
+$ ./ready
+==463==WARNING: MemorySanitizer: use-of-uninitialized-value
+==463==WARNING: invalid path to external symbolizer!
+==463==WARNING: Failed to use and restart external symbolizer!
+    #0 0x57233e360450  (/cpp14/ready+0xd2450) (BuildId: 98b86fb48ab9c291eb605b2799b291afd766676b)
+    #1 0x7606fe05aca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7606fe05ad64  (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x57233e2c24f0  (/cpp14/ready+0x344f0) (BuildId: 98b86fb48ab9c291eb605b2799b291afd766676b)
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value (/cpp14/ready+0xd2450) (BuildId: 98b86fb48ab9c291eb605b2799b291afd766676b) 
+Exiting

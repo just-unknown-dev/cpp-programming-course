@@ -1,0 +1,6 @@
+$ clang++ -std=c++23 -stdlib=libc++ -g -fsanitize=undefined -o guests guests.cpp
+$ ./guests
+12: true
+guests.cpp:7:13: runtime error: index 4 out of bounds for type 'int[4]'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior guests.cpp:7:13 
+99: false

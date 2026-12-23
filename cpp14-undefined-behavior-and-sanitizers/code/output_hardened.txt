@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -O2 -o guests guests_array.cpp
+$ ./guests
+99: true
+$ g++ -std=c++23 -O2 -D_GLIBCXX_ASSERTIONS -o guests guests_array.cpp
+$ ./guests
+/usr/local/include/c++/16.2.0/array:210: constexpr std::array<_Tp, _Nm>::value_type& std::array<_Tp, _Nm>::operator[](size_type) [with _Tp = int; long unsigned int _Nm = 4; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+Aborted (core dumped)

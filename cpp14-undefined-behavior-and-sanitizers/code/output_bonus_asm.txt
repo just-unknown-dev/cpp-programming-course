@@ -1,0 +1,7 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -c bonus.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn bonus.o | sed -n "/^<add_bonus(int)>:/,/^\$/p"
+<add_bonus(int)>:
+	lea    eax,[rdi+0x64]
+	ret
+	data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+

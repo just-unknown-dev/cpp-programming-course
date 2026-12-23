@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o order order.cpp
+$ ./order
+step 2, step 1, sum 3
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o order order.cpp
+$ ./order
+step 1, step 2, sum 3

@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -o doubling doubling.cpp
+$ ./doubling | head -n 35 | tail -n 5
+1073741824
+-2147483648
+0
+0
+0

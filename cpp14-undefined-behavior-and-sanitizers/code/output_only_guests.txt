@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o only_guests only_guests.cpp
+$ ./only_guests
+12: true
+80: true

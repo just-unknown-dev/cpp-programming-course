@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o ninth ninth.cpp
+$ ./ninth
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  vector::_M_range_check: __n (which is 9) >= this->size() (which is 3)
+Aborted

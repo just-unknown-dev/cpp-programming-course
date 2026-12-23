@@ -1,0 +1,23 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -o grows grows.cpp
+$ g++ -std=c++23 -Wall -Wextra -O2 -o guests guests.cpp
+$ g++ -std=c++23 -Wall -Wextra -O2 -o doubling doubling.cpp
+$ g++ -std=c++23 -Wall -Wextra -O2 -o ready ready.cpp
+ready.cpp: In function 'int main()':
+ready.cpp:5:5: warning: 'ready' is used uninitialized [-Wuninitialized]
+    5 |     if (ready) std::println("ready");
+      |     ^~
+ready.cpp:4:10: note: 'ready' was declared here
+    4 |     bool ready;
+      |          ^~~~~
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o grows grows.cpp
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o guests guests.cpp
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o doubling doubling.cpp
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o ready ready.cpp
+ready.cpp:5:9: warning: variable 'ready' is uninitialized when used here [-Wuninitialized]
+    5 |     if (ready) std::println("ready");
+      |         ^~~~~
+ready.cpp:4:15: note: initialize the variable 'ready' to silence this warning
+    4 |     bool ready;
+      |               ^
+      |                = false
+1 warning generated.

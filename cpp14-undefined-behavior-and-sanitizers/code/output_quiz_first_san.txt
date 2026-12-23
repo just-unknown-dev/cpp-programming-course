@@ -1,0 +1,68 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o first first.cpp
+$ ./first
+=================================================================
+==787==ERROR: AddressSanitizer: heap-use-after-free on address 0x77dff93e0010 at pc 0x0000004059fe bp 0x7ffe302cde70 sp 0x7ffe302cde68
+READ of size 4 at 0x77dff93e0010 thread T0
+    #0 0x0000004059fd in main /cpp14/first.cpp:8
+    #1 0x7bbffa0e4ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7bbffa0e4d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x000000405700 in _start (/cpp14/first+0x405700)
+
+0x77dff93e0010 is located 0 bytes inside of 12-byte region [0x77dff93e0010,0x77dff93e001c)
+freed by thread T0 here:
+    #0 0x7bbffadbf2ff in operator delete(void*, unsigned long) (/usr/local/lib64/libasan.so.8+0x1262ff)
+    #1 0x00000043251a in std::__new_allocator<int>::deallocate(int*, unsigned long) /usr/local/include/c++/16.2.0/bits/new_allocator.h:183
+    #2 0x000000420e2b in std::allocator<int>::deallocate(int*, unsigned long) /usr/local/include/c++/16.2.0/bits/allocator.h:218
+    #3 0x000000420e2b in std::allocator_traits<std::allocator<int> >::deallocate(std::allocator<int>&, int*, unsigned long) /usr/local/include/c++/16.2.0/bits/alloc_traits.h:689
+    #4 0x000000420e2b in std::_Vector_base<int, std::allocator<int> >::_M_deallocate(int*, unsigned long) /usr/local/include/c++/16.2.0/bits/stl_vector.h:398
+    #5 0x00000043021a in std::vector<int, std::allocator<int> >::_Guard_alloc::~_Guard_alloc() /usr/local/include/c++/16.2.0/bits/stl_vector.h:1873
+    #6 0x00000042ae7b in void std::vector<int, std::allocator<int> >::_M_realloc_append<int>(int&&) /usr/local/include/c++/16.2.0/bits/vector.tcc:649
+    #7 0x0000004211d7 in int& std::vector<int, std::allocator<int> >::emplace_back<int>(int&&) /usr/local/include/c++/16.2.0/bits/vector.tcc:127
+    #8 0x000000415f02 in std::vector<int, std::allocator<int> >::push_back(int&&) /usr/local/include/c++/16.2.0/bits/stl_vector.h:1424
+    #9 0x000000405978 in main /cpp14/first.cpp:7
+    #10 0x7bbffa0e4ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x7bbffadbe43f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d23b in std::__new_allocator<int>::allocate(unsigned long, void const*) /usr/local/include/c++/16.2.0/bits/new_allocator.h:162
+    #2 0x00000040d166 in std::allocator<int>::allocate(unsigned long) /usr/local/include/c++/16.2.0/bits/allocator.h:206
+    #3 0x00000040d166 in std::allocator_traits<std::allocator<int> >::allocate(std::allocator<int>&, unsigned long) /usr/local/include/c++/16.2.0/bits/alloc_traits.h:638
+    #4 0x00000040d166 in std::_Vector_base<int, std::allocator<int> >::_M_allocate(unsigned long) /usr/local/include/c++/16.2.0/bits/stl_vector.h:389
+    #5 0x00000040c87b in void std::vector<int, std::allocator<int> >::_M_range_initialize_n<int const*, int const*>(int const*, int const*, unsigned long) /usr/local/include/c++/16.2.0/bits/stl_vector.h:1975
+    #6 0x00000040c1f6 in std::vector<int, std::allocator<int> >::vector(std::initializer_list<int>, std::allocator<int> const&) /usr/local/include/c++/16.2.0/bits/stl_vector.h:702
+    #7 0x0000004058ae in main /cpp14/first.cpp:5
+    #8 0x7bbffa0e4ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /cpp14/first.cpp:8 in main
+Shadow bytes around the buggy address:
+  0x77dff93dfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77dff93dfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77dff93dfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77dff93dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77dff93dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x77dff93e0000: fa fa[fd]fd fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77dff93e0080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77dff93e0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77dff93e0180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77dff93e0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77dff93e0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==787==ABORTING

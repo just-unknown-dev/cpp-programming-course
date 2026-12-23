@@ -1,0 +1,5 @@
+$ clang++ -std=c++23 -stdlib=libc++ -g -fsanitize=undefined -o grows grows.cpp
+$ ./grows
+grows.cpp:4:14: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior grows.cpp:4:14 
+false

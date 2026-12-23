@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o doubling doubling.cpp
+$ ./doubling | wc -l
+31
+$ ./doubling | tail -n 2
+536870912
+1073741824

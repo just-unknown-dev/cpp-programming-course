@@ -1,0 +1,4 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o ready ready.cpp
+$ ./ready
+$ echo $?
+44

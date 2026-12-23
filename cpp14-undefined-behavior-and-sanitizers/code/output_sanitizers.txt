@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -g -fsanitize=thread -o race race.cpp
+$ ./race 2>&1 | grep SUMMARY
+SUMMARY: ThreadSanitizer: data race /cpp14/race.cpp:7 in operator()
+SUMMARY: ThreadSanitizer: data race /cpp14/race.cpp:7 in operator()
+$ clang++ -std=c++23 -stdlib=libc++ -g -fsanitize=thread -o race race.cpp
+$ ./race 2>&1 | grep SUMMARY
+SUMMARY: ThreadSanitizer: data race (/cpp14/race+0xee6d5) (BuildId: 8355ce724a93e082d0d608c239722a7f0100e271) 
+$ clang++ -std=c++23 -stdlib=libc++ -g -fsanitize=address -o guests guests.cpp
+$ ./guests 2>&1 | grep SUMMARY
+SUMMARY: AddressSanitizer: global-buffer-overflow (/cpp14/guests+0x124dd3) (BuildId: dc3e0c2e1c10d5f1c6d73eb879190c4871c8400f) 
+$ g++ -std=c++23 -g -fsanitize=memory -o ready ready.cpp
+g++: error: unrecognized argument to '-fsanitize=' option: 'memory'
+$ g++ -std=c++23 -g -fsanitize=address,thread -o ready ready.cpp
+cc1plus: error: '-fsanitize=thread' is incompatible with '-fsanitize=address'

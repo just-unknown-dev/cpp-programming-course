@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -o ready ready.cpp
+$ ./ready
+not ready
+done

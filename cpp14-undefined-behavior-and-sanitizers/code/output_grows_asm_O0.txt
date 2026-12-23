@@ -1,0 +1,15 @@
+$ clang++ -std=c++23 -stdlib=libc++ -c grows.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn grows.o | sed -n "/^<grows(int)>:/,/^\$/p"
+<grows(int)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    DWORD PTR [rbp-0x4],edi
+	mov    eax,DWORD PTR [rbp-0x4]
+	add    eax,0x1
+	cmp    eax,DWORD PTR [rbp-0x4]
+	setg   al
+	and    al,0x1
+	pop    rbp
+	ret
+	nop    WORD PTR [rax+rax*1+0x0]
+
