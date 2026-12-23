@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -E -P main.cpp > main.txt
+$ head -n 3 main.txt
+       
+int square(int x);
+int cube(int x);
+$ tail -n 3 main.txt
+int main() {
+    std::println("{} {}", square(4), cube(4));
+}

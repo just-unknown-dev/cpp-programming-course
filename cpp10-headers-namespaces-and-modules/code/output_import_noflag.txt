@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -o hello hello.cpp
+hello.cpp:1:1: error: 'import' does not name a type
+    1 | import std;
+      | ^~~~~~
+hello.cpp:1:1: note: C++20 'import' only available with '-fmodules', which is not yet enabled with '-std=c++20'
+hello.cpp: In function 'int main()':
+hello.cpp:4:10: error: 'println' is not a member of 'std'
+    4 |     std::println("Hello from a module!");
+      |          ^~~~~~~
+hello.cpp:1:1: note: 'std::println' is defined in header '<print>'; this is probably fixable by adding '#include <print>'
+  +++ |+#include <print>
+    1 | import std;

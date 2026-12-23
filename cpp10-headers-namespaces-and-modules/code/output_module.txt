@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -fmodules -c mathx.cppm
+$ g++ -std=c++23 -fmodules -o app main.cpp mathx.o
+$ ./app
+25 20

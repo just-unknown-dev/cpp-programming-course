@@ -1,0 +1,6 @@
+$ nm -C main.o | grep square
+0000000000000000 W square(int)
+$ nm -C report.o | grep square
+0000000000000000 W square(int)
+$ nm -C app | grep square
+0000000000404593 W square(int)

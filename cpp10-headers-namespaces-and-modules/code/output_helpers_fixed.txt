@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c main.cpp scores.cpp ages.cpp
+$ g++ -std=c++23 -o app main.o scores.o ages.o
+$ ./app
+score 120: false
+age 120:   true

@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -E include_print.cpp | wc -l
+67225
+$ g++ -std=c++23 -E include_all.cpp | wc -l
+200387
+$ g++ -std=c++23 -fmodules -E import_std.cpp | wc -l
+11

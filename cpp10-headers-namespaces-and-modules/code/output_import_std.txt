@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -fmodules -c -fsearch-include-path bits/std.cc
+$ g++ -std=c++23 -fmodules -o hello hello.cpp
+$ ./hello
+Hello from a module!

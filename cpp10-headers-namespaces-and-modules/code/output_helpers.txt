@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c main.cpp scores.cpp ages.cpp
+$ g++ -std=c++23 -o app main.o scores.o ages.o
+/usr/bin/ld: ages.o: in function `is_valid(int)':
+ages.cpp:(.text+0x0): multiple definition of `is_valid(int)'; scores.o:scores.cpp:(.text+0x0): first defined here
+collect2: error: ld returned 1 exit status

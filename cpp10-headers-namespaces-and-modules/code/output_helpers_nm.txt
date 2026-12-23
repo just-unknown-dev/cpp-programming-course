@@ -1,0 +1,3 @@
+$ nm -C scores.o
+0000000000000021 T good_score(int)
+0000000000000000 t (anonymous namespace)::is_valid(int)

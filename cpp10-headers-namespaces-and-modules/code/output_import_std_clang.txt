@@ -1,0 +1,5 @@
+$ STD=/usr/lib/llvm-23/share/libc++/v1/std.cppm
+$ clang++ -std=c++23 -stdlib=libc++ -Wno-reserved-module-identifier --precompile -o std.pcm $STD
+$ clang++ -std=c++23 -stdlib=libc++ -fmodule-file=std=std.pcm -o hello hello.cpp
+$ ./hello
+Hello from a module!

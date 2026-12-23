@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -fmodules --compile-std-module -o hello hello.cpp
+$ ./hello
+Hello from a module!

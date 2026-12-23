@@ -1,0 +1,30 @@
+$ g++ -std=c++23 -o go counter.cpp
+counter.cpp: In function 'int main()':
+counter.cpp:7:7: error: reference to 'count' is ambiguous
+    7 |     ++count;
+      |       ^~~~~
+  • there are 2 candidates
+In file included from /usr/local/include/c++/16.2.0/bits/unicode.h:39,
+                 from /usr/local/include/c++/16.2.0/format:62,
+                 from /usr/local/include/c++/16.2.0/print:43,
+                 from counter.cpp:1:
+    • candidate 1: 'template<class _IIter, class _Tp> constexpr typename std::iterator_traits<_Iterator>::difference_type std::count(_IIter, _IIter, const _Tp&)'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4046:5:
+       4046 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)
+            |     ^~~~~
+    • candidate 2: 'int count'
+      counter.cpp:4:5:
+          4 | int count = 0;
+            |     ^~~~~
+counter.cpp:8:31: error: reference to 'count' is ambiguous
+    8 |     std::println("count: {}", count);
+      |                               ^~~~~
+  • there are 2 candidates
+    • candidate 1: 'template<class _IIter, class _Tp> constexpr typename std::iterator_traits<_Iterator>::difference_type std::count(_IIter, _IIter, const _Tp&)'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4046:5:
+       4046 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)
+            |     ^~~~~
+    • candidate 2: 'int count'
+      counter.cpp:4:5:
+          4 | int count = 0;
+            |     ^~~~~

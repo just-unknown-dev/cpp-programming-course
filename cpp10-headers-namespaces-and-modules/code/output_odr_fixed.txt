@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -c main.cpp
+$ g++ -std=c++23 -c report.cpp
+$ g++ -std=c++23 -o app main.o report.o
+$ ./app
+16
+5 squared is 25

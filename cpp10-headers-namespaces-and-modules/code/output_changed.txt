@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -c mathx.cpp
+mathx.cpp:3:11: error: ambiguating new declaration of 'long long int square(int)'
+    3 | long long square(int x) {
+      |           ^~~~~~
+In file included from mathx.cpp:1:
+mathx.hpp:3:5: note: old declaration 'int square(int)'
+    3 | int square(int x);
+      |     ^~~~~~

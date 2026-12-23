@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -c gcd.cpp prime.cpp
+$ ar rcs libmathx.a gcd.o prime.o
+$ g++ -std=c++23 -Wall -o primes primes.cpp libmathx.a
+$ ./primes
+2 3 5 7 11 13 17 19 23 29 
+$ g++ -std=c++23 -Wall -o fraction fraction.cpp libmathx.a
+$ ./fraction
+84/126 = 2/3

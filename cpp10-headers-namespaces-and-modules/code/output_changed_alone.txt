@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -c mathx.cpp
+$ g++ -std=c++23 -o app main.o mathx.o
+$ echo $?
+0

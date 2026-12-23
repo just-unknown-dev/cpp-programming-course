@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -c main.cpp
+In file included from teams.hpp:1,
+                 from main.cpp:2:
+settings.hpp:1:15: error: redefinition of 'constexpr const int max_players'
+    1 | constexpr int max_players = 4;
+      |               ^~~~~~~~~~~
+In file included from main.cpp:1:
+settings.hpp:1:15: note: 'constexpr const int max_players' previously defined here
+    1 | constexpr int max_players = 4;
+      |               ^~~~~~~~~~~

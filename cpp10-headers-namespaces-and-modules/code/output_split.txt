@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c mathx.cpp
+$ g++ -std=c++23 -c main.cpp
+$ g++ -std=c++23 -o app main.o mathx.o
+$ ./app
+16 64

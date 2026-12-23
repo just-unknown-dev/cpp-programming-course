@@ -1,0 +1,4 @@
+$ nm -C main.o | grep square
+0000000000000000 T square(int)
+$ nm -C report.o | grep square
+0000000000000000 T square(int)

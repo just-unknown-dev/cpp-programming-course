@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o letters letters.cpp
+$ ./letters
+5 letters

@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o letters letters.cpp
+$ ./letters
+6 letters
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o letters letters.cpp
+$ ./letters
+6 letters

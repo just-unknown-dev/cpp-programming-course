@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o app main.cpp kit.cpp
+$ ./app
+4 36 3

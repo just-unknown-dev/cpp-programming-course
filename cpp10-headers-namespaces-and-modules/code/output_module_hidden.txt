@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -fmodules -c hidden.cpp
+hidden.cpp: In function 'int main()':
+hidden.cpp:5:24: error: 'quadruple' was not declared in this scope
+    5 |     std::println("{}", quadruple(5));
+      |                        ^~~~~~~~~

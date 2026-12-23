@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -c main.cpp
+main.cpp: In function 'int main()':
+main.cpp:4:27: error: 'square' was not declared in this scope
+    4 |     std::println("{} {}", square(4), cube(4));
+      |                           ^~~~~~
+main.cpp:4:38: error: 'cube' was not declared in this scope
+    4 |     std::println("{} {}", square(4), cube(4));
+      |                                      ^~~~

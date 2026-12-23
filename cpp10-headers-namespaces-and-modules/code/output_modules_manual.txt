@@ -1,0 +1,3 @@
+$ grep -m1 -A1 'modules support' /usr/local/share/man/man1/g++.1
+C++20 modules support is still experimental and needs to be
+enabled with \fB\-fmodules\fR option.

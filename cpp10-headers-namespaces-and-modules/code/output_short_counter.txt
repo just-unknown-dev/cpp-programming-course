@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -o go counter.cpp
+$ ./go
+count: 1

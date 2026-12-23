@@ -1,0 +1,20 @@
+$ time g++ -std=c++23 -c include_print.cpp
+
+real	0m1.788s
+user	0m1.679s
+sys	0m0.107s
+$ time g++ -std=c++23 -c include_all.cpp
+
+real	0m3.219s
+user	0m3.034s
+sys	0m0.184s
+$ time g++ -std=c++23 -fmodules -c -fsearch-include-path bits/std.cc
+
+real	0m5.374s
+user	0m5.045s
+sys	0m0.326s
+$ time g++ -std=c++23 -fmodules -c import_std.cpp
+
+real	0m1.018s
+user	0m0.934s
+sys	0m0.084s

@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o floors floors.cpp
+$ ./floors
+US: 0 flights up
+UK: 1 flight up

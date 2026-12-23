@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -c main.cpp party.cpp
+$ g++ -std=c++23 -o app main.o party.o
+$ ./app
+Hello!
+Hello!
+Hello!

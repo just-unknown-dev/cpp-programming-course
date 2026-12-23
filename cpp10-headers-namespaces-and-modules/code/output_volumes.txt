@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o volumes volumes.cpp
+$ ./volumes
+music:   3
+effects: 8
+effects: 8

@@ -1,0 +1,3 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o counter counter.cpp
+$ ./counter
+count: 1
