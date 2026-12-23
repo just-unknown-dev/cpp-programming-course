@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o curve curve.cpp
+curve.cpp: In function 'int main()':
+curve.cpp:6:14: warning: variable 's' set but not used [-Wunused-but-set-variable=]
+    6 |     for (int s : scores) { s += 5; }
+      |              ^
+$ ./curve
+[72, 85, 90, 64, 78]
+[77, 90, 95, 69, 83]
+total 414

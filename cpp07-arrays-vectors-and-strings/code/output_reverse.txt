@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o reverse reverse.cpp
+$ ./reverse
+desserts

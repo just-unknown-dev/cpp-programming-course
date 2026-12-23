@@ -1,0 +1,5 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o dangling dangling.cpp
+dangling.cpp:10:29: warning: object backing the pointer will be destroyed at the end of the full-expression [-Wdangling-gsl]
+   10 |     std::string_view view = full_name();
+      |                             ^~~~~~~~~~~
+1 warning generated.

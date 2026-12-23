@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o older older.cpp
+$ ./older
+5
+cat 4
+99 97 116 0 

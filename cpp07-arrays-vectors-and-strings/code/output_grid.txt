@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o grid grid.cpp
+$ ./grid
+row 1, column 2: 81
+  72  85  90
+  64  78  81

@@ -1,0 +1,25 @@
+$ g++ -std=c++23 -O2 -c get.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn get.o | sed -n "/<get/,\$p"
+<get(std::vector<int, std::allocator<int> > const&, unsigned long)>:
+	mov    rax,QWORD PTR [rdi]
+	mov    eax,DWORD PTR [rax+rsi*4]
+	ret
+	nop    WORD PTR [rax+rax*1+0x0]
+
+<get_checked(std::vector<int, std::allocator<int> > const&, unsigned long)>:
+	mov    rax,QWORD PTR [rdi]
+	mov    rdx,QWORD PTR [rdi+0x8]
+	sub    rdx,rax
+	sar    rdx,0x2
+	cmp    rsi,rdx
+	jae    <get_checked(std::vector<int, std::allocator<int> > const&, unsigned long)+0x17>
+	mov    eax,DWORD PTR [rax+rsi*4]
+	ret
+
+Disassembly of section .text.unlikely:
+
+<get_checked(std::vector<int, std::allocator<int> > const&, unsigned long) [clone .cold]>:
+	push   rax
+	mov    edi,0x0
+	xor    eax,eax
+	call   <get_checked(std::vector<int, std::allocator<int> > const&, unsigned long) [clone .cold]+0xd>

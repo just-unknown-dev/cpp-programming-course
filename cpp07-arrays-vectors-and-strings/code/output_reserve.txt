@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o reserve reserve.cpp
+$ ./reserve
+size 1, capacity 1000

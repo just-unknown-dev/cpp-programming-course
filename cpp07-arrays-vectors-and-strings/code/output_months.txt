@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o months months.cpp
+$ ./months
+February: 28 days
+12 items
+48 bytes

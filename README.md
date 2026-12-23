@@ -18,6 +18,7 @@ Every command and output in the videos comes from a real run of this code in one
 | CPP04 · Making Decisions: `if`, `switch` & Logic | [`cpp04-making-decisions/`](cpp04-making-decisions/) |
 | CPP05 · Loops | [`cpp05-loops/`](cpp05-loops/) |
 | CPP06 · Functions | [`cpp06-functions/`](cpp06-functions/) |
+| CPP07 · Arrays, Vectors & Strings | [`cpp07-arrays-vectors-and-strings/`](cpp07-arrays-vectors-and-strings/) |
 
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 

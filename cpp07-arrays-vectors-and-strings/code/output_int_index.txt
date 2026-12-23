@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o int_index int_index.cpp
+int_index.cpp: In function 'int main()':
+int_index.cpp:7:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<std::__cxx11::basic_string<char> >::size_type' {aka 'long unsigned int'} [-Wsign-compare]
+    7 |     for (int i = 0; i < names.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~
+$ ./int_index
+1. Ada
+2. Grace
+3. Linus

@@ -1,0 +1,6 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o sixth sixth.cpp
+$ ./sixth
+sixth score: 0
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -O2 -o sixth sixth.cpp
+$ ./sixth
+sixth score: 0

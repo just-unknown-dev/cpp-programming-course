@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o text text.cpp
+$ ./text
+6 letters
+Vectors!
+true

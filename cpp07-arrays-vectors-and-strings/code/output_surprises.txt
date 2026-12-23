@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o surprises surprises.cpp
+$ ./surprises
+true
+5

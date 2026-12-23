@@ -1,0 +1,5 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o curve curve.cpp
+curve.cpp:6:14: warning: variable 's' set but not used [-Wunused-but-set-variable]
+    6 |     for (int s : scores) { s += 5; }
+      |              ^
+1 warning generated.

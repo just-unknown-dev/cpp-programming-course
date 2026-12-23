@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -o palindrome palindrome.cpp
+$ ./palindrome
+Never odd or even
+true
+$ ./palindrome
+A man, a plan, a canal: Panama
+true
+$ ./palindrome
+Almost a palindrome
+false

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o moves_by_one moves_by_one.cpp
+$ ./moves_by_one
+499500 items moved

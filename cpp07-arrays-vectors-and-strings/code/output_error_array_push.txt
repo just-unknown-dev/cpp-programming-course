@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o array_push array_push.cpp
+array_push.cpp: In function 'int main()':
+array_push.cpp:5:12: error: 'struct std::array<int, 3>' has no member named 'push_back'
+    5 |     medals.push_back(4);
+      |            ^~~~~~~~~

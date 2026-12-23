@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o two_sum two_sum.cpp
+$ ./two_sum
+35 + 65
+no pair

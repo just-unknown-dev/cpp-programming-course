@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o view view.cpp
+$ ./view
+Ada
+Grace
+16 bytes

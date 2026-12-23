@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o scores scores.cpp
+$ ./scores
+first: 72
+last: 78
+[72, 88, 90, 64, 78]

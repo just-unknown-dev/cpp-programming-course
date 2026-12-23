@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o names names.cpp
+$ ./names
+["Ada", "Grace", "Linus"]
+3 names
+Ada to Linus
+["Ada", "Grace"]

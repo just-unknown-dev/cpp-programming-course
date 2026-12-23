@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o moves moves.cpp
+$ ./moves
+1023 items moved

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o dangling dangling.cpp
+$ ./dangling | cat -v
+`0^A^@^@^@^@^@M-G{M-GM-FM-^XM-{M-C^Furray Hopper
