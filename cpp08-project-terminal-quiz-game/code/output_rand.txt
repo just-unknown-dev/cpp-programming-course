@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o rand rand.cpp
+$ ./rand
+2 5 4 2 6 
+$ ./rand
+2 5 4 2 6 

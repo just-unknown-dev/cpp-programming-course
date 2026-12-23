@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o shuffles shuffles.cpp
+$ ./shuffles
+order   naive  Fisher-Yates
+ABC     88514        100272
+ACB    111094        100066
+BAC    111236        100187
+BCA    111114         99920
+CAB     88793         99773
+CBA     89249         99782

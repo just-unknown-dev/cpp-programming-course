@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -o step2 step2.cpp
+$ ./step2
+Your answer: banana
+Type one of the letters.
+Your answer: 9
+Type one of the letters.
+Your answer: 
+Type one of the letters.
+Your answer: b
+You picked number 1.

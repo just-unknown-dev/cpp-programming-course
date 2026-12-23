@@ -1,0 +1,5 @@
+$ diff quiz.cpp game/quiz.cpp
+118c118
+<     std::mt19937 rng{device()};
+---
+>     std::mt19937 rng{231};

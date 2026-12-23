@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o step1 step1.cpp
+$ ./step1
+What is 7 / 2?
+  a) 3
+  b) 3.5
+  c) 4

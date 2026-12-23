@@ -1,0 +1,44 @@
+$ g++ -std=c++23 -Wall -Wextra -o step5_copy step5_copy.cpp
+$ ./step5_copy
+
+Which function does every program need?
+  a) print
+  b) main
+  c) start
+Your answer: b
+Right!
+
+How many turns? for (int i = 0; i <= 5; ++i)
+  a) it never ends
+  b) 6
+  c) 5
+Your answer: b
+Right!
+2 in a row!
+
+What is 17 % 5?
+  a) 3.4
+  b) 2
+  c) 3
+Your answer: b
+Right!
+3 in a row!
+
+Which parameter can change the caller's x?
+  a) const int& x
+  b) int& x
+  c) int x
+Your answer: b
+Right!
+4 in a row!
+
+How many bytes is an int here?
+  a) 8
+  b) 4
+  c) 2
+Your answer: b
+Right!
+5 in a row!
+
+Score: 5 of 5
+Best streak: 5

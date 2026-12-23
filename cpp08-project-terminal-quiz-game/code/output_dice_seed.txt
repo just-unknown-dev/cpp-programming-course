@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o dice_seed dice_seed.cpp
+$ ./dice_seed
+5 4 4 2 3 
+$ ./dice_seed
+5 4 4 2 3 

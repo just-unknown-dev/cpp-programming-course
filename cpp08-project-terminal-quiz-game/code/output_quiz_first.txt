@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -Wall -o quiz quiz.cpp
+$ ./quiz < /dev/null | head -n 5
+
+Which loop always runs at least once?
+  a) while
+  b) do while
+  c) for
+$ ./quiz < /dev/null | head -n 5
+
+How many bytes is an int here?
+  a) 4
+  b) 8
+  c) 2

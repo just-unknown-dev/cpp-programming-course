@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o fair fair.cpp
+$ ./fair
+49.9% in the low half

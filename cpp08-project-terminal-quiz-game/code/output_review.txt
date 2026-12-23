@@ -1,0 +1,46 @@
+$ ./1_temperature
+Celsius? 21.5
+70.7 F
+$ ./1_temperature
+Celsius? -40
+-40.0 F
+$ ./2_coins
+Amount? 287
+2 x 100
+1 x 50
+1 x 20
+1 x 10
+1 x 5
+1 x 2
+$ ./3_grade
+Score? 80
+B
+$ ./3_grade
+Score? twenty
+A score is a number from 0 to 100.
+$ ./4_collatz
+Start? 27
+111 steps
+$ ./5_days
+Feb 2024: 29
+Feb 1900: 28
+Nov 2026: 30
+Month 13: 0
+$ ./6_second
+85
+72
+-3
+5
+$ ./7_guess
+Your guess (1-100): 50
+Higher
+Your guess (1-100): 75
+Higher
+Your guess (1-100): 88
+Lower
+Your guess (1-100): 81
+Lower
+Your guess (1-100): 78
+Higher
+Your guess (1-100): 79
+Got it in 6 tries!

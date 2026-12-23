@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o pick pick.cpp
+$ ./pick
+Pick 1, 2 or 3: b
+Pick 1, 2 or 3: Pick 1, 2 or 3: Pick 1, 2 or 3: Pick 1, 2 or 3: Pick 1, 2 or 3: Pick 1, 2 or 3: Pick 1, 2 or 3: Pick 1, 2 or 3:
+[... 561656 more prompts ...]
+^C

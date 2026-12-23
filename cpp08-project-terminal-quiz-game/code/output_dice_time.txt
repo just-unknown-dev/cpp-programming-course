@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o dice_time dice_time.cpp
+$ ./dice_time
+1 6 1 4 5 
+$ ./dice_time
+1 6 1 4 5 

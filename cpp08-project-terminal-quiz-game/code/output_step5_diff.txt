@@ -1,0 +1,5 @@
+$ diff step5.cpp step5_copy.cpp
+53c53
+< bool ask(const Question& q, std::mt19937& rng) {
+---
+> bool ask(const Question& q, std::mt19937 rng) {

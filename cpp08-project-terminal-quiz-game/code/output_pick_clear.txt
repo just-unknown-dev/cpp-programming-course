@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o pick_clear pick_clear.cpp
+$ ./pick_clear
+Pick 1, 2 or 3: b
+Pick 1, 2 or 3: 9
+Pick 1, 2 or 3: 2
+You picked 2.

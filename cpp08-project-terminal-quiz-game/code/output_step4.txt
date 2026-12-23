@@ -1,0 +1,16 @@
+$ g++ -std=c++23 -Wall -o step4 step4.cpp
+$ ./step4
+
+What is 7 / 2?
+  a) 3
+  b) 4
+  c) 3.5
+Your answer: a
+Right!
+
+What is 7 / 2?
+  a) 4
+  b) 3.5
+  c) 3
+Your answer: c
+Right!
