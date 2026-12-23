@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -c main.cpp
+$ echo $?
+0
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -c main.cpp
+$ echo $?
+0

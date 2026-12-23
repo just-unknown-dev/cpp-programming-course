@@ -1,0 +1,9 @@
+$ c++filt _Z6squarei
+square(int)
+$ g++ -std=c++23 -Wall -c overloads.cpp
+$ nm overloads.o
+000000000000000f T _Z6squared
+0000000000000000 T _Z6squarei
+$ nm overloads.o | c++filt
+000000000000000f T square(double)
+0000000000000000 T square(int)

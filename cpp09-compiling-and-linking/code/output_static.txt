@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -c main.cpp square.cpp cube.cpp
+$ ar rcs libpowers.a square.o cube.o
+$ ar t libpowers.a
+square.o
+cube.o
+$ g++ -o app main.o -L. -lpowers
+$ ./app
+49

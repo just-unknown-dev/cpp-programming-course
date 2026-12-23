@@ -1,0 +1,13 @@
+$ wc -l main.cpp
+7 main.cpp
+$ g++ -std=c++23 -E main.cpp | wc -l
+1078
+$ g++ -std=c++23 -E main.cpp | grep -n ' printf ('
+614:extern int printf (const char *__restrict __format, ...);
+$ g++ -std=c++23 -E main.cpp | tail -n 6
+# 3 "main.cpp"
+int square(int x);
+
+int main() {
+    std::printf("%d\n", square(7));
+}

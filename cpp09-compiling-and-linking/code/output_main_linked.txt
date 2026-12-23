@@ -1,0 +1,25 @@
+$ objdump -d -C -M intel --disassemble=main app
+
+app:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000401126 <main>:
+  401126:	55                   	push   rbp
+  401127:	48 89 e5             	mov    rbp,rsp
+  40112a:	bf 07 00 00 00       	mov    edi,0x7
+  40112f:	e8 18 00 00 00       	call   40114c <square(int)>
+  401134:	89 c6                	mov    esi,eax
+  401136:	bf 04 20 40 00       	mov    edi,0x402004
+  40113b:	b8 00 00 00 00       	mov    eax,0x0
+  401140:	e8 eb fe ff ff       	call   401030 <printf@plt>
+  401145:	b8 00 00 00 00       	mov    eax,0x0
+  40114a:	5d                   	pop    rbp
+  40114b:	c3                   	ret
+
+Disassembly of section .fini:

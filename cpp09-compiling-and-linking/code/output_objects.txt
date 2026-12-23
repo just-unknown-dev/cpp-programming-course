@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -c main.cpp square.cpp
+$ ls -l main.o square.o
+-rw-r--r-- 1 root root 1424 Dec 23 06:05 main.o
+-rw-r--r-- 1 root root 1096 Dec 23 06:05 square.o
+$ file main.o
+main.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped

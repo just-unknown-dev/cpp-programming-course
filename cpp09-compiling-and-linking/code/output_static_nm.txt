@@ -1,0 +1,3 @@
+$ nm -C app | grep square
+000000000040114c T square(int)
+$ nm -C app | grep cube

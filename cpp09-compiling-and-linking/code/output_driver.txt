@@ -1,0 +1,18 @@
+$ g++ -std=c++23 -### -o app main.cpp
+Using built-in specs.
+COLLECT_GCC=g++
+COLLECT_LTO_WRAPPER=/usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/lto-wrapper
+Target: x86_64-linux-gnu
+Configured with: /usr/src/gcc/configure --build=x86_64-linux-gnu --disable-multilib --enable-languages=c,c++,fortran,go
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.2.0 (GCC) 
+COLLECT_GCC_OPTIONS='-std=c++23' '-o' 'app' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'app-'
+ /usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/cc1plus -quiet -imultiarch x86_64-linux-gnu -D_GNU_SOURCE main.cpp -quiet -dumpdir app- -dumpbase main.cpp -dumpbase-ext .cpp "-mtune=generic" "-march=x86-64" "-std=c++23" -o /tmp/cc3tISXa.s
+COLLECT_GCC_OPTIONS='-std=c++23' '-o' 'app' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'app-'
+ as --64 -o /tmp/ccLvsWt5.o /tmp/cc3tISXa.s
+COMPILER_PATH=/usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/:/usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/:/usr/local/libexec/gcc/x86_64-linux-gnu/:/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/:/usr/local/lib/gcc/x86_64-linux-gnu/
+LIBRARY_PATH=/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/:/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/../../../../lib64/:/lib/x86_64-linux-gnu/:/lib/../lib64/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib64/:/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-std=c++23' '-o' 'app' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'app.'
+ /usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/collect2 -plugin /usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/liblto_plugin.so "-plugin-opt=/usr/local/libexec/gcc/x86_64-linux-gnu/16.2.0/lto-wrapper" "-plugin-opt=-fresolution=/tmp/ccNw7tFN.res" "-plugin-opt=-pass-through=-lgcc_s" "-plugin-opt=-pass-through=-lgcc" "-plugin-opt=-pass-through=-latomic_asneeded" "-plugin-opt=-pass-through=-lc" "-plugin-opt=-pass-through=-lgcc_s" "-plugin-opt=-pass-through=-lgcc" --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o app /lib/x86_64-linux-gnu/crt1.o /lib/x86_64-linux-gnu/crti.o /usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/crtbegin.o -L/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0 -L/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/../../../../lib64 -L/lib/x86_64-linux-gnu -L/lib/../lib64 -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib64 -L/usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/../../.. -L/lib -L/usr/lib /tmp/ccLvsWt5.o "-lstdc++" -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/local/lib/gcc/x86_64-linux-gnu/16.2.0/crtend.o /lib/x86_64-linux-gnu/crtn.o
+COLLECT_GCC_OPTIONS='-std=c++23' '-o' 'app' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'app.'

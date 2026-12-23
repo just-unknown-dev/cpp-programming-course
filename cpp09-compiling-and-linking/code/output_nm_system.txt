@@ -1,0 +1,12 @@
+$ nm /lib/x86_64-linux-gnu/crt1.o
+                 U _GLOBAL_OFFSET_TABLE_
+0000000000000000 R _IO_stdin_used
+0000000000000020 r __abi_tag
+0000000000000000 D __data_start
+                 U __libc_start_main
+0000000000000030 T _dl_relocate_static_pie
+0000000000000000 T _start
+0000000000000000 W data_start
+                 U main
+$ nm -D /lib/x86_64-linux-gnu/libc.so.6 | grep ' printf@'
+00000000000598c0 T printf@@GLIBC_2.2.5

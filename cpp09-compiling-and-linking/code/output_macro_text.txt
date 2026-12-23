@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -E macro.cpp | tail -n 3
+int main() {
+    std::println("{}", 2 + 3 * 2 + 3);
+}

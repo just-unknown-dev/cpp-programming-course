@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -c half_main.cpp
+$ objdump -d -C -M intel --disassemble=main half_main.o | grep -m1 -A1 call
+   d:	e8 00 00 00 00       	call   12 <main+0x12>
+  12:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax

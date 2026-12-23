@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -g -c main.cpp
+$ g++ -o app main.o
+/usr/bin/ld: main.o: in function `main':
+/cpp09/main.cpp:6:(.text+0xa): undefined reference to `square(int)'
+collect2: error: ld returned 1 exit status

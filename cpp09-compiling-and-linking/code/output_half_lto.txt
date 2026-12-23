@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -flto -o half half_main.cpp half.cpp
+half_main.cpp:3:5: warning: type of 'half' does not match original declaration [-Wlto-type-mismatch]
+    3 | int half(int n);
+      |     ^
+half.cpp:1:8: note: return value type mismatch
+    1 | double half(int n) {
+      |        ^
+half.cpp:1:8: note: type 'double' should match type 'int'
+half.cpp:1:8: note: 'half' was previously declared here
+half.cpp:1:8: note: code may be misoptimized unless '-fno-strict-aliasing' is used
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information

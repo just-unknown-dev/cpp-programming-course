@@ -1,0 +1,3 @@
+$ g++ -o app main.o square.o
+$ ./app
+49

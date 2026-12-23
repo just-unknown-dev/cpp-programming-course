@@ -1,0 +1,21 @@
+$ g++ -std=c++23 -c half.cpp
+$ nm half.o
+0000000000000000 T _Z4halfi
+$ objdump -d -C -M intel --disassemble="half(int)" half.o
+
+half.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <half(int)>:
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	89 7d fc             	mov    DWORD PTR [rbp-0x4],edi
+   7:	66 0f ef c0          	pxor   xmm0,xmm0
+   b:	f2 0f 2a 45 fc       	cvtsi2sd xmm0,DWORD PTR [rbp-0x4]
+  10:	f2 0f 10 0d 00 00 00 	movsd  xmm1,QWORD PTR [rip+0x0]        # 18 <half(int)+0x18>
+  17:	00 
+  18:	f2 0f 5e c1          	divsd  xmm0,xmm1
+  1c:	5d                   	pop    rbp
+  1d:	c3                   	ret

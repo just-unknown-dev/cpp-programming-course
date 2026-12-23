@@ -1,0 +1,4 @@
+typo_include preprocess:FAILED
+wrong_type preprocess:ok compile:FAILED
+no_body preprocess:ok compile:ok assemble:ok link:FAILED
+main preprocess:ok compile:ok assemble:ok link:ok start:FAILED

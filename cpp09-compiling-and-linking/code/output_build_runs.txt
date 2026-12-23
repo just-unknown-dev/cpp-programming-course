@@ -1,0 +1,10 @@
+scratch 24.231
+one_change 1.224
+scratch 24.548
+one_change 1.398
+scratch 23.593
+one_change 1.480
+scratch 24.079
+one_change 1.241
+scratch 22.091
+one_change 1.343

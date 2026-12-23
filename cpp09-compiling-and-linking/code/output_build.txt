@@ -1,0 +1,27 @@
+$ ls *.cpp | wc -l
+21
+$ cat part7.cpp
+#include <print>
+
+void part7() {
+    std::println("part 7");
+}
+$ time g++ -std=c++23 -c *.cpp
+
+real	0m23.414s
+user	0m21.671s
+sys	0m1.712s
+$ g++ -o app *.o
+$ sed -i 's/part 7/part 7, changed/' part7.cpp
+$ time g++ -std=c++23 -c part7.cpp
+
+real	0m1.163s
+user	0m1.100s
+sys	0m0.060s
+$ time g++ -o app *.o
+
+real	0m0.112s
+user	0m0.074s
+sys	0m0.038s
+$ ./app | grep changed
+part 7, changed

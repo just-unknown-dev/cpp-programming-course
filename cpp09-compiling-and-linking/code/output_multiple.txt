@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -c main.cpp square.cpp utils.cpp
+$ g++ -o app main.o square.o utils.o
+/usr/bin/ld: utils.o: in function `square(int)':
+utils.cpp:(.text+0x0): multiple definition of `square(int)'; square.o:square.cpp:(.text+0x0): first defined here
+collect2: error: ld returned 1 exit status

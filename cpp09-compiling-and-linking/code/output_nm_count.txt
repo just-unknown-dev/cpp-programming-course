@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -c main_println.cpp
+$ nm main.o | wc -l
+3
+$ nm main_println.o | wc -l
+837

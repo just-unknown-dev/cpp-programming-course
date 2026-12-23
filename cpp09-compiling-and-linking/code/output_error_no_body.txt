@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o app no_body.cpp
+/usr/bin/ld: /tmp/ccfPgLg7.o: in function `main':
+no_body.cpp:(.text+0xe): undefined reference to `cube(int)'
+collect2: error: ld returned 1 exit status

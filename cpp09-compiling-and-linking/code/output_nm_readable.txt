@@ -1,0 +1,6 @@
+$ nm -C main.o
+                 U square(int)
+0000000000000000 T main
+                 U printf
+$ nm -C square.o
+0000000000000000 T square(int)

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o area area_main_fixed.cpp area.cpp
+$ ./area
+12.57

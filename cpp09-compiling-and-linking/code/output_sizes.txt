@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -o app main.cpp square.cpp
+$ g++ -std=c++23 -static -o app_static main.cpp square.cpp
+$ ./app_static
+49
+$ ls -l app app_static
+-rwxr-xr-x 1 root root  15760 Dec 23 06:05 app
+-rwxr-xr-x 1 root root 937136 Dec 23 06:05 app_static
+$ ldd app_static
+	not a dynamic executable

@@ -1,0 +1,8 @@
+g++ (GCC) 16.2.0
+Debian clang version 23.1.8 (++20261201073837+07d1eed783f3-1~exp1~20261201193948.103)
+GNU ld (GNU Binutils for Debian) 2.44
+GNU objdump (GNU Binutils for Debian) 2.44
+ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
+binutils 2.44-3
+clang-23 1:23.1.8~++20261201073837+07d1eed783f3-1~exp1~20261201193948.103
+libc++-23-dev 1:23.1.8~++20261201073837+07d1eed783f3-1~exp1~20261201193948.103

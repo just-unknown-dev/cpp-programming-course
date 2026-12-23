@@ -1,0 +1,19 @@
+$ g++ -std=c++23 -O2 -S -masm=intel square.cpp
+$ cat square.s
+	.file	"square.cpp"
+	.intel_syntax noprefix
+	.text
+	.p2align 4
+	.globl	"_Z6squarei"
+	.type	"_Z6squarei", @function
+"_Z6squarei":
+.LFB0:
+	.cfi_startproc
+	imul	edi, edi
+	mov	eax, edi
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	"_Z6squarei", .-"_Z6squarei"
+	.ident	"GCC: (GNU) 16.2.0"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,6 @@
+$ nm main.o
+                 U _Z6squarei
+0000000000000000 T main
+                 U printf
+$ nm square.o
+0000000000000000 T _Z6squarei

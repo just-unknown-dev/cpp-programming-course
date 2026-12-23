@@ -1,0 +1,4 @@
+$ nm -C area_main.o | grep area
+                 U area(int)
+$ nm -C area.o
+0000000000000000 T area(double)
