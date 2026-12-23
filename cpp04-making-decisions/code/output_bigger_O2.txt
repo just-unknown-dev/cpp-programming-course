@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -O2 -c bigger.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn bigger.o | sed -n "/<bigger(int, int)>:/,\$p"
+<bigger(int, int)>:
+	cmp    edi,esi
+	mov    eax,esi
+	cmovge eax,edi
+	ret

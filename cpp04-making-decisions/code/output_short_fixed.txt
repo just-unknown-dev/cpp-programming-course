@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -o guess guess_fixed.cpp
+$ ./guess
+Guess my number: 3
+Nope.
+$ ./guess
+Guess my number: 7
+You got it!

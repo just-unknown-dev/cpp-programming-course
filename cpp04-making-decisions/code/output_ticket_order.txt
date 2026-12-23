@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o ticket_order ticket_order.cpp
+$ ./ticket_order
+Age? 8
+Adult ticket: $12

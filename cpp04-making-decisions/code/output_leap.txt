@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -Wall -o leap leap.cpp
+$ ./leap
+2024
+2024: leap
+$ ./leap
+1900
+1900: not leap
+$ ./leap
+2000
+2000: leap
+$ ./leap
+2026
+2026: not leap

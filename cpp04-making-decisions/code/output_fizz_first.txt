@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -o fizz_first fizz_first.cpp
+$ ./fizz_first
+9
+Fizz
+$ ./fizz_first
+10
+Buzz
+$ ./fizz_first
+15
+Fizz

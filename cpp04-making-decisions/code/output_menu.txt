@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o menu menu.cpp
+$ ./menu
+1 coffee, 2 tea, 3 water: 2
+Tea: $2.75
+$ ./menu
+1 coffee, 2 tea, 3 water: 9
+Not on the menu.

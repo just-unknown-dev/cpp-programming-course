@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o vowel vowel.cpp
+$ ./vowel
+A letter: e
+'e' is a vowel.
+$ ./vowel
+A letter: z
+'z' is not a vowel.

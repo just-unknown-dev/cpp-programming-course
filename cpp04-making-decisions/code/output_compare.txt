@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o compare compare.cpp
+$ ./compare
+false true false
+false true true
+false
+0.30000000000000004
+true

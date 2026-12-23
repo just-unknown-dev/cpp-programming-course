@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -Wall -o fizzbuzz fizzbuzz.cpp
+$ ./fizzbuzz
+15
+FizzBuzz
+$ ./fizzbuzz
+9
+Fizz
+$ ./fizzbuzz
+10
+Buzz
+$ ./fizzbuzz
+7
+7

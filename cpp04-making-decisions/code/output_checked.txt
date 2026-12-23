@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o checked checked.cpp
+$ ./checked
+Age? 21
+Next year you'll be 22.
+$ ./checked
+Age? twenty
+That's not a number.

@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -o ticket ticket.cpp
+$ ./ticket
+Age? 8
+Child ticket: $5
+$ ./ticket
+Age? 30
+Adult ticket: $12
+$ ./ticket
+Age? 70
+Senior ticket: $7

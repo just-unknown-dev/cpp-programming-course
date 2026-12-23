@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o yoda_typo yoda_typo.cpp
+yoda_typo.cpp: In function 'int main()':
+yoda_typo.cpp:5:9: error: lvalue required as left operand of assignment
+    5 |     if (7 = guess) {
+      |         ^

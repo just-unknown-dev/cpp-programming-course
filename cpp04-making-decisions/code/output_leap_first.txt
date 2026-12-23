@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o leap_first leap_first.cpp
+$ ./leap_first
+2024
+2024: leap
+$ ./leap_first
+1900
+1900: leap

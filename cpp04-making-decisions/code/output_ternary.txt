@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o ternary ternary.cpp
+$ ./ternary
+7 is odd
+bigger: 30

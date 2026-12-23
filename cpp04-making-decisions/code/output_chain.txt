@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -Wall -o chain chain.cpp
+chain.cpp: In function 'int main()':
+chain.cpp:5:26: warning: comparisons like 'X<=Y<=Z' do not have their mathematical meaning [-Wparentheses]
+    5 |     std::println("{}", a > b > c);
+      |                        ~~^~~
+$ ./chain
+false
+true
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o chain chain.cpp
+chain.cpp:5:30: error: chained comparison 'X > Y > Z' does not behave the same as a mathematical expression [-Wparentheses]
+    5 |     std::println("{}", a > b > c);
+      |                              ^
+1 error generated.

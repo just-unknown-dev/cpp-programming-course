@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o menu menu_nobreak.cpp
+menu_nobreak.cpp: In function 'int main()':
+menu_nobreak.cpp:10:21: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   10 |         std::println("Coffee: $3.50");
+      |         ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+menu_nobreak.cpp:11:5: note: here
+   11 |     case 2:
+      |     ^~~~
+$ ./menu
+1 coffee, 2 tea, 3 water: 1
+Coffee: $3.50
+Tea: $2.75

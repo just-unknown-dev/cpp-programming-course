@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o guess guess.cpp
+guess.cpp: In function 'int main()':
+guess.cpp:8:15: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+    8 |     if (guess = 7) {
+      |         ~~~~~~^~~

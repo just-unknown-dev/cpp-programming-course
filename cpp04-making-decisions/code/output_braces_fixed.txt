@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o braces braces_fixed.cpp
+$ ./braces
+Age? 12
+Sorry, adults only.
+$ ./braces
+Age? 30
+Welcome in!

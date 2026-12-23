@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o ride ride.cpp
+$ ./ride
+false
+true
+true

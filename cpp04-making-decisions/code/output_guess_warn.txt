@@ -1,0 +1,18 @@
+$ g++ -std=c++23 -Wall -o guess guess.cpp
+guess.cpp: In function 'int main()':
+guess.cpp:8:15: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+    8 |     if (guess = 7) {
+      |         ~~~~~~^~~
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o guess guess.cpp
+guess.cpp:8:15: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+    8 |     if (guess = 7) {
+      |         ~~~~~~^~~
+guess.cpp:8:15: note: place parentheses around the assignment to silence this warning
+    8 |     if (guess = 7) {
+      |               ^  
+      |         (        )
+guess.cpp:8:15: note: use '==' to turn this assignment into an equality comparison
+    8 |     if (guess = 7) {
+      |               ^
+      |               ==
+1 warning generated.

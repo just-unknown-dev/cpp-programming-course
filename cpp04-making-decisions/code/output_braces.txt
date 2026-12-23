@@ -1,0 +1,21 @@
+$ g++ -std=c++23 -Wall -o braces braces.cpp
+braces.cpp: In function 'int main()':
+braces.cpp:8:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+    8 |     if (age < 18)
+      |     ^~
+braces.cpp:10:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   10 |         return 1;
+      |         ^~~~~~
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o braces braces.cpp
+braces.cpp:10:9: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+   10 |         return 1;
+      |         ^
+braces.cpp:8:5: note: previous statement is here
+    8 |     if (age < 18)
+      |     ^
+1 warning generated.
+$ ./braces
+Age? 12
+Sorry, adults only.
+$ ./braces
+Age? 30

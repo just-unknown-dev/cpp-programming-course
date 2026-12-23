@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o switch_double switch_double.cpp
+switch_double.cpp: In function 'int main()':
+switch_double.cpp:5:13: error: switch quantity not an integer
+    5 |     switch (price) {
+      |             ^~~~~

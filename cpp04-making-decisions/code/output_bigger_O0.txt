@@ -1,0 +1,15 @@
+$ g++ -std=c++23 -O0 -c bigger.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn bigger.o | sed -n "/<bigger(int, int)>:/,\$p"
+<bigger(int, int)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    DWORD PTR [rbp-0x4],edi
+	mov    DWORD PTR [rbp-0x8],esi
+	mov    eax,DWORD PTR [rbp-0x4]
+	cmp    eax,DWORD PTR [rbp-0x8]
+	jle    <bigger(int, int)+0x17>
+	mov    eax,DWORD PTR [rbp-0x4]
+	jmp    <bigger(int, int)+0x1a>
+	mov    eax,DWORD PTR [rbp-0x8]
+	pop    rbp
+	ret
