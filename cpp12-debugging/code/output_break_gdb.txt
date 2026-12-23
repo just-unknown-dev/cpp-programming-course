@@ -1,0 +1,18 @@
+$ gdb -q average
+Reading symbols from average...
+(gdb) set breakpoint always-inserted on
+(gdb) break average
+Breakpoint 1 at 0x404562: file average.cpp, line 5.
+(gdb) run
+Starting program: /cpp12/average 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, average (scores=std::vector of length 4, capacity 4 = {...})
+    at average.cpp:5
+5	    double total = 0;
+(gdb) continue
+Continuing.
+average: 59.75
+[Inferior 1 (process 323) exited normally]
+(gdb) quit

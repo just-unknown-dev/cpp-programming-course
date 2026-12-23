@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -o lives lives.cpp
+In function 'void save_score(Player&, int, int)',
+    inlined from 'int main()' at lives.cpp:16:15:
+lives.cpp:9:19: warning: array subscript 3 is above array bounds of 'int [3]' [-Warray-bounds=]
+    9 |     p.scores[round] = points;
+      |     ~~~~~~~~~~~~~~^
+lives.cpp: In function 'int main()':
+lives.cpp:4:9: note: while referencing 'Player::scores'
+    4 |     int scores[3] = {0, 0, 0};
+      |         ^~~~~~

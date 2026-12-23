@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -g -o lockers lockers_fixed.cpp
+$ ./lockers
+2206: index 2
+7777: index -1

@@ -1,0 +1,27 @@
+$ objdump --dwarf=decodedline average | grep "^average.cpp "
+average.cpp                                4            0x404556               x
+average.cpp                                5            0x404562               x
+average.cpp                                6            0x40456b               x
+average.cpp                                6            0x404573               x
+average.cpp                                7            0x404575               x
+average.cpp                                7            0x404588               x
+average.cpp                                6            0x4045a0               x
+average.cpp                                6            0x4045a5               x
+average.cpp                                6            0x4045b1               x
+average.cpp                                9            0x4045bc               x
+average.cpp                                9            0x4045c8               x
+average.cpp                                9            0x4045f1               x
+average.cpp                                9            0x4045fa        
+average.cpp                               10            0x4045fe               x
+average.cpp                               12            0x404600               x
+average.cpp                               13            0x404609               x
+average.cpp                               13            0x40461d               x
+average.cpp                               14            0x404631               x
+average.cpp                               14            0x404642               x
+average.cpp                               15            0x404646               x
+average.cpp                               16            0x40466d               x
+average.cpp                               16            0x404679        
+average.cpp                               16            0x40467e        
+average.cpp                               16            0x404680        
+average.cpp                               16            0x40469a        
+average.cpp                                -            0x4046a0

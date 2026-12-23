@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o players players_fixed.cpp
+$ ./players
+first: Ada

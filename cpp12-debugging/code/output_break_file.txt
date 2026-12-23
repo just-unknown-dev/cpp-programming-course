@@ -1,0 +1,2 @@
+$ objdump -d -M intel average | grep 404562:
+  404562:	66 0f ef c0          	pxor   xmm0,xmm0

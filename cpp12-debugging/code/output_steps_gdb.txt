@@ -1,0 +1,32 @@
+$ g++ -std=c++23 -Wall -Wextra -g -o steps steps.cpp
+$ gdb -q steps
+Reading symbols from steps...
+(gdb) run
+Starting program: /cpp12/steps 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+^C
+Program received signal SIGINT, Interrupt.
+main () at steps.cpp:5
+5	    for (double x = 0.0; x != 1.0; x += 0.1) {
+(gdb) print x
+$1 = 35558855.235750578
+(gdb) break 6 if steps == 10
+Breakpoint 1 at 0x404560: file steps.cpp, line 6.
+(gdb) run
+The program being debugged has been started already.
+Start it from the beginning? (y or n) y
+Starting program: /cpp12/steps 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at steps.cpp:6
+6	        ++steps;
+(gdb) print x
+$2 = 0.99999999999999989
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 535] will be killed.
+
+Quit anyway? (y or n) y

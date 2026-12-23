@@ -1,0 +1,33 @@
+$ gdb -q lives
+Reading symbols from lives...
+(gdb) break 14
+Breakpoint 1 at 0x40458b: file lives.cpp, line 14.
+(gdb) run
+Starting program: /cpp12/lives 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at lives.cpp:14
+14	    save_score(ada, 1, 120);
+(gdb) watch ada.lives
+Hardware watchpoint 2: ada.lives
+(gdb) continue
+Continuing.
+
+Hardware watchpoint 2: ada.lives
+
+Old value = 3
+New value = 250
+save_score (p=..., round=3, points=250) at lives.cpp:10
+10	}
+(gdb) bt
+#0  save_score (p=..., round=3, points=250) at lives.cpp:10
+#1  0x00000000004045cd in main () at lives.cpp:16
+(gdb) print p
+$1 = (Player &) @0x7fffffffe960: {scores = {0, 120, 80}, lives = 250}
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 256] will be killed.
+
+Quit anyway? (y or n) y

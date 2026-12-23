@@ -1,0 +1,82 @@
+$ lldb average
+(lldb) target create "average"
+Current executable set to '/cpp12/average' (x86_64).
+(lldb) b main
+Breakpoint 1: where = average`main + 9 at average.cpp:13:43, address = 0x0000000000404609
+(lldb) run
+Process 380 launched: '/cpp12/average' (x86_64)
+Process 380 stopped
+* thread #1, name = 'average', stop reason = breakpoint 1.1
+      frame #0: 0x0000000000404609 average`main at average.cpp:13:43
+   10  	}
+   11  	
+   12  	int main() {
+-> 13  	    std::vector<int> scores{72, 85, 90, 64};
+    	                                          ^
+   14  	    double result = average(scores);
+   15  	    std::println("average: {}", result);
+   16  	}
+(lldb) n
+Process 380 stopped
+* thread #1, name = 'average', stop reason = step over
+      frame #0: 0x0000000000404631 average`main at average.cpp:14:28
+   11  	
+   12  	int main() {
+   13  	    std::vector<int> scores{72, 85, 90, 64};
+-> 14  	    double result = average(scores);
+    	                           ^
+   15  	    std::println("average: {}", result);
+   16  	}
+(lldb) s
+Process 380 stopped
+* thread #1, name = 'average', stop reason = step in
+      frame #0: 0x0000000000404562 average`average(scores=size=4) at average.cpp:5:12
+   2   	#include <vector>
+   3   	
+   4   	double average(const std::vector<int>& scores) {
+-> 5   	    double total = 0;
+    	           ^
+   6   	    for (std::size_t i = 1; i < scores.size(); ++i) {
+   7   	        total += scores[i];
+   8   	    }
+(lldb) n
+Process 380 stopped
+* thread #1, name = 'average', stop reason = step over
+      frame #0: 0x000000000040456b average`average(scores=size=4) at average.cpp:6:22
+   3   	
+   4   	double average(const std::vector<int>& scores) {
+   5   	    double total = 0;
+-> 6   	    for (std::size_t i = 1; i < scores.size(); ++i) {
+    	                     ^
+   7   	        total += scores[i];
+   8   	    }
+   9   	    return total / scores.size();
+(lldb) n
+Process 380 stopped
+* thread #1, name = 'average', stop reason = step over
+      frame #0: 0x0000000000404575 average`average(scores=size=4) at average.cpp:7:26
+   4   	double average(const std::vector<int>& scores) {
+   5   	    double total = 0;
+   6   	    for (std::size_t i = 1; i < scores.size(); ++i) {
+-> 7   	        total += scores[i];
+    	                         ^
+   8   	    }
+   9   	    return total / scores.size();
+   10  	}
+(lldb) v i total
+(std::size_t) i = 1
+(double) total = 0
+(lldb) p scores[0]
+(const __gnu_cxx::__alloc_traits<std::allocator<int> >::value_type) 72
+(lldb) bt
+* thread #1, name = 'average', stop reason = step over
+  * frame #0: 0x0000000000404575 average`average(scores=size=4) at average.cpp:7:26
+    frame #1: 0x000000000040463d average`main at average.cpp:14:28
+    frame #2: 0x00007ffff7a1dca8 libc.so.6`___lldb_unnamed_symbol_29c30 + 120
+    frame #3: 0x00007ffff7a1dd65 libc.so.6`__libc_start_main + 133
+    frame #4: 0x0000000000404491 average`_start + 33
+(lldb) c
+Process 380 resuming
+average: 59.75
+Process 380 exited with status = 0 (0x00000000) 
+(lldb) quit

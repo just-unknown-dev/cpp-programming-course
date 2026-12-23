@@ -1,0 +1,43 @@
+$ g++ -std=c++23 -Wall -Wextra -g -o lockers lockers.cpp
+$ ./lockers
+2206: index 2
+/usr/local/include/c++/16.2.0/bits/stl_vector.h:1272: constexpr std::vector< <template-parameter-1-1>, <template-parameter-1-2> >::const_reference std::vector< <template-parameter-1-1>, <template-parameter-1-2> >::operator[](size_type) const [with _Tp = int; _Alloc = std::allocator<int>; const_reference = const int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+Aborted (core dumped)
+$ gdb -q lockers
+Reading symbols from lockers...
+(gdb) run
+Starting program: /cpp12/lockers 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+2206: index 2
+/usr/local/include/c++/16.2.0/bits/stl_vector.h:1272: constexpr std::vector< <template-parameter-1-1>, <template-parameter-1-2> >::const_reference std::vector< <template-parameter-1-1>, <template-parameter-1-2> >::operator[](size_type) const [with _Tp = int; _Alloc = std::allocator<int>; const_reference = const int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+
+Program received signal SIGABRT, Aborted.
+0x00007ffff7a8851c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+(gdb) bt
+#0  0x00007ffff7a8851c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7a33c42 in raise () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffff7a1c4ac in abort () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007ffff7db2b14 in std::__glibcxx_assert_fail(char const*, int, char const*, char const*) () from /usr/local/lib64/libstdc++.so.6
+#4  0x000000000040800f in std::vector<int, std::allocator<int> >::operator[] (
+    this=0x7fffffffe910, __n=4)
+    at /usr/local/include/c++/16.2.0/bits/stl_vector.h:1272
+#5  0x0000000000404587 in find_code (
+    codes=std::vector of length 4, capacity 4 = {...}, wanted=7777)
+    at lockers.cpp:6
+#6  0x0000000000404615 in main () at lockers.cpp:15
+(gdb) up 5
+#5  0x0000000000404587 in find_code (
+    codes=std::vector of length 4, capacity 4 = {...}, wanted=7777)
+    at lockers.cpp:6
+6	    while (codes[i] != wanted) {
+(gdb) print i
+$1 = 4
+(gdb) print codes
+$2 = std::vector of length 4, capacity 4 = {4071, 1180, 2206, 9513}
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 111] will be killed.
+
+Quit anyway? (y or n) y

@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -Wall -o total total.cpp
+total.cpp: In function 'int main()':
+total.cpp:6:5: error: expected ',' or ';' before 'int'
+    6 |     int total = 0;
+      |     ^~~
+total.cpp:8:9: error: 'total' was not declared in this scope
+    8 |         total += score;
+      |         ^~~~~
+total.cpp:10:31: error: 'total' was not declared in this scope
+   10 |     std::println("total: {}", total);
+      |                               ^~~~~

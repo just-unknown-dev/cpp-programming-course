@@ -1,0 +1,2 @@
+$ bash peek.sh average 0x404562
+ cc 0f ef c0

@@ -1,0 +1,24 @@
+$ g++ -std=c++23 -O2 -o codes codes.cpp
+$ ./codes
+Segmentation fault (core dumped)
+$ g++ -std=c++23 -O2 -g -o codes codes.cpp
+$ gdb -q codes
+Reading symbols from codes...
+(gdb) run
+Starting program: /cpp12/codes 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00000000004025a7 in main () at codes.cpp:7
+7	    while (codes[i] != 7777) {
+(gdb) bt
+#0  0x00000000004025a7 in main () at codes.cpp:7
+(gdb) print i
+$1 = 15188
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 580] will be killed.
+
+Quit anyway? (y or n) y

@@ -1,0 +1,2 @@
+$ cmp without_g.text lockers.text && echo same machine code
+same machine code

@@ -1,0 +1,27 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -g -o lockers lockers.cpp
+$ gdb -q lockers
+Reading symbols from lockers...
+(gdb) run
+Starting program: /cpp12/lockers 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+2206: index 2
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00000000004025e7 in find_code (codes=..., wanted=<optimized out>)
+    at lockers.cpp:6
+6	    while (codes[i] != wanted) {
+(gdb) bt
+#0  0x00000000004025e7 in find_code (codes=..., wanted=<optimized out>)
+    at lockers.cpp:6
+#1  main () at lockers.cpp:15
+(gdb) print i
+$1 = 15188
+(gdb) print codes
+$2 = <optimized out>
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 66] will be killed.
+
+Quit anyway? (y or n) y

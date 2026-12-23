@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -o players players.cpp 2> errors.txt
+$ wc -l errors.txt
+1373 errors.txt
+$ grep -m 1 -A 1 ^players.cpp errors.txt
+players.cpp:10:14:   required from here
+   10 |     std::sort(players.begin(), players.end());
+$ grep -o "error: .*" errors.txt | sort | uniq -c
+      9 error: no match for 'operator<' (operand types are 'Player' and 'Player')
+      9 error: no match for call to '(std::less<void>) (Player&, Player&)'

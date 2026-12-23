@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o coins coins.cpp
+$ ./coins
+87 cents: 3 coins

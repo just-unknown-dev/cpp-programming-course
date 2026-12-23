@@ -1,0 +1,45 @@
+$ lldb lives
+(lldb) target create "lives"
+Current executable set to '/cpp12/lives' (x86_64).
+(lldb) b 14
+Breakpoint 1: where = lives`main + 36 at lives.cpp:14:15, address = 0x000000000040458b
+(lldb) run
+Process 428 launched: '/cpp12/lives' (x86_64)
+Process 428 stopped
+* thread #1, name = 'lives', stop reason = breakpoint 1.1
+      frame #0: 0x000000000040458b lives`main at lives.cpp:14:15
+   11  	
+   12  	int main() {
+   13  	    Player ada;
+-> 14  	    save_score(ada, 1, 120);
+    	              ^
+   15  	    save_score(ada, 2, 80);
+   16  	    save_score(ada, 3, 250);
+   17  	    std::println("lives: {}", ada.lives);
+(lldb) watchpoint set variable ada.lives
+Watchpoint created: Watchpoint 1: addr = 0x7fffffffe99c, size = 4, state = enabled, type = m
+    watchpoint spec = 'ada.lives'
+    watchpoint resources:
+       #0: addr = 0x7fffffffe99c size = 4
+Watchpoint 1 hit:
+    
+new value: 3
+(lldb) c
+Process 428 resuming
+
+Watchpoint 1 hit:
+old value: 3
+new value: 250
+Process 428 stopped
+* thread #1, name = 'lives', stop reason = watchpoint 1
+      frame #0: 0x0000000000404564 lives`save_score(p=0x00007fffffffe990, round=3, points=250) at lives.cpp:10:1
+   7   	
+   8   	void save_score(Player& p, int round, int points) {
+   9   	    p.scores[round] = points;
+-> 10  	}
+    	^
+   11  	
+   12  	int main() {
+   13  	    Player ada;
+(lldb) quit
+Quitting LLDB will kill one or more processes. Do you really want to proceed: [Y/n] y

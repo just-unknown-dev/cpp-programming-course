@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -o older older.cpp
+$ ./older
+average: 77.75
+$ g++ -std=c++23 -Wall -DDEBUG -o older older.cpp
+$ ./older
+total = 72
+total = 157
+total = 247
+total = 311
+average: 77.75

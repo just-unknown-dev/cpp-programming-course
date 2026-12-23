@@ -1,0 +1,6 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o players players.cpp 2> errors.txt
+$ wc -l errors.txt
+304 errors.txt
+$ tail -n 2 errors.txt
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.

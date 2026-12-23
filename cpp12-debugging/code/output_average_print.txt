@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o average average_print.cpp
+$ ./average
+adding 85
+adding 90
+adding 64
+average: 59.75
+$ ./average > answer.txt
+adding 85
+adding 90
+adding 64
+$ cat answer.txt
+average: 59.75

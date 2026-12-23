@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -g -o average average_assert.cpp
+$ ./average
+average: average_assert.cpp:6: double average(const std::vector<int>&): Assertion `!scores.empty()' failed.
+Aborted (core dumped)
+$ g++ -std=c++23 -Wall -Wextra -DNDEBUG -o average average_assert.cpp
+$ ./average
+average: -nan

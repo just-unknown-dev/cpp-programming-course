@@ -28,6 +28,7 @@ Every command and output in the videos comes from a real run of this code in one
 | CPP09 · From Source to Executable: Compiling & Linking | [`cpp09-compiling-and-linking/`](cpp09-compiling-and-linking/) |
 | CPP10 · Headers, Multiple Files, Namespaces & Modules | [`cpp10-headers-namespaces-and-modules/`](cpp10-headers-namespaces-and-modules/) |
 | CPP11 · CMake: Building Real Projects | [`cpp11-cmake/`](cpp11-cmake/) |
+| CPP12 · Debugging: Reading Errors & Using a Debugger | [`cpp12-debugging/`](cpp12-debugging/) |
 
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 

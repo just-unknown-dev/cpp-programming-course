@@ -1,0 +1,4 @@
+$ ./lockers > out.txt
+Segmentation fault (core dumped)
+$ wc -c out.txt
+0 out.txt

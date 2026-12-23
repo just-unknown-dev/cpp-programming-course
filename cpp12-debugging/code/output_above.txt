@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -o above above.cpp
+$ ./above
+0 scores above 80
+$ g++ -std=c++23 -Wall -o above above.cpp
+above.cpp: In function 'int main()':
+above.cpp:7:19: warning: statement has no effect [-Wunused-value]
+    7 |             count + 1;
+      |             ~~~~~~^~~

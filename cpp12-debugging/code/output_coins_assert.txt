@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o coins coins_assert.cpp
+$ ./coins
+coins: coins_assert.cpp:10: int main(): Assertion `left == 0' failed.
+Aborted (core dumped)

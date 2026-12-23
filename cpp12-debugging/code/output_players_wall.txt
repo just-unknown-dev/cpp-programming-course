@@ -1,0 +1,1373 @@
+In file included from /usr/local/include/c++/16.2.0/algorithm:63,
+                 from players.cpp:1:
+/usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1821:25:   required from 'constexpr void std::__final_insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1821 |           std::__insertion_sort(__first, __first + __threshold, __comp);
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1916:31:   required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1916 |           std::__final_insertion_sort(__first, __last, __comp);
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+ 4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+      |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+players.cpp:10:14:   required from here
+   10 |     std::sort(players.begin(), players.end());
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1781:21: error: no match for call to '(std::less<void>) (Player&, Player&)'
+ 1781 |           if (__comp(*__i, *__first))
+      |               ~~~~~~^~~~~~~~~~~~~~~~
+In file included from /usr/local/include/c++/16.2.0/bits/predefined_ops.h:33,
+                 from /usr/local/include/c++/16.2.0/bits/stl_algobase.h:70,
+                 from /usr/local/include/c++/16.2.0/algorithm:62:
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1781:14:   
+           1781 |           if (__comp(*__i, *__first))
+                |               ~~~~~~^~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__final_insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1821:25:   
+           1821 |           std::__insertion_sort(__first, __first + __threshold, __comp);
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1916:31:   
+           1916 |           std::__final_insertion_sort(__first, __last, __comp);
+                |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+In file included from /usr/local/include/c++/16.2.0/bits/stl_algobase.h:63:
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/local/include/c++/16.2.0/bits/stl_algobase.h:66:
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr void std::__final_insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1821:25:   
+       1821 |           std::__insertion_sort(__first, __first + __threshold, __comp);
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1916:31:   
+       1916 |           std::__final_insertion_sort(__first, __last, __comp);
+            |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1781:21:
+           1781 |           if (__comp(*__i, *__first))
+                |               ~~~~~~^~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1876:25:   required from 'constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1876 |       std::__heap_select(__first, __middle, __last, __comp);
+      |       ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1892:27:   required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+ 1892 |               std::__partial_sort(__first, __last, __last, __comp);
+      |               ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1913 |           std::__introsort_loop(__first, __last,
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ 1914 |                                 std::__lg(__last - __first) * 2,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1915 |                                 __comp);
+      |                                 ~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+ 4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+      |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+players.cpp:10:14:   required from here
+   10 |     std::sort(players.begin(), players.end());
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1595:19: error: no match for call to '(std::less<void>) (Player&, Player&)'
+ 1595 |         if (__comp(*__i, *__first))
+      |             ~~~~~~^~~~~~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1595:12:   
+           1595 |         if (__comp(*__i, *__first))
+                |             ~~~~~~^~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1876:25:   
+           1876 |       std::__heap_select(__first, __middle, __last, __comp);
+                |       ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1892:27:   
+           1892 |               std::__partial_sort(__first, __last, __last, __comp);
+                |               ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1876:25:   
+       1876 |       std::__heap_select(__first, __middle, __last, __comp);
+            |       ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1892:27:   
+       1892 |               std::__partial_sort(__first, __last, __last, __comp);
+            |               ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1595:19:
+           1595 |         if (__comp(*__i, *__first))
+                |             ~~~~~~^~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1864 |                                   __comp);
+      |                                   ~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+ 1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1913 |           std::__introsort_loop(__first, __last,
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ 1914 |                                 std::__lg(__last - __first) * 2,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1915 |                                 __comp);
+      |                                 ~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+ 4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+      |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+players.cpp:10:14:   required from here
+   10 |     std::sort(players.begin(), players.end());
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:91:17: error: no match for call to '(std::less<void>) (Player&, Player&)'
+   91 |       if (__comp(*__a, *__b))
+      |           ~~~~~~^~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:91:17:   
+             91 |       if (__comp(*__a, *__b))
+                |           ~~~~~~^~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+           1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+                |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1864 |                                   __comp);
+                |                                   ~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+       1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+            |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1864 |                                   __comp);
+            |                                   ~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:91:17:
+             91 |       if (__comp(*__a, *__b))
+                |           ~~~~~~^~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:93:21: error: no match for call to '(std::less<void>) (Player&, Player&)'
+   93 |           if (__comp(*__b, *__c))
+      |               ~~~~~~^~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:93:14:   
+             93 |           if (__comp(*__b, *__c))
+                |               ~~~~~~^~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+           1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+                |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1864 |                                   __comp);
+                |                                   ~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+       1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+            |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1864 |                                   __comp);
+            |                                   ~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:93:21:
+             93 |           if (__comp(*__b, *__c))
+                |               ~~~~~~^~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:95:26: error: no match for call to '(std::less<void>) (Player&, Player&)'
+   95 |           else if (__comp(*__a, *__c))
+      |                    ~~~~~~^~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:95:19:   
+             95 |           else if (__comp(*__a, *__c))
+                |                    ~~~~~~^~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+           1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+                |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1864 |                                   __comp);
+                |                                   ~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+       1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+            |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1864 |                                   __comp);
+            |                                   ~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:95:26:
+             95 |           else if (__comp(*__a, *__c))
+                |                    ~~~~~~^~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:100:22: error: no match for call to '(std::less<void>) (Player&, Player&)'
+  100 |       else if (__comp(*__a, *__c))
+      |                ~~~~~~^~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:100:22:   
+            100 |       else if (__comp(*__a, *__c))
+                |                ~~~~~~^~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+           1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+                |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1864 |                                   __comp);
+                |                                   ~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+       1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+            |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1864 |                                   __comp);
+            |                                   ~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:100:22:
+            100 |       else if (__comp(*__a, *__c))
+                |                ~~~~~~^~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:102:22: error: no match for call to '(std::less<void>) (Player&, Player&)'
+  102 |       else if (__comp(*__b, *__c))
+      |                ~~~~~~^~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:102:22:   
+            102 |       else if (__comp(*__b, *__c))
+                |                ~~~~~~^~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+           1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+                |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1864 |                                   __comp);
+                |                                   ~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1863:34:   
+       1863 |       std::__move_median_to_first(__first, __second, __mid, __last - _Dist(1),
+            |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1864 |                                   __comp);
+            |                                   ~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:102:22:
+            102 |       else if (__comp(*__b, *__c))
+                |                ~~~~~~^~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr _RandomAccessIterator std::__unguarded_partition(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1865:40:   required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1865 |       return std::__unguarded_partition(__second, __last, __first, __comp);
+      |              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+ 1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+ 1913 |           std::__introsort_loop(__first, __last,
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ 1914 |                                 std::__lg(__last - __first) * 2,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1915 |                                 __comp);
+      |                                 ~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+ 4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+      |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+players.cpp:10:14:   required from here
+   10 |     std::sort(players.begin(), players.end());
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1839:24: error: no match for call to '(std::less<void>) (Player&, Player&)'
+ 1839 |           while (__comp(*__first, *__pivot))
+      |                  ~~~~~~^~~~~~~~~~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1839:17:   
+           1839 |           while (__comp(*__first, *__pivot))
+                |                  ~~~~~~^~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1865:40:   
+           1865 |       return std::__unguarded_partition(__second, __last, __first, __comp);
+                |              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr _RandomAccessIterator std::__unguarded_partition(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1865:40:   
+       1865 |       return std::__unguarded_partition(__second, __last, __first, __comp);
+            |              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1839:24:
+           1839 |           while (__comp(*__first, *__pivot))
+                |                  ~~~~~~^~~~~~~~~~~~~~~~~~~~
+/usr/local/include/c++/16.2.0/bits/stl_algo.h:1842:24: error: no match for call to '(std::less<void>) (Player&, Player&)'
+ 1842 |           while (__comp(*__pivot, *__last))
+      |                  ~~~~~~^~~~~~~~~~~~~~~~~~~
+  • there are 2 candidates
+    /usr/local/include/c++/16.2.0/bits/stl_function.h:594:12:
+      594 |     struct less<void>
+          |            ^~~~~~~~~~
+    • candidate 1: 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:598:9:
+        598 |         operator()(_Tp&& __t, _Up&& __u) const
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        • /usr/local/include/c++/16.2.0/bits/stl_function.h: In substitution of 'template<class _Tp, class _Up> constexpr decltype ((forward<_Tp>(__t) < forward<_Up>(__u))) std::less<void>::operator()(_Tp&&, _Up&&) const [with _Tp = Player&; _Up = Player&]':
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1842:17:   
+           1842 |           while (__comp(*__pivot, *__last))
+                |                  ~~~~~~^~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1865:40:   
+           1865 |       return std::__unguarded_partition(__second, __last, __first, __comp);
+                |              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+           1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+                |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+           1913 |           std::__introsort_loop(__first, __last,
+                |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+           1914 |                                 std::__lg(__last - __first) * 2,
+                |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           1915 |                                 __comp);
+                |                                 ~~~~~~~
+        • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+           4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+                |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • required from here
+          players.cpp:10:14:   
+             10 |     std::sort(players.begin(), players.end());
+                |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        • error: no match for 'operator<' (operand types are 'Player' and 'Player')
+          /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+            600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+          • there are 7 candidates
+            • candidate 1: 'template<class _T1, class _T2, class _U1, class _U2> constexpr std::common_comparison_category_t<decltype (std::__detail::__synth3way(declval<_T1&>(), declval<_U1&>())), decltype (std::__detail::__synth3way(declval<_T2&>(), declval<_U2&>()))> std::operator<=>(const pair<_T1, _T2>&, const pair<_U1, _U2>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_pair.h:1052:5:
+               1052 |     operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::pair<_T1, _T2>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 2: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:578:5:
+                578 |     operator<=>(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 3: 'template<class _IteratorL, class _IteratorR>  requires  three_way_comparable_with<_IteratorR, _IteratorL, std::partial_ordering> constexpr std::compare_three_way_result_t<_IteratorL, _IteratorR> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)' (reversed)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1687:5:
+               1687 |     operator<=>(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 4: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:596:5:
+                596 |     operator<=>(const reverse_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 5: 'template<class _Iterator>  requires  three_way_comparable<_Iterator, std::partial_ordering> constexpr std::compare_three_way_result_t<_Iterator, _Iterator> std::operator<=>(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)' (rewritten)
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1754:5:
+               1754 |     operator<=>(const move_iterator<_Iterator>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 6: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_IteratorL>&, const reverse_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() > std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:545:5:
+                545 |     operator<(const reverse_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::reverse_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+            • candidate 7: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&) requires requires{{std::operator<::__x->base() < std::operator<::__y->base()} -> decltype(auto) [requires std::convertible_to<<placeholder>, bool>];}'
+              /usr/local/include/c++/16.2.0/bits/stl_iterator.h:1702:5:
+               1702 |     operator<(const move_iterator<_IteratorL>& __x,
+                    |     ^~~~~~~~
+              • template argument deduction/substitution failed:
+                •   'Player' is not derived from 'const std::move_iterator<_IteratorL>'
+                  /usr/local/include/c++/16.2.0/bits/stl_function.h:600:44:
+                    600 |         -> decltype(std::forward<_Tp>(__t) < std::forward<_Up>(__u))
+                        |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+    • /usr/local/include/c++/16.2.0/bits/stl_algo.h: In instantiation of 'constexpr _RandomAccessIterator std::__unguarded_partition(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]':
+    • required from 'constexpr _RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1865:40:   
+       1865 |       return std::__unguarded_partition(__second, __last, __first, __comp);
+            |              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Size = long int; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1897:38:   
+       1897 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+            |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Player*, vector<Player> >; _Compare = less<void>]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:1913:25:   
+       1913 |           std::__introsort_loop(__first, __last,
+            |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+       1914 |                                 std::__lg(__last - __first) * 2,
+            |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       1915 |                                 __comp);
+            |                                 ~~~~~~~
+    • required from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<Player*, vector<Player> >]'
+      /usr/local/include/c++/16.2.0/bits/stl_algo.h:4817:18:   
+       4817 |       std::__sort(__first, __last, __gnu_cxx::__ops::less());
+            |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • required from here
+      players.cpp:10:14:   
+         10 |     std::sort(players.begin(), players.end());
+            |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 2: 'template<class _Tp, class _Up> constexpr bool std::less<void>::operator()(_Tp*, _Up*) const'
+      /usr/local/include/c++/16.2.0/bits/stl_function.h:615:9:
+        615 |         operator()(_Tp* __t, _Up* __u) const noexcept
+            |         ^~~~~~~~
+      • template argument deduction/substitution failed:
+        •   mismatched types '_Tp*' and 'Player'
+          /usr/local/include/c++/16.2.0/bits/stl_algo.h:1842:24:
+           1842 |           while (__comp(*__pivot, *__last))
+                |                  ~~~~~~^~~~~~~~~~~~~~~~~~~

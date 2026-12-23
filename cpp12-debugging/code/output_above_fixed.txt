@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o above above_fixed.cpp
+$ ./above
+2 scores above 80
