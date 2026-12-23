@@ -1,0 +1,11 @@
+$ cmake -B build -G Ninja
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.15.0")
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /cpp13/biggest/build

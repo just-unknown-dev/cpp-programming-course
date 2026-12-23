@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o hand_checks hand_checks.cpp
+$ ./hand_checks
+9
+5
+30
+0

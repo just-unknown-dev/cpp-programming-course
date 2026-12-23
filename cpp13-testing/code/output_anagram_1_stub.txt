@@ -1,0 +1,30 @@
+$ g++ -std=c++23 -Wall -o tests *.cpp -lgtest_main -lgtest
+$ ./tests --gtest_brief=1
+Running main() from ./googletest/src/gtest_main.cc
+anagram_test.cpp:23: Failure
+Expected equality of these values:
+  is_anagram(card.a, card.b)
+    Which is: false
+  card.expected
+    Which is: true
+listen / silent
+
+anagram_test.cpp:23: Failure
+Expected equality of these values:
+  is_anagram(card.a, card.b)
+    Which is: false
+  card.expected
+    Which is: true
+Dormitory / dirty room
+
+anagram_test.cpp:23: Failure
+Expected equality of these values:
+  is_anagram(card.a, card.b)
+    Which is: false
+  card.expected
+    Which is: true
+ / 
+
+[  FAILED  ] Anagram.WholeDeck (3 ms)
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 0 tests.

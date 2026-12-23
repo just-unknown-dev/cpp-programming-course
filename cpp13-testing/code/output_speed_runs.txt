@@ -1,0 +1,10 @@
+sorted true 1.012
+sorted true 1.136
+sorted true 0.955
+sorted true 0.793
+sorted true 1.051
+count true 0.064
+count true 0.056
+count true 0.058
+count true 0.081
+count true 0.054

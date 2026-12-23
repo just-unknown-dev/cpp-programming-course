@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -o t three.cpp -lgtest_main -lgtest
+$ ./t --gtest_brief=1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.

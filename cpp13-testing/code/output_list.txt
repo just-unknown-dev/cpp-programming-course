@@ -1,0 +1,6 @@
+$ ./tests --gtest_list_tests
+Running main() from ./googletest/src/gtest_main.cc
+Biggest.
+  NormalList
+  AllNegative
+  OneNumber

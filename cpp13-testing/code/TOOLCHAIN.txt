@@ -1,0 +1,6 @@
+g++ (GCC) 16.2.0
+cmake version 3.31.6
+ninja 1.12.1
+gcov (GCC) 16.2.0
+libgtest-dev 1.16.0-1
+script from util-linux 2.41.5

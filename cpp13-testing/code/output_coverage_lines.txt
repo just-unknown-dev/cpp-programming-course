@@ -1,0 +1,27 @@
+        -:    0:Source:anagram.cpp
+        -:    0:Graph:tests-anagram.gcno
+        -:    0:Data:tests-anagram.gcda
+        -:    0:Runs:1
+        -:    1:#include "anagram.hpp"
+        -:    2:#include <array>
+        -:    3:#include <cctype>
+        -:    4:
+      121:    5:int slot(unsigned char c) {  // a: 0, b: 1, and so on
+      121:    6:    int letter = std::tolower(c);
+      121:    7:    if (letter >= 'a' && letter < 'z') return letter - 'a';
+        1:    8:    return -1;  // not a letter
+        -:    9:}
+        -:   10:
+        7:   11:bool is_anagram(std::string_view a, std::string_view b) {
+        7:   12:    std::array<int, 26> counts{};
+       37:   13:    for (char c : a) {
+       30:   14:        if (slot(c) >= 0) ++counts[slot(c)];
+        -:   15:    }
+       38:   16:    for (char c : b) {
+       31:   17:        if (slot(c) >= 0) --counts[slot(c)];
+        -:   18:    }
+      129:   19:    for (int count : counts) {
+      126:   20:        if (count != 0) return false;
+        -:   21:    }
+        3:   22:    return true;
+        -:   23:}

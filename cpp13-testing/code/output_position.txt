@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o checks position_checks.cpp
+$ ./checks
+7 cards, 0 failed

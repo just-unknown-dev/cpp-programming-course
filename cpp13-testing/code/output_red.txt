@@ -1,0 +1,29 @@
+$ g++ -std=c++23 -Wall -o tests *.cpp -lgtest_main -lgtest
+$ ./tests
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from Biggest
+[ RUN      ] Biggest.NormalList
+[       OK ] Biggest.NormalList (0 ms)
+[ RUN      ] Biggest.AllNegative
+biggest_test.cpp:9: Failure
+Expected equality of these values:
+  biggest({-3, -7, -1})
+    Which is: 0
+  -1
+
+[  FAILED  ] Biggest.AllNegative (0 ms)
+[ RUN      ] Biggest.OneNumber
+[       OK ] Biggest.OneNumber (0 ms)
+[----------] 3 tests from Biggest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (9 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Biggest.AllNegative
+
+ 1 FAILED TEST
+$ echo $?
+1

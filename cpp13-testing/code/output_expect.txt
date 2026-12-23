@@ -1,0 +1,15 @@
+$ g++ -std=c++23 -Wall -o tests *.cpp -lgtest_main -lgtest
+$ ./tests
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Digits
+[ RUN      ] Digits.Zero
+expect_test.cpp:6: Failure
+Expected equality of these values:
+  result.size()
+    Which is: 0
+  1
+
+/usr/local/include/c++/16.2.0/bits/stl_vector.h:1272: constexpr std::vector<_Tp, _Alloc>::const_reference std::vector<_Tp, _Alloc>::operator[](size_type) const [with _Tp = int; _Alloc = std::allocator<int>; const_reference = const int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+Aborted (core dumped)
