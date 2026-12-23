@@ -1,0 +1,13 @@
+$ ./build/two_sum
+35 + 65
+no pair
+$ ./build/gcd
+12 after 2 steps
+1 after 44 steps
+$ echo 97 | ./build/prime
+97 is prime
+$ echo 4 | ./build/pyramid
+   *
+  ***
+ *****
+*******

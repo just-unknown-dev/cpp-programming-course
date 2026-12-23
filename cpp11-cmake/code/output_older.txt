@@ -1,0 +1,28 @@
+$ mkdir build
+$ cd build
+$ cmake ..
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/build
+$ make
+[ 20%] Building CXX object CMakeFiles/mathx.dir/mathx/gcd.cpp.o
+[ 40%] Building CXX object CMakeFiles/mathx.dir/mathx/prime.cpp.o
+[ 60%] Linking CXX static library libmathx.a
+[ 60%] Built target mathx
+[ 80%] Building CXX object CMakeFiles/primes.dir/primes.cpp.o
+[100%] Linking CXX executable primes
+[100%] Built target primes
+$ ./primes
+2 3 5 7 11 13 17 19 23 29 

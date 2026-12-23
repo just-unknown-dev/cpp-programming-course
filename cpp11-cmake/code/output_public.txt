@@ -1,0 +1,16 @@
+$ cmake --build build
+[0/1] Re-running CMake...
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/build
+[1/8] Building CXX object CMakeFiles/mathx.dir/mathx/gcd.cpp.o
+[2/8] Building CXX object CMakeFiles/mathx.dir/mathx/prime.cpp.o
+[3/8] Linking CXX static library libmathx.a
+[4/8] Building CXX object CMakeFiles/primes.dir/primes.cpp.o
+[5/8] Building CXX object CMakeFiles/fraction.dir/fraction.cpp.o
+[6/8] Linking CXX executable primes
+[7/8] Linking CXX executable fraction
+$ ./build/primes
+2 3 5 7 11 13 17 19 23 29 
+$ ./build/fraction
+84/126 = 2/3

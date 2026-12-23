@@ -1,0 +1,10 @@
+one_by_one 14.245
+ninja 2.696
+one_by_one 14.752
+ninja 2.505
+one_by_one 14.216
+ninja 2.774
+one_by_one 13.496
+ninja 2.492
+one_by_one 17.315
+ninja 3.182

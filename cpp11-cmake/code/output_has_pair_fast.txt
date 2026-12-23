@@ -1,0 +1,31 @@
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn fast/two_sum | sed -n '/^<has_pair/,/^$/p'
+<has_pair(std::vector<int, std::allocator<int> > const&, int)>:
+	mov    r8d,esi
+	mov    rcx,QWORD PTR [rdi+0x8]
+	mov    rsi,QWORD PTR [rdi]
+	sub    rcx,rsi
+	je     <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x59>
+	sar    rcx,0x2
+	xor    r9d,r9d
+	add    r9,0x1
+	cmp    r9,rcx
+	jae    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x59>
+	mov    edi,DWORD PTR [rsi+r9*4-0x4]
+	mov    rax,r9
+	jmp    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x49>
+	data16 cs nop WORD PTR [rax+rax*1+0x0]
+	data16 cs nop WORD PTR [rax+rax*1+0x0]
+	nop
+	add    rax,0x1
+	cmp    rax,rcx
+	je     <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x16>
+	mov    edx,DWORD PTR [rsi+rax*4]
+	add    edx,edi
+	cmp    edx,r8d
+	jne    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x40>
+	mov    eax,0x1
+	ret
+	xor    eax,eax
+	ret
+	nop    DWORD PTR [rax+0x0]
+

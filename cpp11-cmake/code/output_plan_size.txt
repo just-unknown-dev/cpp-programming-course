@@ -1,0 +1,4 @@
+$ wc -l CMakeLists.txt build/build.ninja
+   16 CMakeLists.txt
+  246 build/build.ninja
+  262 total

@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -c mathx/gcd.cpp mathx/prime.cpp
+$ ar rcs libmathx.a gcd.o prime.o
+$ g++ -std=c++23 -Imathx -o primes primes.cpp libmathx.a
+$ g++ -std=c++23 -Imathx -o fraction fraction.cpp libmathx.a
+$ g++ -std=c++23 -o two_sum two_sum.cpp
+$ ./primes
+2 3 4 5 7 9 11 13 17 19 23 25 29 

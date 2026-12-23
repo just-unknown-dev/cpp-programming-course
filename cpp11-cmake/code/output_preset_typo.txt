@@ -1,0 +1,6 @@
+$ cmake --preset relase
+CMake Error: No such preset in /toolbox: "relase"
+Available configure presets:
+
+  "debug"
+  "release"

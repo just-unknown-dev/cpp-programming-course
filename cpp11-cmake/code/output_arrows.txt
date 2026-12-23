@@ -1,0 +1,6 @@
+$ grep -A9 'prime.cpp.o:' build/build.ninja | grep -E 'FLAGS|INCLUDES'
+  FLAGS = -std=gnu++23 -Wall -Wextra
+  INCLUDES = -I/toolbox/mathx
+$ grep -A9 'primes.cpp.o:' build/build.ninja | grep -E 'FLAGS|INCLUDES'
+  FLAGS = -std=gnu++23
+  INCLUDES = -I/toolbox/mathx

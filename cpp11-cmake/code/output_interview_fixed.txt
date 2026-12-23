@@ -1,0 +1,5 @@
+$ cmake --build release
+[1/2] Building CXX object CMakeFiles/saved.dir/saved.cpp.o
+[2/2] Linking CXX executable saved
+$ ./release/saved
+2 scores saved

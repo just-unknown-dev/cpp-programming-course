@@ -1,0 +1,4 @@
+$ grep -m1 " FLAGS" slow/build.ninja
+  FLAGS = -std=gnu++23
+$ grep -m1 " FLAGS" fast/build.ninja
+  FLAGS = -O3 -DNDEBUG -std=gnu++23

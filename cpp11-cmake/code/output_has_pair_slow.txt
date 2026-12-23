@@ -1,0 +1,54 @@
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn slow/two_sum | sed -n '/^<has_pair/,/^$/p'
+<has_pair(std::vector<int, std::allocator<int> > const&, int)>:
+	push   rbp
+	mov    rbp,rsp
+	push   rbx
+	sub    rsp,0x28
+	mov    QWORD PTR [rbp-0x28],rdi
+	mov    DWORD PTR [rbp-0x2c],esi
+	mov    QWORD PTR [rbp-0x18],0x0
+	jmp    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x86>
+	mov    rax,QWORD PTR [rbp-0x18]
+	add    rax,0x1
+	mov    QWORD PTR [rbp-0x20],rax
+	jmp    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x6a>
+	mov    rdx,QWORD PTR [rbp-0x18]
+	mov    rax,QWORD PTR [rbp-0x28]
+	mov    rsi,rdx
+	mov    rdi,rax
+	call   <std::vector<int, std::allocator<int> >::operator[](unsigned long) const>
+	mov    ebx,DWORD PTR [rax]
+	mov    rdx,QWORD PTR [rbp-0x20]
+	mov    rax,QWORD PTR [rbp-0x28]
+	mov    rsi,rdx
+	mov    rdi,rax
+	call   <std::vector<int, std::allocator<int> >::operator[](unsigned long) const>
+	mov    eax,DWORD PTR [rax]
+	add    eax,ebx
+	cmp    DWORD PTR [rbp-0x2c],eax
+	sete   al
+	test   al,al
+	je     <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x65>
+	mov    eax,0x1
+	jmp    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0xa6>
+	add    QWORD PTR [rbp-0x20],0x1
+	mov    rax,QWORD PTR [rbp-0x28]
+	mov    rdi,rax
+	call   <std::vector<int, std::allocator<int> >::size() const>
+	cmp    QWORD PTR [rbp-0x20],rax
+	setb   al
+	test   al,al
+	jne    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x28>
+	add    QWORD PTR [rbp-0x18],0x1
+	mov    rax,QWORD PTR [rbp-0x28]
+	mov    rdi,rax
+	call   <std::vector<int, std::allocator<int> >::size() const>
+	cmp    QWORD PTR [rbp-0x18],rax
+	setb   al
+	test   al,al
+	jne    <has_pair(std::vector<int, std::allocator<int> > const&, int)+0x1a>
+	mov    eax,0x0
+	mov    rbx,QWORD PTR [rbp-0x8]
+	leave
+	ret
+

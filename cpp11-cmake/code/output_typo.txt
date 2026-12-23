@@ -1,0 +1,21 @@
+$ cmake -B typo -G Ninja -DCMAKE_BUILD_TYPE=Relase
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/typo
+$ cmake --build typo
+[1/2] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+[2/2] Linking CXX executable two_sum
+$ time ./typo/two_sum
+pair found: false
+
+real	0m2.855s
+user	0m2.854s
+sys	0m0.000s
+$ grep -m1 " FLAGS" typo/build.ninja
+  FLAGS = -std=gnu++23

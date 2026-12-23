@@ -1,0 +1,7 @@
+$ cmake --build build
+[1/4] Building CXX object CMakeFiles/mathx.dir/mathx/prime.cpp.o
+[2/4] Linking CXX static library libmathx.a
+[3/4] Linking CXX executable fraction
+[4/4] Linking CXX executable primes
+$ ./build/primes
+2 3 5 7 11 13 17 19 23 29 

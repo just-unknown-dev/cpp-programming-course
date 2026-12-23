@@ -1,0 +1,4 @@
+$ grep CMAKE_BUILD_TYPE slow/CMakeCache.txt
+CMAKE_BUILD_TYPE:STRING=
+$ grep CMAKE_BUILD_TYPE fast/CMakeCache.txt
+CMAKE_BUILD_TYPE:STRING=Release

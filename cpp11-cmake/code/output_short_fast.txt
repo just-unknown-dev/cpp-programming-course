@@ -1,0 +1,20 @@
+$ cmake -B fast -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/fast
+$ cmake --build fast
+[ 50%] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+[100%] Linking CXX executable two_sum
+[100%] Built target two_sum
+$ time ./fast/two_sum
+pair found: false
+
+real	0m0.131s
+user	0m0.130s
+sys	0m0.000s

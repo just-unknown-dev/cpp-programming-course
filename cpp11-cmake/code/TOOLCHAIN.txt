@@ -1,0 +1,7 @@
+g++ (GCC) 16.2.0
+cmake version 3.31.6
+ninja 1.12.1
+GNU Make 4.4.1
+git version 2.47.3
+GNU objdump (GNU Binutils for Debian) 2.44
+libgtest-dev 1.16.0-1

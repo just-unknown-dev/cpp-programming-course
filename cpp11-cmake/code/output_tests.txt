@@ -1,0 +1,37 @@
+$ cmake -B build -G Ninja
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.15.0")
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/build
+$ cmake --build build
+[1/11] Building CXX object CMakeFiles/mathx.dir/mathx/prime.cpp.o
+[2/11] Building CXX object CMakeFiles/mathx.dir/mathx/gcd.cpp.o
+[3/11] Linking CXX static library libmathx.a
+[4/11] Building CXX object CMakeFiles/primes.dir/primes.cpp.o
+[5/11] Building CXX object CMakeFiles/fraction.dir/fraction.cpp.o
+[6/11] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+[7/11] Linking CXX executable primes
+[8/11] Linking CXX executable fraction
+[9/11] Linking CXX executable two_sum
+[10/11] Building CXX object CMakeFiles/tests.dir/tests.cpp.o
+[11/11] Linking CXX executable tests
+$ ./build/tests
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Mathx
+[ RUN      ] Mathx.GcdOf84And126
+[       OK ] Mathx.GcdOf84And126 (0 ms)
+[ RUN      ] Mathx.NineIsNotPrime
+[       OK ] Mathx.NineIsNotPrime (0 ms)
+[----------] 2 tests from Mathx (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (7 ms total)
+[  PASSED  ] 2 tests.

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Imathx -o primes primes.cpp libmathx.a
+$ ./primes
+2 3 4 5 7 9 11 13 17 19 23 25 29 

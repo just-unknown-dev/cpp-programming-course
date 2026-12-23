@@ -1,0 +1,16 @@
+$ rm -rf build
+$ cmake -B build -G Ninja
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/build
+$ cmake --build build
+[1/2] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+[2/2] Linking CXX executable two_sum
+$ ./build/two_sum
+pair found: false

@@ -1,0 +1,10 @@
+$ cmake --build build
+[1/2] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+FAILED: CMakeFiles/two_sum.dir/two_sum.cpp.o 
+/usr/local/bin/c++    -MD -MT CMakeFiles/two_sum.dir/two_sum.cpp.o -MF CMakeFiles/two_sum.dir/two_sum.cpp.o.d -o CMakeFiles/two_sum.dir/two_sum.cpp.o -c /toolbox/two_sum.cpp
+/toolbox/two_sum.cpp: In function 'int main()':
+/toolbox/two_sum.cpp:16:10: error: 'println' is not a member of 'std'
+   16 |     std::println("pair found: {}", has_pair(costs, 99'999));
+      |          ^~~~~~~
+/toolbox/two_sum.cpp:16:10: note: 'std::println' is only available from C++23 onwards
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.25)
+project(interview LANGUAGES CXX)
+add_executable(saved saved.cpp)
+target_compile_features(saved PRIVATE cxx_std_23)
+target_compile_options(saved PRIVATE -Wall -Wextra)

@@ -1,0 +1,15 @@
+$ cmake --build build
+[0/1] Re-running CMake...
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/build
+[1/6] Building CXX object CMakeFiles/primes.dir/primes.cpp.o
+FAILED: CMakeFiles/primes.dir/primes.cpp.o 
+/usr/local/bin/c++    -MD -MT CMakeFiles/primes.dir/primes.cpp.o -MF CMakeFiles/primes.dir/primes.cpp.o.d -o CMakeFiles/primes.dir/primes.cpp.o -c /toolbox/primes.cpp
+/toolbox/primes.cpp:1:10: fatal error: mathx.hpp: No such file or directory
+    1 | #include "mathx.hpp"
+      |          ^~~~~~~~~~~
+compilation terminated.
+[2/6] Building CXX object CMakeFiles/mathx.dir/mathx/gcd.cpp.o
+[3/6] Building CXX object CMakeFiles/mathx.dir/mathx/prime.cpp.o
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,30 @@
+$ cmake -B debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /interview/debug
+$ cmake --build debug
+[1/2] Building CXX object CMakeFiles/saved.dir/saved.cpp.o
+[2/2] Linking CXX executable saved
+$ ./debug/saved
+2 scores saved
+$ cmake -B release -G Ninja -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /interview/release
+$ cmake --build release
+[1/2] Building CXX object CMakeFiles/saved.dir/saved.cpp.o
+[2/2] Linking CXX executable saved
+$ ./release/saved
+0 scores saved

@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -E saved.cpp | tail -n 5
+   , __builtin_FILE (), __builtin_LINE (), __extension__ __PRETTY_FUNCTION__))
+# 13 "saved.cpp"
+                           ;
+    std::println("{} scores saved", scores.size());
+}
+$ g++ -std=c++23 -DNDEBUG -E saved.cpp | tail -n 5
+   (static_cast<void> (0))
+# 13 "saved.cpp"
+                           ;
+    std::println("{} scores saved", scores.size());
+}

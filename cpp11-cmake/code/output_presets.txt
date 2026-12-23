@@ -1,0 +1,5 @@
+$ cmake --list-presets
+Available configure presets:
+
+  "debug"
+  "release"

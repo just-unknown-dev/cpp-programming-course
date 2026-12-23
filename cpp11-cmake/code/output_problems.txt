@@ -1,0 +1,35 @@
+$ ls *.cpp | wc -l
+11
+$ cmake -B build -G Ninja
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /problems/build
+$ cmake --build build
+[1/22] Building CXX object CMakeFiles/power.dir/power.cpp.o
+[2/22] Building CXX object CMakeFiles/fizzbuzz.dir/fizzbuzz.cpp.o
+[3/22] Building CXX object CMakeFiles/digits.dir/digits.cpp.o
+[4/22] Building CXX object CMakeFiles/pyramid.dir/pyramid.cpp.o
+[5/22] Building CXX object CMakeFiles/reverse.dir/reverse.cpp.o
+[6/22] Building CXX object CMakeFiles/palindrome.dir/palindrome.cpp.o
+[7/22] Building CXX object CMakeFiles/triangle.dir/triangle.cpp.o
+[8/22] Building CXX object CMakeFiles/gcd.dir/gcd.cpp.o
+[9/22] Linking CXX executable fizzbuzz
+[10/22] Building CXX object CMakeFiles/leap.dir/leap.cpp.o
+[11/22] Linking CXX executable power
+[12/22] Building CXX object CMakeFiles/prime.dir/prime.cpp.o
+[13/22] Linking CXX executable digits
+[14/22] Linking CXX executable reverse
+[15/22] Linking CXX executable pyramid
+[16/22] Linking CXX executable palindrome
+[17/22] Linking CXX executable triangle
+[18/22] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+[19/22] Linking CXX executable gcd
+[20/22] Linking CXX executable leap
+[21/22] Linking CXX executable prime
+[22/22] Linking CXX executable two_sum

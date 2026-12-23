@@ -1,0 +1,9 @@
+$ cmake --build build
+[0/1] Re-running CMake...
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /toolbox/build
+[1/3] Building CXX object CMakeFiles/two_sum.dir/two_sum.cpp.o
+[2/3] Linking CXX executable two_sum
+$ ./build/two_sum
+pair found: false
