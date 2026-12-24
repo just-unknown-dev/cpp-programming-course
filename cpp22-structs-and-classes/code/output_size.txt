@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o size size.cpp
+$ ./size
+without functions: 8
+with functions:    8

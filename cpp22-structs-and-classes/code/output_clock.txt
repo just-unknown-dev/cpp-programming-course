@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o clock clock.cpp
+$ ./clock
+00:00
+clock: clock.cpp:8: Clock::Clock(int, int): Assertion `0 <= hour && hour < 24' failed.
+Aborted (core dumped)

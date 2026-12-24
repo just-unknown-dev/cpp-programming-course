@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o party party.cpp
+$ ./party
+cake left: 75%
+party: party.cpp:9: Fraction::Fraction(int, int): Assertion `bottom != 0' failed.
+Aborted (core dumped)

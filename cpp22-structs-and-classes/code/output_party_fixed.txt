@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -o party party_fixed.cpp
+$ ./party
+cake left: 75%
+The music starts.
+Everybody dances.
+Everybody goes home.
+cake left: 0%

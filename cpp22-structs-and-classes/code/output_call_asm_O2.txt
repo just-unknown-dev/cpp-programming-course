@@ -1,0 +1,15 @@
+$ g++ -std=c++23 -O2 -c call.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn call.o | sed -n "/^<Fraction::percent() const>:/,/^\$/p"
+<Fraction::percent() const>:
+	imul   eax,DWORD PTR [rdi],0x64
+	cdq
+	idiv   DWORD PTR [rdi+0x4]
+	ret
+	nop    DWORD PTR [rax+rax*1+0x0]
+
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn call.o | sed -n "/^<percent_of(Fraction const\*)>:/,/^\$/p"
+<percent_of(Fraction const*)>:
+	imul   eax,DWORD PTR [rdi],0x64
+	cdq
+	idiv   DWORD PTR [rdi+0x4]
+	ret

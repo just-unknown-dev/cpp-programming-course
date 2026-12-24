@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -O1 -c caller.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn caller.o | sed -n "/^<cake_percent()>:/,/^\$/p"
+<cake_percent()>:
+	sub    rsp,0x18
+	mov    DWORD PTR [rsp+0x8],0x3
+	mov    DWORD PTR [rsp+0xc],0x4
+	lea    rdi,[rsp+0x8]
+	call   <cake_percent()+0x1e>
+	add    rsp,0x18
+	ret

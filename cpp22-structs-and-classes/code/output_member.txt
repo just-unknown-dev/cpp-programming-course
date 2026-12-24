@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o member member.cpp
+$ ./member
+cake left: 75%
+pie left:  50%

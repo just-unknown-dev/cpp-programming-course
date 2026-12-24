@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o cake cake_class.cpp
+cake_class.cpp:9:29: error: 'slices' is a private member of 'Cake'
+    9 |     std::println("{}", cake.slices);
+      |                             ^
+cake_class.cpp:4:9: note: implicitly declared private here
+    4 |     int slices = 8;
+      |         ^
+1 error generated.

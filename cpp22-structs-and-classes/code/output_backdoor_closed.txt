@@ -1,0 +1,5 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o backdoor backdoor_closed.cpp
+backdoor_closed.cpp:17:19: error: expression is not assignable
+   17 |     cake.bottom() = 0;
+      |     ~~~~~~~~~~~~~ ^
+1 error generated.

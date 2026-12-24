@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -o locked locked.cpp
+locked.cpp: In function 'int main()':
+locked.cpp:17:10: error: 'int Fraction::bottom_' is private within this context
+   17 |     cake.bottom_ = 0;
+      |          ^~~~~~~
+locked.cpp:11:9: note: declared private here
+   11 |     int bottom_ = 4;
+      |         ^~~~~~~

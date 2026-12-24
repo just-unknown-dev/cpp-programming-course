@@ -1,0 +1,3 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o cake cake_public.cpp
+$ ./cake
+8

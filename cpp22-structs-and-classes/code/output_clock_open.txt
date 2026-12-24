@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o clock clock_open.cpp
+$ ./clock
+23:60
+25:61

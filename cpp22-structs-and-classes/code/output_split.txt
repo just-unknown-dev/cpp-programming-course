@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o cake main.cpp fraction.cpp
+$ ./cake
+3/4
+cake left: 75%

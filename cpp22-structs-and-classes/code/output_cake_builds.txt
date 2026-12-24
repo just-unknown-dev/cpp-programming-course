@@ -1,0 +1,6 @@
+g++ | Floating point exception (core dumped)
+g++ -O1 | cake left: 0%
+g++ -O2 | Illegal instruction (core dumped)
+clang++ | Floating point exception (core dumped)
+clang++ -O1 | cake left: 0%
+clang++ -O2 | cake left: 75%

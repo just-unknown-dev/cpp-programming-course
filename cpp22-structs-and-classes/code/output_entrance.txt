@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o entrance entrance.cpp
+$ ./entrance
+1/2
+1/2
+-1/2

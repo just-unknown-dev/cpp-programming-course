@@ -1,0 +1,7 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o cake cake.cpp
+$ ./cake
+cake left: 75%
+The music starts.
+Everybody dances.
+Everybody goes home.
+cake left: 75%

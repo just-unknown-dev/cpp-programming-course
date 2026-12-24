@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o looks looks.cpp
+looks.cpp:12:25: error: 'this' argument to member function 'percent' has type 'const Fraction', but function is not marked const
+   12 |     std::println("{}%", cake.percent());
+      |                         ^~~~
+looks.cpp:7:9: note: 'percent' declared here
+    7 |     int percent() { return 100 * top / bottom; }
+      |         ^
+1 error generated.

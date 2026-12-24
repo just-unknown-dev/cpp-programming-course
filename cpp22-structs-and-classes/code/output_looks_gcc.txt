@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -o looks looks.cpp
+looks.cpp: In function 'int main()':
+looks.cpp:12:37: error: passing 'const Fraction' as 'this' argument discards qualifiers [-fpermissive]
+   12 |     std::println("{}%", cake.percent());
+      |                         ~~~~~~~~~~~~^~
+looks.cpp:7:9: note:   in call to 'int Fraction::percent()'
+    7 |     int percent() { return 100 * top / bottom; }
+      |         ^~~~~~~

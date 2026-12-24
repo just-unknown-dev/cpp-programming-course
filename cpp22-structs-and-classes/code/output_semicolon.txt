@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -o semicolon semicolon.cpp
+semicolon.cpp:6:2: error: expected ';' after struct definition
+    6 | }
+      |  ^
+      |  ;

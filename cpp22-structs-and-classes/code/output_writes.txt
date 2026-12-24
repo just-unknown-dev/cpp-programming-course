@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c writes.cpp
+writes.cpp: In member function 'int Fraction::percent() const':
+writes.cpp:6:13: error: assignment of member 'Fraction::top' in read-only object
+    6 |         top = 100 * top;
+      |         ~~~~^~~~~~~~~~~

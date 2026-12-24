@@ -1,0 +1,24 @@
+$ g++ -std=c++23 -o tests fraction_test.cpp fraction.cpp -lgtest_main -lgtest
+$ ./tests
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 5 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from FractionDeathTest
+[ RUN      ] FractionDeathTest.RefusesAZeroBottom
+[       OK ] FractionDeathTest.RefusesAZeroBottom (16 ms)
+[----------] 1 test from FractionDeathTest (18 ms total)
+
+[----------] 4 tests from Fraction
+[ RUN      ] Fraction.Adds
+[       OK ] Fraction.Adds (0 ms)
+[ RUN      ] Fraction.Multiplies
+[       OK ] Fraction.Multiplies (0 ms)
+[ RUN      ] Fraction.IsAlwaysShort
+[       OK ] Fraction.IsAlwaysShort (0 ms)
+[ RUN      ] Fraction.KeepsTheMinusOnTop
+[       OK ] Fraction.KeepsTheMinusOnTop (0 ms)
+[----------] 4 tests from Fraction (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 2 test suites ran. (29 ms total)
+[  PASSED  ] 5 tests.

@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o sum sum.cpp fraction.cpp
+$ ./sum
+1/2
+3/8

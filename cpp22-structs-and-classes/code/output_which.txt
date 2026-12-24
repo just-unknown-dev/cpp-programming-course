@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o which which.cpp
+$ ./which
+&cake: 0x7ffd4511a138
+ this: 0x7ffd4511a138
+ &pie: 0x7ffd4511a130
+ this: 0x7ffd4511a130

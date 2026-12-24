@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -o cake_struct cake_struct.cpp
+$ g++ -std=c++23 -o cake_class cake_public.cpp
+$ objcopy -O binary -j .text cake_struct struct.text
+$ objcopy -O binary -j .text cake_class class.text
+$ cmp struct.text class.text && echo same machine code
+same machine code
