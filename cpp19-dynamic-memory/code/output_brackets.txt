@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -Wextra -o brackets brackets.cpp
+brackets.cpp: In function 'int main()':
+brackets.cpp:6:12: warning: 'void operator delete(void*, std::size_t)' called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+    6 |     delete scores;
+      |            ^~~~~~
+brackets.cpp:4:30: note: returned from 'void* operator new [](std::size_t)'
+    4 |     int* scores = new int[5]{};
+      |                              ^
+$ ./brackets
+first: 0

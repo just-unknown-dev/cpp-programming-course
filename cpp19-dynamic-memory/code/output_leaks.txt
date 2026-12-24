@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o leaks leaks.cpp
+$ ./leaks
+record: 95
+winner: 95
+last: 0

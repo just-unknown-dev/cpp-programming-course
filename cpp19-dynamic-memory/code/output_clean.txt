@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -g -fsanitize=address -o score score.cpp
+$ ./score
+score: 42
+score: 50
+$ g++ -std=c++23 -g -fsanitize=address -o make_score make_score.cpp
+$ ./make_score
+ada: 95
+$ g++ -std=c++23 -g -fsanitize=address -o players players.cpp
+$ ./players
+How many players? 30
+first: 95
+last: 0
+the pointer: 8 bytes

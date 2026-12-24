@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -Wextra -o quiz_stats quiz_stats.cpp
+$ ./quiz_stats
+start: 3 MB
+best: 100, 80 MB
+best: 100, 156 MB
+best: 100, 233 MB
+best: 100, 309 MB
+best: 100, 386 MB

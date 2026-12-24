@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o brackets_names brackets_names.cpp
+brackets_names.cpp: In function 'int main()':
+brackets_names.cpp:7:12: warning: 'void operator delete(void*, std::size_t)' called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+    7 |     delete names;
+      |            ^~~~~
+brackets_names.cpp:5:50: note: returned from 'void* operator new [](std::size_t)'
+    5 |     auto* names = new std::string[2]{"Ada", "Bob"};
+      |                                                  ^
+$ ./brackets_names
+first: Ada
+munmap_chunk(): invalid pointer
+Aborted (core dumped)

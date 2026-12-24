@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o one_by_one one_by_one.cpp
+$ ./one_by_one
+one block: 38 MB
+one by one: 305 MB

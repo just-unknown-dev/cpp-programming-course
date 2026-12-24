@@ -1,0 +1,20 @@
+$ g++ -std=c++23 -g -fsanitize=address -o brackets brackets.cpp
+$ ./brackets
+first: 0
+=================================================================
+==273==ERROR: AddressSanitizer: alloc-dealloc-mismatch (operator new [] vs operator delete) on 0x6d9a74fe0040
+    #0 0x716a762c82ff in operator delete(void*, unsigned long) (/usr/local/lib64/libasan.so.8+0x1262ff)
+    #1 0x0000004048ad in main /cpp19/brackets.cpp:6
+    #2 0x716a75c08ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x716a75c08d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x000000404640 in _start (/cpp19/brackets+0x404640)
+
+0x6d9a74fe0040 is located 0 bytes inside of 20-byte region [0x6d9a74fe0040,0x6d9a74fe0054)
+allocated by thread T0 here:
+    #0 0x716a762c759f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x00000040477b in main /cpp19/brackets.cpp:4
+    #2 0x716a75c08ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: alloc-dealloc-mismatch /cpp19/brackets.cpp:6 in main
+==273==HINT: if you don't care about these errors you may set ASAN_OPTIONS=alloc_dealloc_mismatch=0
+==273==ABORTING

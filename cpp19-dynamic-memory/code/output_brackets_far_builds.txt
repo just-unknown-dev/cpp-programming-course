@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -o brackets_far brackets_far.cpp
+In function 'void give_back(int*)',
+    inlined from 'void give_back(int*)' at brackets_far.cpp:3:6,
+    inlined from 'int main()' at brackets_far.cpp:8:14:
+brackets_far.cpp:3:38: warning: 'void operator delete(void*, std::size_t)' called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+    3 | void give_back(int* scores) { delete scores; }
+      |                                      ^~~~~~
+brackets_far.cpp: In function 'int main()':
+brackets_far.cpp:6:30: note: returned from 'void* operator new [](std::size_t)'
+    6 |     int* scores = new int[5]{};
+      |                              ^
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o brackets_far brackets_far.cpp

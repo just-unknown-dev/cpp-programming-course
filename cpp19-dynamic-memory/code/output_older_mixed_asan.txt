@@ -1,0 +1,20 @@
+$ g++ -std=c++23 -g -fsanitize=address -o older_mixed older_mixed.cpp
+$ ./older_mixed
+first: 95
+=================================================================
+==311==ERROR: AddressSanitizer: alloc-dealloc-mismatch (malloc vs operator delete []) on 0x742fc57e0040
+    #0 0x77ffc6a95f8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x000000404885 in main /cpp19/older_mixed.cpp:9
+    #2 0x77ffc63d6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x77ffc63d6d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x000000404640 in _start (/cpp19/older_mixed+0x404640)
+
+0x742fc57e0040 is located 0 bytes inside of 20-byte region [0x742fc57e0040,0x742fc57e0054)
+allocated by thread T0 here:
+    #0 0x77ffc6a9435f in malloc (/usr/local/lib64/libasan.so.8+0x12435f)
+    #1 0x00000040477b in main /cpp19/older_mixed.cpp:5
+    #2 0x77ffc63d6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: alloc-dealloc-mismatch /cpp19/older_mixed.cpp:9 in main
+==311==HINT: if you don't care about these errors you may set ASAN_OPTIONS=alloc_dealloc_mismatch=0
+==311==ABORTING

@@ -1,0 +1,19 @@
+$ g++ -std=c++23 -g -fsanitize=address \
+  -o quiz quiz.cpp
+$ ./quiz
+start: 7 MB
+best: 100, 146 MB
+best: 100, 284 MB
+best: 100, 421 MB
+best: 100, 558 MB
+
+=================================================================
+==401==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 400000000 byte(s) in 100000 object(s) allocated from:
+    #0 0x7ea4ca78359f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x000000404b97 in best_of(int) /cpp19/quiz.cpp:20
+    #2 0x000000404f3b in main /cpp19/quiz.cpp:35
+    #3 0x7ea4ca0c4ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: 400000000 byte(s) leaked in 100000 allocation(s).

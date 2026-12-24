@@ -1,0 +1,23 @@
+$ g++ -std=c++23 -g -fsanitize=address -o leaks leaks.cpp
+$ ./leaks
+record: 95
+winner: 95
+last: 0
+
+=================================================================
+==329==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 20 byte(s) in 1 object(s) allocated from:
+    #0 0x7d6ea3b0659f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x000000404748 in make_scores(int) /cpp19/leaks.cpp:3
+    #2 0x000000404c49 in last_place() /cpp19/leaks.cpp:21
+    #3 0x000000404d39 in main /cpp19/leaks.cpp:28
+    #4 0x7d6ea3447ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+Direct leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x7d6ea3b0643f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040483f in new_record() /cpp19/leaks.cpp:6
+    #2 0x000000404d2f in main /cpp19/leaks.cpp:26
+    #3 0x7d6ea3447ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: 24 byte(s) leaked in 2 allocation(s).

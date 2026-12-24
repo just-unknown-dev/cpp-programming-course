@@ -1,0 +1,24 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -o quiz_stats quiz_stats.cpp
+$ ./quiz_stats
+start: 3 MB
+best: 100, 80 MB
+best: 100, 156 MB
+best: 100, 233 MB
+best: 100, 309 MB
+best: 100, 386 MB
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o quiz_stats quiz_stats.cpp
+$ ./quiz_stats
+start: 2 MB
+best: 100, 79 MB
+best: 100, 156 MB
+best: 100, 232 MB
+best: 100, 309 MB
+best: 100, 385 MB
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o quiz_stats quiz_stats.cpp
+$ ./quiz_stats
+start: 2 MB
+best: 100, 79 MB
+best: 100, 156 MB
+best: 100, 232 MB
+best: 100, 309 MB
+best: 100, 385 MB

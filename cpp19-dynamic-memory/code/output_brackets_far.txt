@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o brackets_far brackets_far.cpp
+$ ./brackets_far
+first: 0
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o brackets_far brackets_far.cpp

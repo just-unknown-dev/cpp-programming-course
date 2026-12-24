@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o players players.cpp
+$ ./players
+How many players? 30
+first: 95
+last: 0
+the pointer: 8 bytes

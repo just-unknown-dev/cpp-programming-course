@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o score score.cpp
+$ ./score
+score: 42
+score: 50

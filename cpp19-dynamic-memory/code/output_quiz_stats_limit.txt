@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -Wextra -o quiz_stats quiz_stats.cpp
+$ ulimit -v 200000
+$ ./quiz_stats
+start: 3 MB
+best: 100, 79 MB
+best: 100, 156 MB
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+Aborted (core dumped)

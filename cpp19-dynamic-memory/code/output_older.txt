@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o older older.cpp
+$ ./older
+first: 95
