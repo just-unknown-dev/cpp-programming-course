@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -Wextra -o wild wild.cpp
+wild.cpp: In function 'int main()':
+wild.cpp:5:8: warning: 'p' is used uninitialized [-Wuninitialized]
+    5 |     *p = 95;
+      |     ~~~^~~~
+wild.cpp:4:10: note: 'p' was declared here
+    4 |     int* p;
+      |          ^
+$ ./wild
+Segmentation fault (core dumped)

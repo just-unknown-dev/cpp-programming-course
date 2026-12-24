@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o average_span average_span.cpp
+$ ./average_span
+average: 82
+80, 90

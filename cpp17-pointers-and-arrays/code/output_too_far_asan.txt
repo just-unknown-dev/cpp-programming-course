@@ -1,0 +1,52 @@
+$ g++ -std=c++23 -g -fsanitize=address -o too_far too_far.cpp
+$ ./too_far
+=================================================================
+==314==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7217778f0074 at pc 0x000000404943 bp 0x7fffb7f07920 sp 0x7fffb7f07918
+READ of size 4 at 0x7217778f0074 thread T0
+    #0 0x000000404942 in main /cpp17/too_far.cpp:8
+    #1 0x7617798ecca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7617798ecd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x000000404620 in _start (/cpp17/too_far+0x404620)
+
+Address 0x7217778f0074 is located in stack of thread T0 at offset 116 in frame
+    #0 0x0000004046f5 in main /cpp17/too_far.cpp:3
+
+  This frame has 3 object(s):
+    [48, 52) 'total' (line 6)
+    [64, 80) '<unknown>'
+    [96, 116) 'scores' (line 4) <== Memory access at offset 116 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /cpp17/too_far.cpp:8 in main
+Shadow bytes around the buggy address:
+  0x7217778efd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778efe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778efe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778eff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778eff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7217778f0000: f1 f1 f1 f1 f1 f1 04 f2 00 00 f2 f2 00 00[04]f3
+  0x7217778f0080: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7217778f0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778f0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778f0200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7217778f0280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==314==ABORTING

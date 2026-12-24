@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o interview interview.cpp
+$ ./interview
+90
+72
+73

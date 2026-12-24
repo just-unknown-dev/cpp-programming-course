@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o too_far too_far.cpp
+$ ./too_far
+total: 410

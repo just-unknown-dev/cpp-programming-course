@@ -1,0 +1,4 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o empty empty.cpp
+$ ./empty
+p is empty: true
+score: 0

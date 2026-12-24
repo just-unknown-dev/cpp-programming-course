@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o symbols symbols.cpp
+$ ./symbols
+90 90 180

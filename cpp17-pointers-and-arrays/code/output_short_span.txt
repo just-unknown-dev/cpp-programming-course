@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -o span forgot_span.cpp
+$ ./span
+5

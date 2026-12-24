@@ -1,0 +1,18 @@
+$ g++ -std=c++23 -o average average.cpp
+average.cpp: In function 'int average(int*)':
+average.cpp:4:49: warning: 'sizeof' on array function parameter 'scores' will return size of 'int*' [-Wsizeof-array-argument]
+    4 |     std::println("in average: {} bytes", sizeof(scores));
+      |                                                ~^~~~~~~
+average.cpp:3:17: note: declared here
+    3 | int average(int scores[]) {
+      |             ~~~~^~~~~~~~
+average.cpp:5:24: warning: 'sizeof' on array function parameter 'scores' will return size of 'int*' [-Wsizeof-array-argument]
+    5 |     int count = sizeof(scores) / sizeof(int);
+      |                       ~^~~~~~~
+average.cpp:3:17: note: declared here
+    3 | int average(int scores[]) {
+      |             ~~~~^~~~~~~~
+$ ./average
+in main: 20 bytes
+in average: 8 bytes
+average: 81

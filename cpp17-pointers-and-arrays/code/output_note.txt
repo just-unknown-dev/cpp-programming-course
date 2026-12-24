@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -Wextra -o note note.cpp
+$ ./note
+&score: 0x7ffde757359c
+p: 0x7ffde757359c
+size of p: 8 bytes
+$ ./note
+&score: 0x7ffe8cbd4b4c
+p: 0x7ffe8cbd4b4c
+size of p: 8 bytes

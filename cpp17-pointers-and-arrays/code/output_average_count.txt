@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o average_count average_count.cpp
+$ ./average_count
+average: 82
+average: -22152877

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o empty_checked empty_checked.cpp
+$ ./empty_checked
+no score

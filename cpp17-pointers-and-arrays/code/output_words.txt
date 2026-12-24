@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o words words.cpp
+$ ./words Ada Grace
+Ada: 3
+Grace: 5

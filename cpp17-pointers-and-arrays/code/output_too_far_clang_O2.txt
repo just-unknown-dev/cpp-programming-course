@@ -1,0 +1,4 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o too_far too_far.cpp
+$ for i in {1..100}; do ./too_far; done | sort | uniq -c
+     69 total: 0
+     31 total: 2

@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o reverse reverse.cpp
+$ ./reverse
+[99, 64, 85, 72, 90]

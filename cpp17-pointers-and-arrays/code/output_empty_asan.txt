@@ -1,0 +1,21 @@
+$ g++ -std=c++23 -g -fsanitize=address -o empty empty.cpp
+$ ./empty
+p is empty: true
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==100==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x0000004048c3 bp 0x7ffd04124280 sp 0x7ffd041241d0 T0)
+==100==The signal is caused by a READ memory access.
+==100==Hint: address points to the zero page.
+    #0 0x0000004048c3 in main /cpp17/empty.cpp:6
+    #1 0x7c1de2416ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #2 0x7c1de2416d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x000000404620 in _start (/cpp17/empty+0x404620)
+
+==100==Register values:
+rax = 0x0000000000000000  rbx = 0x0000781de03f0080  rcx = 0x0000000000000003  rdx = 0x0000000000000000  
+rdi = 0x00007c1de25d47b0  rsi = 0x000079ade17e0000  rbp = 0x00007ffd04124280  rsp = 0x00007ffd041241d0  
+ r8 = 0x0000000000000000   r9 = 0x0000000000000000  r10 = 0x0000000000000007  r11 = 0x00007c1de2445f20  
+r12 = 0x0000781de03f0000  r13 = 0x00000f03bc07e000  r14 = 0x00007ffd041241e0  r15 = 0x0000000000456c60  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /cpp17/empty.cpp:6 in main
+==100==ABORTING

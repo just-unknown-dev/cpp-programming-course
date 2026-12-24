@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o empty empty.cpp
+$ ./empty
+p is empty: true
+Segmentation fault (core dumped)

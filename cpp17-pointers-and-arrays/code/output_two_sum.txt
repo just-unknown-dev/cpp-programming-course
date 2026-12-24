@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o two_sum two_sum.cpp
+$ ./two_sum
+10 + 65 = 75
+20 + 65 = 85
+35 + 65 = 100

@@ -1,0 +1,24 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o average average.cpp
+average.cpp:4:48: warning: sizeof on array function parameter will return size of 'int *' instead of 'int[]' [-Wsizeof-array-argument]
+    4 |     std::println("in average: {} bytes", sizeof(scores));
+      |                                                ^
+average.cpp:3:17: note: declared here
+    3 | int average(int scores[]) {
+      |                 ^
+average.cpp:5:23: warning: sizeof on array function parameter will return size of 'int *' instead of 'int[]' [-Wsizeof-array-argument]
+    5 |     int count = sizeof(scores) / sizeof(int);
+      |                       ^
+average.cpp:3:17: note: declared here
+    3 | int average(int scores[]) {
+      |                 ^
+average.cpp:5:32: warning: 'sizeof (scores)' will return the size of the pointer, not the array itself [-Wsizeof-pointer-div]
+    5 |     int count = sizeof(scores) / sizeof(int);
+      |                 ~~~~~~~~~~~~~~ ^
+average.cpp:3:17: note: pointer 'scores' declared here
+    3 | int average(int scores[]) {
+      |                 ^
+3 warnings generated.
+$ ./average
+in main: 20 bytes
+in average: 8 bytes
+average: 81

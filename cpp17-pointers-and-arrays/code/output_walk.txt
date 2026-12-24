@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o walk walk.cpp
+$ ./walk
+end - p: 5
+total: 410
+end - p: 0
