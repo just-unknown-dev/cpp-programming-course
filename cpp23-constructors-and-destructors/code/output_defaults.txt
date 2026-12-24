@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o cart defaults.cpp
+$ ./cart
+empty: 0
+full:  15

@@ -1,0 +1,27 @@
+$ objdump -d -C -M intel --no-show-raw-insn visit | sed -n "/<visit(bool)>:$/,/^$/p"
+00000000004024e6 <visit(bool)>:
+  4024e6:	push   r14
+  4024e8:	push   rbx
+  4024e9:	sub    rsp,0x18
+  4024ed:	mov    ebx,edi
+  4024ef:	lea    rdi,[rsp+0xf]
+  4024f4:	call   40259a <Door::Door()>
+  4024f9:	mov    r14d,0x1
+  4024ff:	test   bl,bl
+  402501:	je     402518 <visit(bool)+0x32>
+  402503:	lea    rdi,[rsp+0xf]
+  402508:	call   4025ba <Door::~Door()>
+  40250d:	mov    eax,r14d
+  402510:	add    rsp,0x18
+  402514:	pop    rbx
+  402515:	pop    r14
+  402517:	ret
+  402518:	call   4025d9 <talk()>
+  40251d:	mov    r14d,0x2
+  402523:	jmp    402503 <visit(bool)+0x1d>
+  402525:	mov    rbx,rax
+  402528:	lea    rdi,[rsp+0xf]
+  40252d:	call   4025ba <Door::~Door()>
+  402532:	mov    rdi,rbx
+  402535:	call   402350 <_Unwind_Resume@plt>
+

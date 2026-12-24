@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -Wall -Wextra -o scopes scopes.cpp
+$ ./scopes
+Ada: hello
+Ben: hello
+Cleo: hello
+Cleo: goodbye
+Ben: goodbye
+Dan: hello
+main is done
+Dan: goodbye
+Ada: goodbye

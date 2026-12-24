@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -Wextra -o page tag.cpp
+$ ./page
+<body>
+<header>
+Just Known
+</header>
+<footer>
+see you next time
+</footer>
+</body>

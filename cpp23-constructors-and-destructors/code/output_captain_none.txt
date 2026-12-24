@@ -1,0 +1,11 @@
+$ clang++ -std=c++23 -stdlib=libc++ -c captain_none.cpp
+captain_none.cpp:16:5: error: constructor for 'Team' must explicitly initialize the member 'captain' which does not have a default constructor
+   16 |     Team() { captain = Noisy{"Ada"}; }
+      |     ^
+captain_none.cpp:14:11: note: member is declared here
+   14 |     Noisy captain;
+      |           ^
+captain_none.cpp:4:8: note: 'Noisy' declared here
+    4 | struct Noisy {
+      |        ^
+1 error generated.

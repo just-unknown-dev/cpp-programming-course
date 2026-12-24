@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o cart cart.cpp
+cart.cpp:7:35: warning: field 'count' is uninitialized when used here [-Wuninitialized]
+    7 |     Cart(int n) : count{n}, total{count * 5} {}
+      |                                   ^
+1 warning generated.
+$ ./cart
+count: 3
+total: 15

@@ -1,0 +1,36 @@
+$ g++ -std=c++23 -O1 -o visit door.cpp door_main.cpp
+$ ./visit
+the door opens
+the door closes
+1
+the door opens
+a cup of tea
+the door closes
+2
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn visit | sed -n "/^<visit(bool)>:/,/^\$/p"
+<visit(bool)>:
+	push   r14
+	push   rbx
+	sub    rsp,0x18
+	mov    ebx,edi
+	lea    rdi,[rsp+0xf]
+	call   <Door::Door()>
+	mov    r14d,0x1
+	test   bl,bl
+	je     <visit(bool)+0x32>
+	lea    rdi,[rsp+0xf]
+	call   <Door::~Door()>
+	mov    eax,r14d
+	add    rsp,0x18
+	pop    rbx
+	pop    r14
+	ret
+	call   <talk()>
+	mov    r14d,0x2
+	jmp    <visit(bool)+0x1d>
+	mov    rbx,rax
+	lea    rdi,[rsp+0xf]
+	call   <Door::~Door()>
+	mov    rdi,rbx
+	call   <_Unwind_Resume@plt>
+

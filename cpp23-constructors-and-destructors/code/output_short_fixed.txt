@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -o total total_fixed.cpp
+$ ./total
+15

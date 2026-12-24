@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -Wextra -o house house.cpp
+$ ./house
+kitchen: hello
+garden: hello
+house: open
+dinner
+house: closed
+garden: goodbye
+kitchen: goodbye

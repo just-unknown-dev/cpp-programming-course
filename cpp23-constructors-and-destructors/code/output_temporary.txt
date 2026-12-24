@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o temporary temporary.cpp
+$ ./temporary
+Ada: hello
+Ada: goodbye
+next line

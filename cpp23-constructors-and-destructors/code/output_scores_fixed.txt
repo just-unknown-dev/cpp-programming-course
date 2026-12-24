@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -g -fsanitize=address -o scores scores_fixed.cpp
+$ ./scores
+size: 3

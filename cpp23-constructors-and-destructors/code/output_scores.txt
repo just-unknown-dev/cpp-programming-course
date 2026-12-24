@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -g -fsanitize=address -o scores scores.cpp
+$ ./scores
+size: 3
+
+=================================================================
+==428==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 12 byte(s) in 1 object(s) allocated from:
+    #0 0x798d6e65359f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x000000407658 in Scores::Scores(int) /cpp23/scores.cpp:6
+    #2 0x0000004047b2 in main /cpp23/scores.cpp:15
+    #3 0x798d6df94ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: 12 byte(s) leaked in 1 allocation(s).

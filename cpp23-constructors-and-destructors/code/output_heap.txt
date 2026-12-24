@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -o heap heap.cpp
+$ ./heap
+Ada: hello
+Ben: hello
+Ada, meet Ben
+Ada: goodbye
+main is done

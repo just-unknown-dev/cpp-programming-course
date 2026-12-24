@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -o duo duo.cpp
+$ ./duo
+Ada: hello
+Ben: hello
+duo: ready
+Ben: goodbye
+Ada: goodbye

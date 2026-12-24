@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -Wextra -o host host.cpp
+$ ./host
+main starts
+host: hello
+welcome
+welcome
+main is done
+host: goodbye

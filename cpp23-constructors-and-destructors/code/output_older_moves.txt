@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o moves older_moves.cpp
+$ ./moves
+without: left behind 0
+with:    left behind 34

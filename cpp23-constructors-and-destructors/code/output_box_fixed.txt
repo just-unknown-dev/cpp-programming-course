@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o box box_fixed.cpp
+$ ./box
+area: 16

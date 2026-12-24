@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o title title.cpp
+$ ./title
+<title>
+</title>
+Just Known

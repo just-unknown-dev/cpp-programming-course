@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o stopwatch stopwatch.cpp
+$ ./stopwatch
+search: 0 ms
+search: 69 ms

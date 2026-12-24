@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -o total total.cpp
+$ ./total
+153910
+$ ./total
+154490

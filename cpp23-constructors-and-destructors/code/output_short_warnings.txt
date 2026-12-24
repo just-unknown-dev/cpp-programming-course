@@ -1,0 +1,18 @@
+$ g++ -std=c++23 -Wall -o total total.cpp
+total.cpp: In constructor 'Cart::Cart(int)':
+total.cpp:5:9: warning: 'Cart::count' will be initialized after [-Wreorder]
+    5 |     int count;
+      |         ^~~~~
+total.cpp:4:9: warning:   'int Cart::total' [-Wreorder]
+    4 |     int total;
+      |         ^~~~~
+total.cpp:6:5: warning:   when initialized here [-Wreorder]
+    6 |     Cart(int n)
+      |     ^~~~
+total.cpp:7:27: warning: member 'Cart::count' is used uninitialized [-Wuninitialized]
+    7 |         : count{n}, total{count * 5} {}
+      |                           ^~~~~
+total.cpp: In constructor 'Cart::Cart(int)':
+total.cpp:7:27: warning: '*this.Cart::count' is used uninitialized [-Wuninitialized]
+    7 |         : count{n}, total{count * 5} {}
+      |                           ^~~~~

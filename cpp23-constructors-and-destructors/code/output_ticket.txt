@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -c ticket.cpp
+ticket.cpp: In constructor 'Ticket::Ticket(int)':
+ticket.cpp:4:5: error: uninitialized const member in 'const int' [-fpermissive]
+    4 |     Ticket(int n) { number = n; }
+      |     ^~~~~~
+ticket.cpp:2:15: note: 'const int Ticket::number' should be initialized
+    2 |     const int number;
+      |               ^~~~~~
+ticket.cpp:4:28: error: assignment of read-only member 'Ticket::number'
+    4 |     Ticket(int n) { number = n; }
+      |                     ~~~~~~~^~~

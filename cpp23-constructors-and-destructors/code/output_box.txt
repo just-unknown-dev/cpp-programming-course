@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -o box box.cpp
+$ ./box
+area: 822771856

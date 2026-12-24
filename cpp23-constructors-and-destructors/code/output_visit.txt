@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -o visit visit.cpp
+$ ./visit
+guest: hello
+guest: goodbye
+guest: hello
+a cup of tea
+guest: goodbye

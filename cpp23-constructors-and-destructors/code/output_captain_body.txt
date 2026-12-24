@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -o team captain_body.cpp
+$ ./team
+blank: hello
+Ada: hello
+Ada: goodbye
+the team is ready
+Ada: goodbye

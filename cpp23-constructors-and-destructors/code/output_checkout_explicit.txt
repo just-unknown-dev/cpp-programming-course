@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -o checkout checkout_explicit.cpp
+checkout_explicit.cpp: In function 'int main()':
+checkout_explicit.cpp:15:14: error: could not convert '15' from 'int' to 'Cart'
+   15 |     checkout(15);
+      |              ^~
+      |              |
+      |              int
+checkout_explicit.cpp:7:14: note: explicit conversion function was not considered
+    7 |     explicit Cart(int n) : count{n}, total{n * 5} {}
+      |              ^~~~

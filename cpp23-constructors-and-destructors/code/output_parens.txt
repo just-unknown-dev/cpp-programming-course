@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -o cart parens.cpp
+parens.cpp: In function 'int main()':
+parens.cpp:9:15: warning: empty parentheses were disambiguated as a function declaration [-Wvexing-parse]
+    9 |     Cart empty();
+      |               ^~
+parens.cpp:9:15: note: remove parentheses to default-initialize a variable
+    9 |     Cart empty();
+      |               ^~
+      |               --
+parens.cpp:9:15: note: or replace parentheses with braces to aggregate-initialize a variable
+parens.cpp:10:37: error: request for member 'total' in 'empty', which is of non-class type 'Cart()'
+   10 |     std::println("empty: {}", empty.total);
+      |                                     ^~~~~
