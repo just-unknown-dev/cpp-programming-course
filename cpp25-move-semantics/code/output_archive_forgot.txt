@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o archive archive_forgot.cpp
+$ ./archive
+archive: 95
+scores: 3 left
+free(): double free detected in tcache 2
+Aborted (core dumped)

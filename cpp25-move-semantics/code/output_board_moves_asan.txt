@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o board board_moves.cpp
+$ ./board
+nine cells copied
+....X....

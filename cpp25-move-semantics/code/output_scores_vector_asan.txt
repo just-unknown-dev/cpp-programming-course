@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o scores scores_vector.cpp
+$ ./scores
+archive: 95
+scores: 0 left
+next quiz: 5 players

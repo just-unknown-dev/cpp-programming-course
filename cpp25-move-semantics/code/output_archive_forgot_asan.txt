@@ -1,0 +1,28 @@
+$ g++ -std=c++23 -g -fsanitize=address -o archive archive_forgot.cpp
+$ ./archive
+archive: 95
+scores: 3 left
+=================================================================
+==100==ERROR: AddressSanitizer: attempting double-free on 0x6d38643e0010 in thread T0:
+    #0 0x711865777f8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x000000407a8b in Scores::~Scores() /cpp25/archive_forgot.cpp:26
+    #2 0x000000404a3b in main /cpp25/archive_forgot.cpp:43
+    #3 0x7118650b8ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x7118650b8d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x000000404650 in _start (/cpp25/archive+0x404650)
+
+0x6d38643e0010 is located 0 bytes inside of 12-byte region [0x6d38643e0010,0x6d38643e001c)
+freed by thread T0 here:
+    #0 0x711865777f8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x000000407a8b in Scores::~Scores() /cpp25/archive_forgot.cpp:26
+    #2 0x000000404a2f in main /cpp25/archive_forgot.cpp:43
+    #3 0x7118650b8ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x71186577759f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x0000004078b8 in Scores::Scores(int) /cpp25/archive_forgot.cpp:7
+    #2 0x0000004047ce in main /cpp25/archive_forgot.cpp:38
+    #3 0x7118650b8ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: double-free /cpp25/archive_forgot.cpp:26 in Scores::~Scores()
+==100==ABORTING

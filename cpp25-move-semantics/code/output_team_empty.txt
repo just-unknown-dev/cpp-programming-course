@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -o team_empty team_empty.cpp
+$ ./team_empty
+Ada: hello
+Ada: copied
+main is done
+Ada: goodbye
+Ada: goodbye

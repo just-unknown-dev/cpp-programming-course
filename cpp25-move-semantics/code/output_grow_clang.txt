@@ -1,0 +1,13 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o grow grow.cpp
+$ ./grow
+Ada: hello
+Ben: hello
+Ada: copied
+Ben: copied
+Ada: moved
+: goodbye
+main is done
+Ben: goodbye
+Ada: goodbye
+Ben: goodbye
+Ada: goodbye

@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o board board.cpp
+$ ./board
+nine cells copied
+nine cells copied
+....X....

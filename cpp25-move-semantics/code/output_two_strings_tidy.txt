@@ -1,0 +1,4 @@
+$ clang-tidy --quiet --checks='-*,performance-move-const-arg' two_strings.cpp -- -std=c++23 -stdlib=libc++ 2>/dev/null
+/cpp25/two_strings.cpp:10:26: warning: std::move of the const variable 'ben' has no effect; remove std::move() or make the variable non-const [performance-move-const-arg]
+   10 |     std::string second = std::move(ben);
+      |                          ^~~~~~~~~~   ~

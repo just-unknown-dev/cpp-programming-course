@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o newer newer.cpp
+$ ./newer
+archive: 2 scores
+scores: 0 left

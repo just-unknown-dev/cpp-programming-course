@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o same_block same_block.cpp
+$ ./same_block
+before: 0x1d942b0
+after:  0x1d942b0

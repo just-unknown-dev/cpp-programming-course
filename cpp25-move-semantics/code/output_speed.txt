@@ -1,0 +1,16 @@
+$ g++ -std=c++23 -O2 -Wall -Wextra -o copy copy.cpp
+$ ./copy
+total: 950
+15.7614 ms
+$ g++ -std=c++23 -O2 -Wall -Wextra -o move move.cpp
+$ ./move
+total: 950
+0.0001 ms
+$ g++ -std=c++23 -O2 -Wall -Wextra -o million_maybe million_maybe.cpp
+$ ./million_maybe
+1000000 copies
+42.1 ms
+$ g++ -std=c++23 -O2 -Wall -Wextra -o million million.cpp
+$ ./million
+0 copies
+10.1 ms

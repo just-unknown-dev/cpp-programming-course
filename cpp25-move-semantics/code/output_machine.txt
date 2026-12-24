@@ -1,0 +1,62 @@
+$ g++ -std=c++23 -O2 -o machine machine.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn machine | sed -n "/^<[a-z]*_[a-z]*(.*Scores.*)>:/,/^\$/p"
+<say_move(Scores&)>:
+	mov    rax,rdi
+	ret
+	data16 cs nop WORD PTR [rax+rax*1+0x0]
+	nop
+
+<say_nothing(Scores&)>:
+	mov    rax,rdi
+	ret
+	data16 cs nop WORD PTR [rax+rax*1+0x0]
+	nop
+
+<move_scores(Scores&)>:
+	mov    edx,DWORD PTR [rsi]
+	mov    rax,rdi
+	mov    DWORD PTR [rsi],0x0
+	mov    DWORD PTR [rdi],edx
+	mov    rdx,QWORD PTR [rsi+0x8]
+	mov    QWORD PTR [rsi+0x8],0x0
+	mov    QWORD PTR [rdi+0x8],rdx
+	ret
+	xchg   ax,ax
+
+<copy_scores(Scores const&)>:
+	movabs rax,0x1ffffffffffffffe
+	push   r13
+	push   r12
+	push   rbp
+	mov    rbp,rdi
+	push   rbx
+	sub    rsp,0x8
+	movsxd rbx,DWORD PTR [rsi]
+	mov    DWORD PTR [rdi],ebx
+	cmp    rax,rbx
+	jb     <copy_scores(Scores const&) [clone .cold]>
+	mov    r12,rbx
+	shl    rbx,0x2
+	mov    r13,rsi
+	mov    rdi,rbx
+	call   <operator new[](unsigned long)@plt>
+	mov    QWORD PTR [rbp+0x8],rax
+	mov    rcx,rax
+	test   r12d,r12d
+	je     <copy_scores(Scores const&)+0x5f>
+	mov    rsi,QWORD PTR [r13+0x8]
+	xor    eax,eax
+	nop    DWORD PTR [rax+0x0]
+	mov    edx,DWORD PTR [rsi+rax*1]
+	mov    DWORD PTR [rcx+rax*1],edx
+	add    rax,0x4
+	cmp    rbx,rax
+	jne    <copy_scores(Scores const&)+0x50>
+	add    rsp,0x8
+	mov    rax,rbp
+	pop    rbx
+	pop    rbp
+	pop    r12
+	pop    r13
+	ret
+

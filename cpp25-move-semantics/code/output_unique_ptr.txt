@@ -1,0 +1,3 @@
+$ grep -hE '^ +unique_ptr\((const )?unique_ptr&&?\) = ' /usr/local/include/c++/16*/bits/unique_ptr.h | sort -u
+      unique_ptr(const unique_ptr&) = delete;
+      unique_ptr(unique_ptr&&) = default;

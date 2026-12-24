@@ -1,0 +1,13 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o grow_maybe grow_maybe.cpp
+$ ./grow_maybe
+Ada: hello
+Ben: hello
+Ada: copied
+Ben: copied
+Ada: copied
+Ada: goodbye
+main is done
+Ben: goodbye
+Ada: goodbye
+Ben: goodbye
+Ada: goodbye

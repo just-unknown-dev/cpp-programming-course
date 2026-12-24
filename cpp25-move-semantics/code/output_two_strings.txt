@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o two_strings two_strings.cpp
+$ ./two_strings
+ada: ''
+ben: 'Ben has eighty points'

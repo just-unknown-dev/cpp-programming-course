@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o take take.cpp
+$ ./take
+I only look
+I may take it
+I may take it
+I only look

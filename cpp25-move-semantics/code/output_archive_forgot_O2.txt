@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -O2 -o archive archive_forgot.cpp
+$ ./archive
+archive: 95
+scores: 3 left

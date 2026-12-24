@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o winner winner.cpp
+$ ./winner
+Ada: hello
+main is done
+Ada: goodbye

@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o archive archive_label.cpp
+$ ./archive
+archive: 95
+scores: 3 left

@@ -1,0 +1,19 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -o calls calls.cpp
+$ ./calls
+Ada: hello
+Ben: hello
+Ada: copied
+Ada: moved
+Ben: copied
+Cleo: hello
+Dan: hello
+Dan: moved
+: goodbye
+six: Ada
+Cleo: goodbye
+Ben: goodbye
+Ada: goodbye
+Ada: goodbye
+Dan: goodbye
+Ben: goodbye
+: goodbye

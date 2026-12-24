@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o winner_moved winner_moved.cpp
+winner_moved.cpp: In function 'Noisy make_winner()':
+winner_moved.cpp:23:21: warning: moving a local object in a return statement prevents copy elision [-Wpessimizing-move]
+   23 |     return std::move(ada);
+      |            ~~~~~~~~~^~~~~
+winner_moved.cpp:23:21: note: remove 'std::move' call
+$ ./winner_moved
+Ada: hello
+Ada: moved
+: goodbye
+main is done
+Ada: goodbye

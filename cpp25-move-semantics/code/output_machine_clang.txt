@@ -1,0 +1,96 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o machine machine.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn machine | sed -n "/^<[a-z]*_[a-z]*(.*Scores.*)>:/,/^\$/p"
+<say_move(Scores&)>:
+	mov    rax,rdi
+	ret
+
+<say_nothing(Scores&)>:
+	mov    rax,rdi
+	ret
+	nop    DWORD PTR [rax+rax*1+0x0]
+
+<move_scores(Scores&)>:
+	mov    rax,rdi
+	mov    ecx,DWORD PTR [rsi]
+	mov    DWORD PTR [rdi],ecx
+	mov    rcx,QWORD PTR [rsi+0x8]
+	mov    QWORD PTR [rdi+0x8],rcx
+	mov    DWORD PTR [rsi],0x0
+	mov    QWORD PTR [rsi+0x8],0x0
+	ret
+	xchg   ax,ax
+
+<copy_scores(Scores const&)>:
+	push   r15
+	push   r14
+	push   rbx
+	mov    r14,rsi
+	mov    rbx,rdi
+	movsxd r15,DWORD PTR [rsi]
+	lea    rax,[r15*4+0x0]
+	test   r15,r15
+	mov    DWORD PTR [rdi],r15d
+	mov    rdi,0xffffffffffffffff
+	cmovns rdi,rax
+	call   <operator new[](unsigned long)@plt>
+	mov    QWORD PTR [rbx+0x8],rax
+	test   r15,r15
+	jle    <copy_scores(Scores const&)+0xf7>
+	mov    ecx,r15d
+	mov    rdx,QWORD PTR [r14+0x8]
+	xor    esi,esi
+	cmp    ecx,0x8
+	jb     <copy_scores(Scores const&)+0x93>
+	mov    rdi,rdx
+	sub    rdi,rax
+	cmp    rdi,0xffffffffffffffe0
+	ja     <copy_scores(Scores const&)+0x93>
+	mov    esi,ecx
+	and    esi,0x7ffffff8
+	mov    edi,ecx
+	shr    edi,0x3
+	and    edi,0xfffffff
+	shl    rdi,0x5
+	xor    r8d,r8d
+	nop    DWORD PTR [rax]
+	movups xmm0,XMMWORD PTR [rdx+r8*1]
+	movups xmm1,XMMWORD PTR [rdx+r8*1+0x10]
+	movups XMMWORD PTR [rax+r8*1],xmm0
+	movups XMMWORD PTR [rax+r8*1+0x10],xmm1
+	add    r8,0x20
+	cmp    rdi,r8
+	jne    <copy_scores(Scores const&)+0x70>
+	cmp    esi,ecx
+	je     <copy_scores(Scores const&)+0xf7>
+	mov    r8,rcx
+	mov    rdi,rsi
+	and    r8,0x3
+	je     <copy_scores(Scores const&)+0xc0>
+	mov    rdi,rsi
+	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+	mov    r9d,DWORD PTR [rdx+rdi*4]
+	mov    DWORD PTR [rax+rdi*4],r9d
+	inc    rdi
+	dec    r8
+	jne    <copy_scores(Scores const&)+0xb0>
+	sub    rsi,rcx
+	cmp    rsi,0xfffffffffffffffc
+	ja     <copy_scores(Scores const&)+0xf7>
+	nop    DWORD PTR [rax+0x0]
+	mov    esi,DWORD PTR [rdx+rdi*4]
+	mov    DWORD PTR [rax+rdi*4],esi
+	mov    esi,DWORD PTR [rdx+rdi*4+0x4]
+	mov    DWORD PTR [rax+rdi*4+0x4],esi
+	mov    esi,DWORD PTR [rdx+rdi*4+0x8]
+	mov    DWORD PTR [rax+rdi*4+0x8],esi
+	mov    esi,DWORD PTR [rdx+rdi*4+0xc]
+	mov    DWORD PTR [rax+rdi*4+0xc],esi
+	add    rdi,0x4
+	cmp    rcx,rdi
+	jne    <copy_scores(Scores const&)+0xd0>
+	mov    rax,rbx
+	pop    rbx
+	pop    r14
+	pop    r15
+	ret
+
