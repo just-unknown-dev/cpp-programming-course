@@ -1,0 +1,15 @@
+$ g++ -std=c++23 -O2 -o best_printf best_printf.cpp
+$ ./best_printf
+best: 0
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn best_printf | sed -n "/^<main>:/,/^\$/p"
+<main>:
+	sub    rsp,0x8
+	xor    esi,esi
+	mov    edi,0x402004
+	xor    eax,eax
+	call   <printf@plt>
+	xor    eax,eax
+	add    rsp,0x8
+	ret
+	nop    DWORD PTR [rax+0x0]
+

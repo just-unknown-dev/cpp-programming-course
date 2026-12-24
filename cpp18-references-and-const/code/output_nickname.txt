@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -o nickname nickname.cpp
+$ ./nickname
+ada: 45
+&ada: 0x7ffc48ced84c
+&points: 0x7ffc48ced84c

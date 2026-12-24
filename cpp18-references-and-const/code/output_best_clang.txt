@@ -1,0 +1,20 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o best best.cpp
+best.cpp:7:32: warning: temporary bound to local reference 'best' will be destroyed at the end of the full-expression [-Wdangling]
+    7 |     const int& best = std::max(ada + 5, ben + 5);
+      |                                ^~~~~~~
+best.cpp:7:41: warning: temporary bound to local reference 'best' will be destroyed at the end of the full-expression [-Wdangling]
+    7 |     const int& best = std::max(ada + 5, ben + 5);
+      |                                         ^~~~~~~
+2 warnings generated.
+$ ./best
+best: 55
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o best best.cpp
+best.cpp:7:32: warning: temporary bound to local reference 'best' will be destroyed at the end of the full-expression [-Wdangling]
+    7 |     const int& best = std::max(ada + 5, ben + 5);
+      |                                ^~~~~~~
+best.cpp:7:41: warning: temporary bound to local reference 'best' will be destroyed at the end of the full-expression [-Wdangling]
+    7 |     const int& best = std::max(ada + 5, ben + 5);
+      |                                         ^~~~~~~
+2 warnings generated.
+$ ./best
+best: 55

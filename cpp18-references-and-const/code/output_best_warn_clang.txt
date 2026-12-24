@@ -1,0 +1,3 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o best best.cpp 2>&1 | grep warning:
+best.cpp:7:32: warning: temporary bound to local reference 'best' will be destroyed at the end of the full-expression [-Wdangling]
+best.cpp:7:41: warning: temporary bound to local reference 'best' will be destroyed at the end of the full-expression [-Wdangling]

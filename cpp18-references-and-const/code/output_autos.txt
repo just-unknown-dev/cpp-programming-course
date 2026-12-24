@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o autos autos.cpp
+$ ./autos
+[40, 50, 35] copy: 55
+[40, 55, 35] item: 55

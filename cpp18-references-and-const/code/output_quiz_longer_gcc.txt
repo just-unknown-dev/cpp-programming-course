@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o longer longer.cpp
+longer.cpp: In function 'int main()':
+longer.cpp:16:24: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   16 |     const std::string& three = longer(ada, "Barbara");
+      |                        ^~~~~
+longer.cpp:16:44: note: 'const std::string' {aka 'const std::__cxx11::basic_string<char>'} temporary created here
+   16 |     const std::string& three = longer(ada, "Barbara");
+      |                                            ^~~~~~~~~
+$ ./longer
+one: Grace
+two: Barbara
+three: Barbara

@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -c temporary.cpp
+temporary.cpp: In function 'int main()':
+temporary.cpp:4:15: error: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'
+    4 |     add_bonus(40);
+      |               ^~
+temporary.cpp:1:21: note: initializing argument 1 of 'void add_bonus(int&)'
+    1 | void add_bonus(int& score) { score += 5; }
+      |                ~~~~~^~~~~

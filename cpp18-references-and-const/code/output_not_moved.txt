@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o not_moved not_moved.cpp
+$ ./not_moved
+ada: 50, ben: 50

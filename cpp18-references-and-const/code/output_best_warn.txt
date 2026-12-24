@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -Wextra -o best best.cpp
+best.cpp: In function 'int main()':
+best.cpp:7:16: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+    7 |     const int& best = std::max(ada + 5, ben + 5);
+      |                ^~~~
+best.cpp:7:36: note: 'const int' temporary created here
+    7 |     const int& best = std::max(ada + 5, ben + 5);
+      |                                ~~~~^~~

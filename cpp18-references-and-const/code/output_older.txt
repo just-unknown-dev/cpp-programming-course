@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -O2 -o older older.cpp
+$ ./older
+in memory: 150
+doubled: 200

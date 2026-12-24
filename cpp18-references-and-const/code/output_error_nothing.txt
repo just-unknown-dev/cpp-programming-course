@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c nothing.cpp
+nothing.cpp: In function 'int main()':
+nothing.cpp:2:17: error: invalid initialization of non-const reference of type 'int&' from an rvalue of type 'std::nullptr_t'
+    2 |     int& best = nullptr;
+      |                 ^~~~~~~

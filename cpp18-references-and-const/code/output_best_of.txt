@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -g -fsanitize=address -o best_of best_of.cpp
+$ ./best_of
+[40, 55, 35]

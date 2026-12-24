@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o best best_fixed.cpp
+$ ./best
+best: 55
+$ g++ -std=c++23 -Wall -Wextra -O2 -o best best_fixed.cpp
+$ ./best
+best: 55
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o best best_fixed.cpp
+$ ./best
+best: 55
+$ g++ -std=c++23 -g -fsanitize=address -o best best_fixed.cpp
+$ ./best
+best: 55

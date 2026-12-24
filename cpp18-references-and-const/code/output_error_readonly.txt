@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c readonly.cpp
+readonly.cpp: In function 'int main()':
+readonly.cpp:4:10: error: assignment of read-only reference 'view'
+    4 |     view = 100;
+      |     ~~~~~^~~~~

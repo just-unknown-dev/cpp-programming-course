@@ -1,0 +1,18 @@
+$ g++ -std=c++23 -O2 -c params.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn params.o | sed -n "/^<by_pointer/,\$p"
+<by_pointer(int const*)>:
+	mov    eax,DWORD PTR [rdi]
+	add    eax,0x5
+	ret
+	cs nop WORD PTR [rax+rax*1+0x0]
+
+<by_reference(int const&)>:
+	mov    eax,DWORD PTR [rdi]
+	add    eax,0x5
+	ret
+	cs nop WORD PTR [rax+rax*1+0x0]
+
+<without_const(int&)>:
+	mov    eax,DWORD PTR [rdi]
+	add    eax,0x5
+	ret

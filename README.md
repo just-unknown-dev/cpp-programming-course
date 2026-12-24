@@ -39,6 +39,7 @@ Every command and output in the videos comes from a real run of this code in one
 |---|---|
 | CPP16 · Stack, Heap & Memory Layout | [`cpp16-stack-heap-and-memory-layout/`](cpp16-stack-heap-and-memory-layout/) |
 | CPP17 · Pointers & Arrays | [`cpp17-pointers-and-arrays/`](cpp17-pointers-and-arrays/) |
+| CPP18 · References & const | [`cpp18-references-and-const/`](cpp18-references-and-const/) |
 
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 

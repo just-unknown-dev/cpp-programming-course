@@ -1,0 +1,11 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o local local.cpp
+local.cpp:5:12: warning: reference to stack memory associated with local variable 'total' returned [-Wreturn-stack-address]
+    5 |     return total;
+      |            ^~~~~
+1 warning generated.
+$ ./local
+ada: -2027105064
+$ ./local
+ada: -917865384
+$ ./local
+ada: -1405960264

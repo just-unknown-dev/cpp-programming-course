@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -o local local.cpp
+local.cpp: In function 'const int& with_bonus(int)':
+local.cpp:5:12: warning: reference to local variable 'total' returned [-Wreturn-local-addr]
+    5 |     return total;
+      |            ^~~~~
+local.cpp:4:9: note: declared here
+    4 |     int total = score + 5;
+      |         ^~~~~
+$ ./local
+Segmentation fault (core dumped)

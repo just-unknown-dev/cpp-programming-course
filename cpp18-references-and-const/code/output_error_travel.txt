@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -c travel.cpp
+travel.cpp: In function 'int main()':
+travel.cpp:6:15: error: invalid conversion from 'const int*' to 'int*' [-fpermissive]
+    6 |     add_bonus(look);
+      |               ^~~~
+      |               |
+      |               const int*
+travel.cpp:1:21: note: initializing argument 1 of 'void add_bonus(int*)'
+    1 | void add_bonus(int* score) { *score += 5; }
+      |                ~~~~~^~~~~

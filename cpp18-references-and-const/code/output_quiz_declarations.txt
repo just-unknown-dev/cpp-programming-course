@@ -1,0 +1,14 @@
+$ g++ -std=c++23 -c declarations.cpp
+declarations.cpp: In function 'int main()':
+declarations.cpp:9:9: error: assignment of read-only reference 'one'
+    9 |     one = 45;
+      |     ~~~~^~~~
+declarations.cpp:11:12: error: assignment of read-only location '* three'
+   11 |     *three = 45;
+      |     ~~~~~~~^~~~
+declarations.cpp:12:11: error: assignment of read-only location '* four'
+   12 |     *four = 45;
+      |     ~~~~~~^~~~
+declarations.cpp:13:11: error: assignment of read-only location '*(const int*)five'
+   13 |     *five = 45;
+      |     ~~~~~~^~~~

@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c local.cpp
+local.cpp: In function 'int& with_bonus(int)':
+local.cpp:3:12: error: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'
+    3 |     return total;
+      |            ^~~~~

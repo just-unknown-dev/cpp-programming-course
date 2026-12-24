@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -o where where.cpp
+$ ./where
+&ada: 0x7fff546d66fc
+&ben: 0x7fff546d66f8
+&best: 0x7fff546d66fc

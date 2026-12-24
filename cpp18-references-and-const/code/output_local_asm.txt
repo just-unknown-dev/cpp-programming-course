@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -c local.cpp 2> /dev/null
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn local.o | sed -n "/^<with_bonus(int)>:/,/^\$/p"
+<with_bonus(int)>:
+	push   rbp
+	mov    rbp,rsp
+	mov    DWORD PTR [rbp-0x14],edi
+	mov    eax,DWORD PTR [rbp-0x14]
+	add    eax,0x5
+	mov    DWORD PTR [rbp-0x4],eax
+	mov    eax,0x0
+	pop    rbp
+	ret
+

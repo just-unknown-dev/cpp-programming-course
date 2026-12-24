@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra \
+  -o best reference.cpp
+$ ./best
+ada: 50

@@ -1,0 +1,58 @@
+$ g++ -std=c++23 -g -fsanitize=address -o best best.cpp
+$ ./best
+=================================================================
+==66==ERROR: AddressSanitizer: stack-use-after-scope on address 0x6cd33a5f0030 at pc 0x00000041ac82 bp 0x7fff03b527c0 sp 0x7fff03b527b8
+READ of size 4 at 0x6cd33a5f0030 thread T0
+    #0 0x00000041ac81 in std::basic_format_arg<std::basic_format_context<std::__format::_Sink_iter<char>, char> >::basic_format_arg<int const>(int const&) /usr/local/include/c++/16.2.0/format:4531
+    #1 0x00000041a16a in std::__format::_Arg_value<std::basic_format_context<std::__format::_Sink_iter<char>, char> > std::__format::_Arg_store<std::basic_format_context<std::__format::_Sink_iter<char>, char>, int>::_S_make_elt<int const>(int const&) /usr/local/include/c++/16.2.0/format:4840
+    #2 0x0000004130fb in std::__format::_Arg_store<std::basic_format_context<std::__format::_Sink_iter<char>, char>, int>::_Arg_store<int const>(int const&) /usr/local/include/c++/16.2.0/format:4851
+    #3 0x0000004130fb in auto std::make_format_args<std::basic_format_context<std::__format::_Sink_iter<char>, char>, int const>(int const&) /usr/local/include/c++/16.2.0/format:4901
+    #4 0x0000004130fb in void std::println<int const&>(_IO_FILE*, std::basic_format_string<char, std::type_identity<int const&>::type>, int const&) /usr/local/include/c++/16.2.0/print:117
+    #5 0x00000040cd3d in void std::println<int const&>(std::basic_format_string<char, std::type_identity<int const&>::type>, int const&) /usr/local/include/c++/16.2.0/print:164
+    #6 0x0000004048cd in main /cpp18/best.cpp:8
+    #7 0x70d33c5f4ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #8 0x70d33c5f4d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #9 0x000000404620 in _start (/cpp18/best+0x404620)
+
+Address 0x6cd33a5f0030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x0000004046f5 in main /cpp18/best.cpp:4
+
+  This frame has 3 object(s):
+    [32, 36) '<unknown>'
+    [48, 52) '<unknown>' <== Memory access at offset 48 is inside this variable
+    [64, 80) '<unknown>'
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-use-after-scope /cpp18/best.cpp:8 in main
+Shadow bytes around the buggy address:
+  0x6cd33a5efd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5efe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5efe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5eff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5eff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x6cd33a5f0000: f1 f1 f1 f1 f8 f2[f8]f2 00 00 f3 f3 f3 f3 f3 f3
+  0x6cd33a5f0080: f1 f1 f1 f1 00 00 00 00 f3 f3 f3 f3 f3 f3 f3 f3
+  0x6cd33a5f0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5f0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5f0200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6cd33a5f0280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==66==ABORTING

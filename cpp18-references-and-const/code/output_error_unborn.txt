@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -c unborn.cpp
+unborn.cpp: In function 'int main()':
+unborn.cpp:2:10: error: 'best' declared as reference but not initialized
+    2 |     int& best;
+      |          ^~~~

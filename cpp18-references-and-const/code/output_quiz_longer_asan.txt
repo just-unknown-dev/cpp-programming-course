@@ -1,0 +1,70 @@
+$ g++ -std=c++23 -g -fsanitize=address -o longer longer.cpp
+$ ./longer
+one: Grace
+two: Barbara
+=================================================================
+==341==ERROR: AddressSanitizer: stack-use-after-scope on address 0x75c0be1f0180 at pc 0x000000407fd5 bp 0x7fff13e270c0 sp 0x7fff13e270b8
+READ of size 8 at 0x75c0be1f0180 thread T0
+    #0 0x000000407fd4 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const /usr/local/include/c++/16.2.0/bits/basic_string.h:238
+    #1 0x000000411e07 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::data() const /usr/local/include/c++/16.2.0/bits/basic_string.h:2911
+    #2 0x00000041ae46 in std::basic_format_arg<std::basic_format_context<std::__format::_Sink_iter<char>, char> >::basic_format_arg<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/local/include/c++/16.2.0/format:4526
+    #3 0x00000041a26a in std::__format::_Arg_value<std::basic_format_context<std::__format::_Sink_iter<char>, char> > std::__format::_Arg_store<std::basic_format_context<std::__format::_Sink_iter<char>, char>, std::basic_string_view<char, std::char_traits<char> > >::_S_make_elt<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/local/include/c++/16.2.0/format:4840
+    #4 0x000000413570 in std::__format::_Arg_store<std::basic_format_context<std::__format::_Sink_iter<char>, char>, std::basic_string_view<char, std::char_traits<char> > >::_Arg_store<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/local/include/c++/16.2.0/format:4851
+    #5 0x000000413570 in auto std::make_format_args<std::basic_format_context<std::__format::_Sink_iter<char>, char>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/local/include/c++/16.2.0/format:4901
+    #6 0x000000413570 in void std::println<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(_IO_FILE*, std::basic_format_string<char, std::type_identity<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>::type>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/local/include/c++/16.2.0/print:117
+    #7 0x00000040d20d in void std::println<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::basic_format_string<char, std::type_identity<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>::type>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /usr/local/include/c++/16.2.0/print:164
+    #8 0x000000404c78 in main /cpp18/longer.cpp:17
+    #9 0x79c0c0140ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #10 0x79c0c0140d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #11 0x000000404630 in _start (/cpp18/longer+0x404630)
+
+Address 0x75c0be1f0180 is located in stack of thread T0 at offset 384 in frame
+    #0 0x000000404746 in main /cpp18/longer.cpp:9
+
+  This frame has 11 object(s):
+    [32, 33) '<unknown>'
+    [48, 49) '<unknown>'
+    [64, 65) '<unknown>'
+    [80, 81) '<unknown>'
+    [96, 112) '<unknown>'
+    [128, 144) '<unknown>'
+    [160, 176) '<unknown>'
+    [192, 224) 'ada' (line 10)
+    [256, 288) 'grace' (line 11)
+    [320, 352) '<unknown>'
+    [384, 416) '<unknown>' <== Memory access at offset 384 is inside this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-use-after-scope /cpp18/longer.cpp:17 in main
+Shadow bytes around the buggy address:
+  0x75c0be1eff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75c0be1eff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75c0be1f0000: f1 f1 f1 f1 f8 f2 f8 f2 f8 f2 f8 f2 f8 f8 f2 f2
+  0x75c0be1f0080: f8 f8 f2 f2 00 00 f2 f2 00 00 00 00 f2 f2 f2 f2
+  0x75c0be1f0100: 00 00 00 00 f2 f2 f2 f2 f8 f8 f8 f8 f2 f2 f2 f2
+=>0x75c0be1f0180:[f8]f8 f8 f8 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x75c0be1f0200: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x75c0be1f0280: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x75c0be1f0300: f5 f5 f5 f5 f5 f5 f5 f5 f3 f3 f3 f3 f3 f3 f3 f3
+  0x75c0be1f0380: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x75c0be1f0400: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==341==ABORTING

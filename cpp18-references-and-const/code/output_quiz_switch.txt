@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -c switch.cpp
+switch.cpp: In function 'int main()':
+switch.cpp:9:9: error: assignment of read-only variable 'two'
+    9 |     two = &ben;
+      |     ~~~~^~~~~~
+switch.cpp:12:10: error: assignment of read-only variable 'five'
+   12 |     five = &ben;
+      |     ~~~~~^~~~~~

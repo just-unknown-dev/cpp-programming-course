@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -Wall -Wextra -o direct direct.cpp
+$ ./direct
+score: 45
+$ g++ -std=c++23 -O2 -o direct direct.cpp
+$ ./direct
+score: 45
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -o direct direct.cpp
+$ ./direct
+score: 45
+$ g++ -std=c++23 -g -fsanitize=address -o direct direct.cpp
+$ ./direct
+score: 45
