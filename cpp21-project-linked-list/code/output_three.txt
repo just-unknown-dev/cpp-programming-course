@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o three three.cpp
+$ ./three
+72
+85
+90

@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -Wextra -o demo demo.cpp list.cpp
+$ ./demo
+72 -> 85 -> 90
+72 -> 85 -> 90 -> 99
+size: 4
+85? true
+50? false
+(empty)

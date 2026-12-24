@@ -1,0 +1,15 @@
+vector: 495000000 in 4.1 ms
+list, in order: 495000000 in 32.2 ms
+list, scattered: 495000000 in 1563.0 ms
+vector: 495000000 in 4.4 ms
+list, in order: 495000000 in 34.1 ms
+list, scattered: 495000000 in 1540.6 ms
+vector: 495000000 in 4.7 ms
+list, in order: 495000000 in 33.0 ms
+list, scattered: 495000000 in 1833.4 ms
+vector: 495000000 in 3.9 ms
+list, in order: 495000000 in 34.9 ms
+list, scattered: 495000000 in 1559.1 ms
+vector: 495000000 in 4.1 ms
+list, in order: 495000000 in 33.2 ms
+list, scattered: 495000000 in 1522.5 ms

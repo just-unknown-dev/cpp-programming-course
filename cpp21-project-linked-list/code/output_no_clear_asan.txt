@@ -1,0 +1,69 @@
+$ g++ -std=c++23 -g -fsanitize=address -o tests *.cpp -lgtest_main -lgtest
+$ ./tests --gtest_brief=1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] 4 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 4 tests.
+
+=================================================================
+==185==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d6fe in push_front(Node*&, int) /cpp21/list/list.cpp:4
+    #2 0x00000040d91d in push_back(Node*&, int) /cpp21/list/list.cpp:26
+    #3 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #4 0x0000004118e3 in Remove_Middle_Test::TestBody() /cpp21/list/list_test.cpp:11
+    #5 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d6fe in push_front(Node*&, int) /cpp21/list/list.cpp:4
+    #2 0x00000040d91d in push_back(Node*&, int) /cpp21/list/list.cpp:26
+    #3 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #4 0x000000412787 in Remove_NotThere_Test::TestBody() /cpp21/list/list_test.cpp:23
+    #5 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d9bd in push_back(Node*&, int) /cpp21/list/list.cpp:31
+    #2 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #3 0x000000411191 in Remove_First_Test::TestBody() /cpp21/list/list_test.cpp:5
+    #4 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d6fe in push_front(Node*&, int) /cpp21/list/list.cpp:4
+    #2 0x00000040d91d in push_back(Node*&, int) /cpp21/list/list.cpp:26
+    #3 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #4 0x000000412035 in Remove_Last_Test::TestBody() /cpp21/list/list_test.cpp:17
+    #5 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Indirect leak of 32 byte(s) in 2 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d9bd in push_back(Node*&, int) /cpp21/list/list.cpp:31
+    #2 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #3 0x000000412787 in Remove_NotThere_Test::TestBody() /cpp21/list/list_test.cpp:23
+    #4 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d9bd in push_back(Node*&, int) /cpp21/list/list.cpp:31
+    #2 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #3 0x000000412035 in Remove_Last_Test::TestBody() /cpp21/list/list_test.cpp:17
+    #4 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d9bd in push_back(Node*&, int) /cpp21/list/list.cpp:31
+    #2 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #3 0x0000004118e3 in Remove_Middle_Test::TestBody() /cpp21/list/list_test.cpp:11
+    #4 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x76dbb86e343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d9bd in push_back(Node*&, int) /cpp21/list/list.cpp:31
+    #2 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #3 0x000000411191 in Remove_First_Test::TestBody() /cpp21/list/list_test.cpp:5
+    #4 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+SUMMARY: AddressSanitizer: 144 byte(s) leaked in 9 allocation(s).

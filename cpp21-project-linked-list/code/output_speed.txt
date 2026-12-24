@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -O2 -Wall -Wextra -o vector vector.cpp
+$ ./vector
+vector: 495000000 in 4.3 ms
+$ g++ -std=c++23 -O2 -Wall -Wextra -o list list.cpp
+$ ./list
+list, in order: 495000000 in 30.7 ms
+$ ./list scattered
+list, scattered: 495000000 in 1462.0 ms

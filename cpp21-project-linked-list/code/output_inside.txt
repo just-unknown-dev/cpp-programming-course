@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -o inside inside.cpp
+inside.cpp:3:10: error: field 'next' has incomplete type 'Node'
+    3 |     Node next;  // a node inside a node, inside a node …
+      |          ^~~~
+inside.cpp:1:8: note: definition of 'struct Node' is not complete until the closing brace
+    1 | struct Node {
+      |        ^~~~

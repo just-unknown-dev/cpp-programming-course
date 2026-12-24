@@ -1,0 +1,68 @@
+$ g++ -std=c++23 -g -fsanitize=address -o tests *.cpp -lgtest_main -lgtest
+$ ./tests --gtest_brief=1
+Running main() from ./googletest/src/gtest_main.cc
+=================================================================
+==214==ERROR: AddressSanitizer: heap-use-after-free on address 0x7501ec7e02b8 at pc 0x00000040db76 bp 0x7ffe7c3b85d0 sp 0x7ffe7c3b85c8
+READ of size 8 at 0x7501ec7e02b8 thread T0
+    #0 0x00000040db75 in remove(Node*&, int) /cpp21/list/list.cpp:44
+    #1 0x000000411238 in Remove_First_Test::TestBody() /cpp21/list/list_test.cpp:6
+    #2 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+    #3 0x00000043c925 in testing::Test::Run() (/cpp21/list/tests+0x43c925)
+    #4 0x00000043cab4 in testing::TestInfo::Run() (/cpp21/list/tests+0x43cab4)
+    #5 0x00000043d18e in testing::TestSuite::Run() (/cpp21/list/tests+0x43d18e)
+    #6 0x00000044641b in testing::internal::UnitTestImpl::RunAllTests() (/cpp21/list/tests+0x44641b)
+    #7 0x000000450f96 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/cpp21/list/tests+0x450f96)
+    #8 0x00000043cb41 in testing::UnitTest::Run() (/cpp21/list/tests+0x43cb41)
+    #9 0x00000040d223 in main (/cpp21/list/tests+0x40d223)
+    #10 0x78e1ed3e0ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #11 0x78e1ed3e0d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #12 0x00000040d620 in _start (/cpp21/list/tests+0x40d620)
+
+0x7501ec7e02b8 is located 8 bytes inside of 16-byte region [0x7501ec7e02b0,0x7501ec7e02c0)
+freed by thread T0 here:
+    #0 0x78e1edaa02ff in operator delete(void*, unsigned long) (/usr/local/lib64/libasan.so.8+0x1262ff)
+    #1 0x00000040db49 in remove(Node*&, int) /cpp21/list/list.cpp:42
+    #2 0x000000411238 in Remove_First_Test::TestBody() /cpp21/list/list_test.cpp:6
+    #3 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+previously allocated by thread T0 here:
+    #0 0x78e1eda9f43f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040d6fe in push_front(Node*&, int) /cpp21/list/list.cpp:4
+    #2 0x00000040d91d in push_back(Node*&, int) /cpp21/list/list.cpp:26
+    #3 0x00000040ddba in make_list(std::vector<int, std::allocator<int> > const&) /cpp21/list/list.cpp:53
+    #4 0x000000411191 in Remove_First_Test::TestBody() /cpp21/list/list_test.cpp:5
+    #5 0x0000004508d6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/cpp21/list/tests+0x4508d6)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /cpp21/list/list.cpp:44 in remove(Node*&, int)
+Shadow bytes around the buggy address:
+  0x7501ec7e0000: fa fa 00 fa fa fa 00 00 fa fa 00 fa fa fa 00 fa
+  0x7501ec7e0080: fa fa fd fa fa fa 00 fa fa fa 00 fa fa fa 04 fa
+  0x7501ec7e0100: fa fa fd fa fa fa fd fa fa fa 00 fa fa fa fd fd
+  0x7501ec7e0180: fa fa fd fa fa fa 00 fa fa fa 00 00 fa fa 00 fa
+  0x7501ec7e0200: fa fa 00 fa fa fa fd fd fa fa 00 fa fa fa 00 00
+=>0x7501ec7e0280: fa fa fd fd fa fa fd[fd]fa fa 00 00 fa fa 00 00
+  0x7501ec7e0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7501ec7e0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7501ec7e0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7501ec7e0480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7501ec7e0500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==214==ABORTING

@@ -1,0 +1,2 @@
+$ getconf LEVEL1_DCACHE_LINESIZE
+64

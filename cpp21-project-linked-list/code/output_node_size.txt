@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o node_size node_size.cpp
+$ ./node_size
+a node: 16 bytes
+a: 0x358872b0
+b: 0x358872d0

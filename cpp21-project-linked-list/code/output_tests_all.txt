@@ -1,0 +1,48 @@
+$ ./tests
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 13 tests from 5 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from Reverse
+[ RUN      ] Reverse.Five
+[       OK ] Reverse.Five (0 ms)
+[ RUN      ] Reverse.OneAndNone
+[       OK ] Reverse.OneAndNone (0 ms)
+[----------] 2 tests from Reverse (5 ms total)
+
+[----------] 2 tests from Middle
+[ RUN      ] Middle.Five
+[       OK ] Middle.Five (0 ms)
+[ RUN      ] Middle.FourGivesTheSecondOne
+[       OK ] Middle.FourGivesTheSecondOne (0 ms)
+[----------] 2 tests from Middle (8 ms total)
+
+[----------] 3 tests from HasLoop
+[ RUN      ] HasLoop.No
+[       OK ] HasLoop.No (0 ms)
+[ RUN      ] HasLoop.BackToTheMiddle
+[       OK ] HasLoop.BackToTheMiddle (0 ms)
+[ RUN      ] HasLoop.OneNodeToItself
+[       OK ] HasLoop.OneNodeToItself (0 ms)
+[----------] 3 tests from HasLoop (15 ms total)
+
+[----------] 2 tests from Merge
+[ RUN      ] Merge.TwoSortedLists
+[       OK ] Merge.TwoSortedLists (0 ms)
+[ RUN      ] Merge.OneIsEmpty
+[       OK ] Merge.OneIsEmpty (0 ms)
+[----------] 2 tests from Merge (15 ms total)
+
+[----------] 4 tests from Remove
+[ RUN      ] Remove.First
+[       OK ] Remove.First (0 ms)
+[ RUN      ] Remove.Middle
+[       OK ] Remove.Middle (0 ms)
+[ RUN      ] Remove.Last
+[       OK ] Remove.Last (0 ms)
+[ RUN      ] Remove.NotThere
+[       OK ] Remove.NotThere (0 ms)
+[----------] 4 tests from Remove (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 13 tests from 5 test suites ran. (76 ms total)
+[  PASSED  ] 13 tests.

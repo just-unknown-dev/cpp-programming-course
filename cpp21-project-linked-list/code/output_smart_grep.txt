@@ -1,0 +1,4 @@
+$ grep -c 'new \|delete ' list.cpp
+4
+$ grep -c 'new \|delete ' smart_list.cpp
+0

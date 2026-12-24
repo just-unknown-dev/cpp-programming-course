@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -g -o million million.cpp
+$ gdb -batch -ex run -ex 'bt -4' ./million
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000407e19 in std::__get_helper<0ul, Node*, std::default_delete<Node> > (__t=...) at /usr/local/include/c++/16.2.0/tuple:2486
+2486	    { return _Tuple_impl<__i, _Head, _Tail...>::_M_head(__t); }
+#196564 0x0000000000409eaa in Node::~Node (this=0x22c2a90) at million.cpp:4
+#196565 0x0000000000409ed0 in std::default_delete<Node>::operator() (this=0x7fffffffe920, __ptr=0x22c2a90) at /usr/local/include/c++/16.2.0/bits/unique_ptr.h:92
+#196566 0x0000000000407e99 in std::unique_ptr<Node, std::default_delete<Node> >::~unique_ptr (this=0x7fffffffe920) at /usr/local/include/c++/16.2.0/bits/unique_ptr.h:408
+#196567 0x0000000000404645 in main () at million.cpp:22

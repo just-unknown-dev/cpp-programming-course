@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -Wextra -o million fifty_thousand.cpp
+$ ./million
+sum: 1250025000
+done
+$ echo $?
+0

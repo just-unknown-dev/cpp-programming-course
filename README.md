@@ -42,6 +42,7 @@ Every command and output in the videos comes from a real run of this code in one
 | CPP18 · References & const | [`cpp18-references-and-const/`](cpp18-references-and-const/) |
 | CPP19 · Dynamic Memory: new, delete & What Goes Wrong | [`cpp19-dynamic-memory/`](cpp19-dynamic-memory/) |
 | CPP20 · RAII & Smart Pointers | [`cpp20-raii-and-smart-pointers/`](cpp20-raii-and-smart-pointers/) |
+| CPP21 · Project: A Linked List from Scratch | [`cpp21-project-linked-list/`](cpp21-project-linked-list/) |
 
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 

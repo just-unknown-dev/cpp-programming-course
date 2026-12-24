@@ -1,0 +1,26 @@
+$ g++ -std=c++23 -Wall -Wextra -o one_file one_file.cpp
+$ ./one_file
+list:     64 -> 72 -> 85 -> 90 -> 99
+middle:   85
+loop:     false
+no 85:    64 -> 72 -> 90 -> 99
+reversed: 99 -> 90 -> 72 -> 64
+merged:   64 -> 72 -> 85 -> 90 -> 99
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -O2 -o one_file one_file.cpp
+$ ./one_file
+list:     64 -> 72 -> 85 -> 90 -> 99
+middle:   85
+loop:     false
+no 85:    64 -> 72 -> 90 -> 99
+reversed: 99 -> 90 -> 72 -> 64
+merged:   64 -> 72 -> 85 -> 90 -> 99
+$ g++ -std=c++23 -g -fsanitize=address -o one_file one_file.cpp
+$ ./one_file
+list:     64 -> 72 -> 85 -> 90 -> 99
+middle:   85
+loop:     false
+no 85:    64 -> 72 -> 90 -> 99
+reversed: 99 -> 90 -> 72 -> 64
+merged:   64 -> 72 -> 85 -> 90 -> 99
+$ echo $?
+0

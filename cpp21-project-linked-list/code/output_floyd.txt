@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -Wextra -o floyd floyd.cpp
+$ ./floyd
+slow 2, fast 3
+slow 3, fast 5
+slow 4, fast 7
+slow 5, fast 3
+slow 6, fast 5
+slow 7, fast 7
+they meet: a loop

@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o wrong_order wrong_order.cpp
+$ ./wrong_order
+first: 64
+after it: 64
