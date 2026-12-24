@@ -1,0 +1,51 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o older older.cpp
+older.cpp:5:10: error: no template named 'auto_ptr' in namespace 'std'; did you mean 'out_ptr'?
+    5 |     std::auto_ptr<int> ada(new int(95));
+      |     ~~~~~^~~~~~~~
+      |          out_ptr
+/usr/lib/llvm-23/bin/../include/c++/v1/__memory/out_ptr.h:90:42: note: 'out_ptr' declared here
+   90 | [[nodiscard]] _LIBCPP_HIDE_FROM_ABI auto out_ptr(_Smart& __s, _Args&&... __args) {
+      |                                          ^
+older.cpp:5:23: error: expected ';' after expression
+    5 |     std::auto_ptr<int> ada(new int(95));
+      |                       ^
+      |                       ;
+older.cpp:5:5: error: reference to overloaded function could not be resolved; did you mean to call it?
+    5 |     std::auto_ptr<int> ada(new int(95));
+      |     ^~~~~~~~~~~~~~~~~~
+/usr/lib/llvm-23/bin/../include/c++/v1/__memory/out_ptr.h:90:42: note: possible target for call
+   90 | [[nodiscard]] _LIBCPP_HIDE_FROM_ABI auto out_ptr(_Smart& __s, _Args&&... __args) {
+      |                                          ^
+older.cpp:5:24: error: use of undeclared identifier 'ada'
+    5 |     std::auto_ptr<int> ada(new int(95));
+      |                        ^~~
+older.cpp:6:10: error: no template named 'auto_ptr' in namespace 'std'; did you mean 'out_ptr'?
+    6 |     std::auto_ptr<int> winner = ada;
+      |     ~~~~~^~~~~~~~
+      |          out_ptr
+/usr/lib/llvm-23/bin/../include/c++/v1/__memory/out_ptr.h:90:42: note: 'out_ptr' declared here
+   90 | [[nodiscard]] _LIBCPP_HIDE_FROM_ABI auto out_ptr(_Smart& __s, _Args&&... __args) {
+      |                                          ^
+older.cpp:6:23: error: expected ';' after expression
+    6 |     std::auto_ptr<int> winner = ada;
+      |                       ^
+      |                       ;
+older.cpp:6:5: error: reference to overloaded function could not be resolved; did you mean to call it?
+    6 |     std::auto_ptr<int> winner = ada;
+      |     ^~~~~~~~~~~~~~~~~~
+/usr/lib/llvm-23/bin/../include/c++/v1/__memory/out_ptr.h:90:42: note: possible target for call
+   90 | [[nodiscard]] _LIBCPP_HIDE_FROM_ABI auto out_ptr(_Smart& __s, _Args&&... __args) {
+      |                                          ^
+older.cpp:6:24: error: use of undeclared identifier 'winner'
+    6 |     std::auto_ptr<int> winner = ada;
+      |                        ^~~~~~
+older.cpp:6:33: error: use of undeclared identifier 'ada'
+    6 |     std::auto_ptr<int> winner = ada;
+      |                                 ^~~
+older.cpp:7:33: error: use of undeclared identifier 'winner'
+    7 |     std::cout << "winner: " << *winner << '\n';
+      |                                 ^~~~~~
+older.cpp:8:29: error: use of undeclared identifier 'ada'
+    8 |     std::cout << "ada: " << ada.get() << '\n';
+      |                             ^~~
+11 errors generated.

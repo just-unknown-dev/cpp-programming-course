@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o owner owner.cpp
+$ ./owner
+winner: 95
+free(): double free detected in tcache 2
+Aborted (core dumped)

@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o cleanup cleanup.cpp
+$ ./cleanup
+locker given back
+played to the end
+locker given back

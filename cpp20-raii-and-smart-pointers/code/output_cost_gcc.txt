@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -O2 -c best_by_hand.cpp best_unique.cpp
+$ objcopy -O binary --only-section=.text best_by_hand.o by_hand.text
+$ objcopy -O binary --only-section=.text best_unique.o unique.text
+$ wc -c < by_hand.text
+499
+$ wc -c < unique.text
+469

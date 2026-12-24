@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o hand_over hand_over.cpp
+$ ./hand_over
+winner: 95
+ada is empty: true
+winner is empty: true

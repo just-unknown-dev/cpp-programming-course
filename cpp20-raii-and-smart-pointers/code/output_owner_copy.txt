@@ -1,0 +1,17 @@
+$ g++ -std=c++23 -o owner owner_copy.cpp
+owner_copy.cpp: In function 'int main()':
+owner_copy.cpp:13:20: error: use of deleted function 'Owner::Owner(const Owner&)'
+   13 |     Owner winner = ada;
+      |                    ^~~
+owner_copy.cpp:7:5: note: declared here
+    7 |     Owner(const Owner&) = delete;
+      |     ^~~~~
+owner_copy.cpp:13:20: note: use '-fdiagnostics-all-candidates' to display considered candidates
+   13 |     Owner winner = ada;
+      |                    ^~~
+owner_copy.cpp:15:11: error: use of deleted function 'Owner& Owner::operator=(const Owner&)'
+   15 |     ben = ada;
+      |           ^~~
+owner_copy.cpp:8:12: note: declared here
+    8 |     Owner& operator=(const Owner&) = delete;
+      |            ^~~~~~~~

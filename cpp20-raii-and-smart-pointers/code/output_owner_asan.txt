@@ -1,0 +1,27 @@
+$ g++ -std=c++23 -g -fsanitize=address -o owner owner.cpp
+$ ./owner
+winner: 95
+=================================================================
+==370==ERROR: AddressSanitizer: attempting double-free on 0x728656fe0010 in thread T0:
+    #0 0x7666583342ff in operator delete(void*, unsigned long) (/usr/local/lib64/libasan.so.8+0x1262ff)
+    #1 0x000000407731 in Owner::~Owner() /cpp20/owner.cpp:6
+    #2 0x0000004048a7 in main /cpp20/owner.cpp:13
+    #3 0x766657c74ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x766657c74d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x000000404620 in _start (/cpp20/owner+0x404620)
+
+0x728656fe0010 is located 0 bytes inside of 4-byte region [0x728656fe0010,0x728656fe0014)
+freed by thread T0 here:
+    #0 0x7666583342ff in operator delete(void*, unsigned long) (/usr/local/lib64/libasan.so.8+0x1262ff)
+    #1 0x000000407731 in Owner::~Owner() /cpp20/owner.cpp:6
+    #2 0x00000040489b in main /cpp20/owner.cpp:13
+    #3 0x766657c74ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x76665833343f in operator new(unsigned long) (/usr/local/lib64/libasan.so.8+0x12543f)
+    #1 0x00000040766c in Owner::Owner(int) /cpp20/owner.cpp:5
+    #2 0x000000404782 in main /cpp20/owner.cpp:10
+    #3 0x766657c74ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: double-free /cpp20/owner.cpp:6 in Owner::~Owner()
+==370==ABORTING

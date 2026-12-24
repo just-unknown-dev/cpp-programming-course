@@ -1,0 +1,15 @@
+no_copies 0.043
+copies 0.150
+two_threads 1.706
+no_copies 0.055
+copies 0.165
+two_threads 1.836
+no_copies 0.044
+copies 0.151
+two_threads 1.651
+no_copies 0.041
+copies 0.144
+two_threads 1.648
+no_copies 0.040
+copies 0.139
+two_threads 1.579

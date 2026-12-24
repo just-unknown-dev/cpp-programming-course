@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -o quiz quiz.cpp
+$ ./quiz
+start: 3 MB
+best: 100, 3 MB
+best: 100, 3 MB
+best: 100, 3 MB
+best: 100, 3 MB
+$ grep -c delete quiz.cpp
+0

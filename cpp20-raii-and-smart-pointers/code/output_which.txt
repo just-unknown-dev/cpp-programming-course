@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -Wextra -o which which.cpp
+$ ./which
+30 scores
+level 1 is gone
+Grace
+owners: 3
+the photo is gone
+level 2 is gone

@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -o copy copy.cpp
+copy.cpp:6:10: error: call to implicitly-deleted copy constructor of 'unique_ptr<int>'
+    6 |     auto winner = ada;
+      |          ^        ~~~
+/usr/lib/llvm-23/bin/../include/c++/v1/__memory/unique_ptr.h:181:55: note: copy constructor is implicitly deleted because 'unique_ptr<int>' has a user-declared move constructor
+  181 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 unique_ptr(unique_ptr&& __u) _NOEXCEPT
+      |                                                       ^
+1 error generated.

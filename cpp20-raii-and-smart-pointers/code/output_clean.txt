@@ -1,0 +1,67 @@
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o cleanup cleanup.cpp
+$ ./cleanup
+locker given back
+played to the end
+locker given back
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o score score.cpp
+$ ./score
+score: 42
+score: 50
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o hand_over hand_over.cpp
+$ ./hand_over
+winner: 95
+ada is empty: true
+winner is empty: true
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o functions functions.cpp
+$ ./functions
+Grace: 85
+bye, Grace
+nobody
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o shared shared.cpp
+$ ./shared
+ada comes in: 1
+ben comes in: 2
+cleo comes in: 3
+cleo leaves: 2
+ben leaves: 1
+light off
+ada leaves: 0
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o upgrade upgrade.cpp
+$ ./upgrade
+95, owners: 1
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o owner_fixed owner_fixed.cpp
+$ ./owner_fixed
+ada: 95
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o which which.cpp
+$ ./which
+30 scores
+level 1 is gone
+Grace
+owners: 3
+the photo is gone
+level 2 is gone
+$ echo $?
+0
+$ g++ -std=c++23 -g -fsanitize=address -Wall -Wextra -o partners partners_weak.cpp
+$ ./partners
+Ben is there
+bye, Ben
+nobody there
+end of main
+bye, Ada
+$ echo $?
+0

@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -Wextra -o shared shared.cpp
+$ ./shared
+ada comes in: 1
+ben comes in: 2
+cleo comes in: 3
+cleo leaves: 2
+ben leaves: 1
+light off
+ada leaves: 0

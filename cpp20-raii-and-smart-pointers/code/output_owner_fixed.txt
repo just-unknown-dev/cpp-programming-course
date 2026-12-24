@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o owner owner_fixed.cpp
+$ ./owner
+ada: 95

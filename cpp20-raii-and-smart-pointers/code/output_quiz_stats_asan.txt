@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -g -fsanitize=address -o quiz_stats quiz_stats.cpp
+$ ./quiz_stats > answers.txt
+$ echo $?
+0

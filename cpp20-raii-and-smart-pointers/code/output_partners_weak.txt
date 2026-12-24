@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -Wextra -o partners partners_weak.cpp
+$ ./partners
+Ben is there
+bye, Ben
+nobody there
+end of main
+bye, Ada

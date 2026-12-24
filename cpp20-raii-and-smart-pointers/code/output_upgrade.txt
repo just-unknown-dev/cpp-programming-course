@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o upgrade upgrade.cpp
+$ ./upgrade
+95, owners: 1

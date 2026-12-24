@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o quiz quiz_raw.cpp
+$ ./quiz
+start: 3 MB
+best: 100, 99 MB
+best: 100, 194 MB
+best: 100, 290 MB
+best: 100, 386 MB

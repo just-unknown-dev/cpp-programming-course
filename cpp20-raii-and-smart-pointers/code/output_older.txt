@@ -1,0 +1,4 @@
+$ g++ -std=c++98 -o older older.cpp
+$ ./older
+winner: 95
+ada: 0

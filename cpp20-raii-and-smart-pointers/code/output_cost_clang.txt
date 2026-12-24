@@ -1,0 +1,19 @@
+$ clang++ -std=c++23 -stdlib=libc++ -O2 -c best_by_hand.cpp best_unique.cpp
+$ objcopy -O binary --only-section=.text best_by_hand.o by_hand.text
+$ objcopy -O binary --only-section=.text best_unique.o unique.text
+$ cmp by_hand.text unique.text && echo same machine code
+same machine code
+$ wc -c < unique.text
+483
+$ grep -c delete best_unique.cpp
+0
+$ nm -C best_unique.o
+0000000000000000 r .LCPI0_0
+0000000000000010 r .LCPI0_1
+0000000000000020 r .LCPI0_2
+0000000000000030 r .LCPI0_3
+0000000000000040 r .LCPI0_4
+0000000000000000 T best_of(int)
+                 U operator delete[](void*)
+                 U operator new[](unsigned long)
+                 U memset

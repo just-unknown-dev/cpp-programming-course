@@ -1,0 +1,21 @@
+$ g++ -std=c++23 -O2 -Wall -Wextra -o no_copies no_copies.cpp
+$ time ./no_copies
+9500000000
+
+real	0m0.045s
+user	0m0.043s
+sys	0m0.000s
+$ g++ -std=c++23 -O2 -Wall -Wextra -o copies copies.cpp
+$ time ./copies
+9500000000
+
+real	0m0.244s
+user	0m0.241s
+sys	0m0.001s
+$ g++ -std=c++23 -O2 -Wall -Wextra -o two_threads two_threads.cpp
+$ time ./two_threads
+9500000000
+
+real	0m1.571s
+user	0m1.563s
+sys	0m0.000s
