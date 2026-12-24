@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o reuse reuse.cpp
+$ ./reuse
+coffee     0x7ffe7840f85c
+tea        0x7ffe7840f85c

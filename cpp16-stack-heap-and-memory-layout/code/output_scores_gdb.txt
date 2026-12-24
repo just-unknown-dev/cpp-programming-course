@@ -1,0 +1,33 @@
+$ g++ -std=c++23 -g -o scores scores.cpp
+$ gdb -q scores
+Reading symbols from scores...
+(gdb) break 12
+Breakpoint 1 at 0x404611: file scores.cpp, line 12.
+(gdb) run
+Starting program: /cpp16/scores 
+warning: File "/usr/local/lib64/libstdc++.so.6.0.36-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /usr/local/lib64/libstdc++.so.6.0.36-gdb.py
+line to your configuration file "/root/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/root/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at scores.cpp:12
+12	    show("scores", &scores);
+(gdb) x/3xg &scores
+0x7fffffffe8f0:	0x000000000043e2b0	0x000000000043e2bc
+0x7fffffffe900:	0x000000000043e2bc
+(gdb) x/3dw &scores[0]
+0x43e2b0:	72	85	90
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 180] will be killed.
+
+Quit anyway? (y or n) y

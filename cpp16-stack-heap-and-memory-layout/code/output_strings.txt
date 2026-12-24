@@ -1,0 +1,7 @@
+$ g++ -std=c++23 -Wall -o strings strings.cpp
+$ ./strings
+fits       0x7ffdf6d621a0
+fits[0]    0x7ffdf6d621b0
+longer     0x7ffdf6d62180
+longer[0]  0x3cf152b0
+32 bytes, room for 15

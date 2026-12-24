@@ -1,0 +1,16 @@
+$ clang++ -std=c++23 -stdlib=libc++ -fsyntax-only -Xclang -fdump-record-layouts-complete item.cpp \
+  | grep -A5 'struct Item'
+         0 | struct Item
+         0 |   char grade
+         8 |   double price
+        16 |   int count
+           | [sizeof=24, dsize=24, align=8,
+           |  nvsize=24, nvalign=8]
+$ clang++ -std=c++23 -stdlib=libc++ -fsyntax-only -Xclang -fdump-record-layouts-complete item_sorted.cpp \
+  | grep -A5 'struct Item'
+         0 | struct Item
+         0 |   double price
+         8 |   int count
+        12 |   char grade
+           | [sizeof=16, dsize=16, align=8,
+           |  nvsize=16, nvalign=8]

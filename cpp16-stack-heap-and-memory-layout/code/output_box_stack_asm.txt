@@ -1,0 +1,13 @@
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn box_stack | sed -n "/^<work()>:/,/^\$/p"
+<work()>:
+	sub    rsp,0x48
+	pxor   xmm0,xmm0
+	mov    rdi,rsp
+	movaps XMMWORD PTR [rsp],xmm0
+	movaps XMMWORD PTR [rsp+0x10],xmm0
+	movaps XMMWORD PTR [rsp+0x20],xmm0
+	movaps XMMWORD PTR [rsp+0x30],xmm0
+	call   <use(int const*)>
+	add    rsp,0x48
+	ret
+

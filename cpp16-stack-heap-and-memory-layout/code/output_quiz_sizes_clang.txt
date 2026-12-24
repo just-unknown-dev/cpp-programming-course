@@ -1,0 +1,5 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o sizes sizes.cpp
+$ ./sizes
+One:   12 bytes
+Two:   8 bytes
+Three: 32 bytes

@@ -1,0 +1,20 @@
+$ g++ -std=c++23 -Wall -g -fsanitize=undefined -o packed packed.cpp
+$ ./packed
+packed.cpp:14:36: runtime error: reference binding to misaligned address 0x7ffdeccae16c for type 'double', which requires 8 byte alignment
+0x7ffdeccae16c: note: pointer points here
+  88 ff ff 41 7b 14 ae 47  e1 fa 23 40 03 00 00 00  0d 00 00 00 00 00 00 00  08 00 00 00 00 00 00 00
+              ^ 
+/usr/local/include/c++/16.2.0/print:164:19: runtime error: reference binding to misaligned address 0x7ffdeccae16c for type 'type', which requires 8 byte alignment
+0x7ffdeccae16c: note: pointer points here
+  88 ff ff 41 7b 14 ae 47  e1 fa 23 40 03 00 00 00  0d 00 00 00 00 00 00 00  08 00 00 00 00 00 00 00
+              ^ 
+/usr/local/include/c++/16.2.0/bits/move.h:73:36: runtime error: reference binding to misaligned address 0x7ffdeccae16c for type 'double', which requires 8 byte alignment
+0x7ffdeccae16c: note: pointer points here
+  88 ff ff 41 7b 14 ae 47  e1 fa 23 40 03 00 00 00  0d 00 00 00 00 00 00 00  08 00 00 00 00 00 00 00
+              ^ 
+/usr/local/include/c++/16.2.0/format:4531:12: runtime error: load of misaligned address 0x7ffdeccae16c for type 'double', which requires 8 byte alignment
+0x7ffdeccae16c: note: pointer points here
+  88 ff ff 41 7b 14 ae 47  e1 fa 23 40 03 00 00 00  0d 00 00 00 00 00 00 00  08 00 00 00 00 00 00 00
+              ^ 
+13 bytes
+price: 9.99

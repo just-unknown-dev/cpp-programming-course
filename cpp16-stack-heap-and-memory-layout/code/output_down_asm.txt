@@ -1,0 +1,24 @@
+$ g++ -std=c++23 -Wall -c down.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn down.o | sed -n "/^<down(int)>:/,/^\$/p"
+<down(int)>:
+	push   rbp
+	mov    rbp,rsp
+	sub    rsp,0x20
+	mov    DWORD PTR [rbp-0x14],edi
+	mov    eax,DWORD PTR [rbp-0x14]
+	mov    DWORD PTR [rbp-0x4],eax
+	lea    rdx,[rbp-0x4]
+	mov    eax,DWORD PTR [rbp-0x14]
+	mov    rsi,rdx
+	mov    edi,eax
+	call   <down(int)+0x22>
+	cmp    DWORD PTR [rbp-0x14],0x3
+	jg     <down(int)+0x35>
+	mov    eax,DWORD PTR [rbp-0x14]
+	add    eax,0x1
+	mov    edi,eax
+	call   <down(int)+0x35>
+	nop
+	leave
+	ret
+

@@ -1,0 +1,24 @@
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn box_heap | sed -n "/^<work()>:/,/^\$/p"
+<work()>:
+	sub    rsp,0x18
+	mov    edi,0x40
+	mov    QWORD PTR [rsp+0x8],rbx
+	call   <operator new(unsigned long)@plt>
+	pxor   xmm0,xmm0
+	mov    DWORD PTR [rax],0x0
+	mov    rdi,rax
+	mov    rbx,rax
+	movups XMMWORD PTR [rax+0x24],xmm0
+	movups XMMWORD PTR [rax+0x4],xmm0
+	movups XMMWORD PTR [rax+0x14],xmm0
+	movups XMMWORD PTR [rax+0x30],xmm0
+	call   <use(int const*)>
+	mov    rdi,rbx
+	mov    rbx,QWORD PTR [rsp+0x8]
+	mov    esi,0x40
+	add    rsp,0x18
+	jmp    <operator delete(void*, unsigned long)@plt>
+	mov    QWORD PTR [rsp+0x10],r14
+	mov    r14,rax
+	jmp    <work() [clone .cold]>
+

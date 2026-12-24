@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o millions millions.cpp
+$ ./millions
+240000000 bytes
+VmRSS:	  238004 kB
+$ g++ -std=c++23 -Wall -o millions millions_sorted.cpp
+$ ./millions
+160000000 bytes
+VmRSS:	  159872 kB

@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o align align.cpp
+$ ./align
+char:   1
+int:    4
+double: 8

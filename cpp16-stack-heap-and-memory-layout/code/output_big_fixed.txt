@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o big big_fixed.cpp
+$ ./big
+Let's go!
+first score: 72

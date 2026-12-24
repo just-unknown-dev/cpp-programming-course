@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o shelves_sorted shelves_sorted.cpp
+$ ./shelves_sorted
+price: byte 0
+count: byte 8
+grade: byte 12
+16 bytes in all

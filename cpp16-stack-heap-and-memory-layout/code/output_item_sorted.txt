@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o item item_sorted.cpp
+$ ./item
+16 bytes

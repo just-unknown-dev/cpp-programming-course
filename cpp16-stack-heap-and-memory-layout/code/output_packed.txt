@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -o packed packed.cpp
+$ ./packed
+13 bytes
+price: 9.99

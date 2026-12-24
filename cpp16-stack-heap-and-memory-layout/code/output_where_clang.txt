@@ -1,0 +1,11 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o where where.cpp
+$ ./where
+show()     0x5a19cb43a3e0
+visits     0x5a19cb462174
+scores[0]  0x5a1a005d42a0
+age        0x7ffc8e08882c
+$ ./where
+show()     0x583a2638a3e0
+visits     0x583a263b2174
+scores[0]  0x583a4b27b2a0
+age        0x7fff4659394c

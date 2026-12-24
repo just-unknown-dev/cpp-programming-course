@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -Wpadded -c item.cpp
+item.cpp:5:12: warning: padding struct to align 'Item::price' [-Wpadded]
+    5 |     double price;
+      |            ^~~~~
+item.cpp:3:8: warning: padding struct size to alignment boundary with 4 bytes [-Wpadded]
+    3 | struct Item {
+      |        ^~~~
+$ g++ -std=c++23 -Wpadded -c item_sorted.cpp
+item_sorted.cpp:3:8: warning: padding struct size to alignment boundary with 3 bytes [-Wpadded]
+    3 | struct Item {
+      |        ^~~~

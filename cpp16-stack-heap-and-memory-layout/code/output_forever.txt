@@ -1,0 +1,13 @@
+$ ulimit -s
+8192
+$ g++ -std=c++23 -Wall -o forever forever.cpp
+forever.cpp: In function 'void down(int)':
+forever.cpp:7:6: warning: infinite recursion detected [-Winfinite-recursion]
+    7 | void down(int level) {
+      |      ^~~~
+forever.cpp:10:9: note: recursive call
+   10 |     down(level + 1);
+      |     ~~~~^~~~~~~~~~~
+$ ./forever 2>&1 | tail -n 1
+level 174528: 0x7ffe04e08aac
+Segmentation fault (core dumped)

@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -o places places.cpp
+$ ./places
+games      0x42b244
+round      0x7ffd503f50cc
+best       0x42b248
+points     0x7ffd503f50f0
+points[0]  0x2a0802b0
+name[0]    0x7ffd503f50e0

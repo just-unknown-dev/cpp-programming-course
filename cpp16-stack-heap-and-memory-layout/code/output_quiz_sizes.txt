@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o sizes sizes.cpp
+$ ./sizes
+One:   12 bytes
+Two:   8 bytes
+Three: 40 bytes

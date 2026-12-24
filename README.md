@@ -33,6 +33,12 @@ Every command and output in the videos comes from a real run of this code in one
 | CPP14 · Undefined Behavior & Sanitizers | [`cpp14-undefined-behavior-and-sanitizers/`](cpp14-undefined-behavior-and-sanitizers/) |
 | CPP15 · Project: Text Stats CLI | [`cpp15-project-text-stats-cli/`](cpp15-project-text-stats-cli/) |
 
+### Act III · Memory & Pointers
+
+| Episode | Code |
+|---|---|
+| CPP16 · Stack, Heap & Memory Layout | [`cpp16-stack-heap-and-memory-layout/`](cpp16-stack-heap-and-memory-layout/) |
+
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 
 ## Running it

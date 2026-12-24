@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o item item.cpp
+$ ./item
+24 bytes

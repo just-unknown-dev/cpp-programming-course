@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -Wall -o scores scores.cpp
+$ ./scores
+scores     0x7ffe18700d40
+scores[0]  0x1cbc52b0
+scores: 24 bytes
+many:   24 bytes

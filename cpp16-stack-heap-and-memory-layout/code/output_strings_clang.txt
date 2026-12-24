@@ -1,0 +1,7 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o strings strings.cpp
+$ ./strings
+fits       0x7ffe723433b8
+fits[0]    0x7ffe723433b9
+longer     0x7ffe72343398
+longer[0]  0x7ffe72343399
+24 bytes, room for 22

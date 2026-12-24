@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -o sorted sorted.cpp
+$ ./sorted
+16

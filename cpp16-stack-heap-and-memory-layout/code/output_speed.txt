@@ -1,0 +1,12 @@
+$ g++ -std=c++23 -O2 -o box_stack box_stack.cpp
+$ time ./box_stack
+
+real	0m0.122s
+user	0m0.120s
+sys	0m0.000s
+$ g++ -std=c++23 -O2 -o box_heap box_heap.cpp
+$ time ./box_heap
+
+real	0m0.982s
+user	0m0.977s
+sys	0m0.004s

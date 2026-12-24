@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o ticket ticket.cpp
+$ ./ticket
+ticket 1
+ticket 2
+ticket 3

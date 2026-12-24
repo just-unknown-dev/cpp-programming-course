@@ -1,0 +1,10 @@
+box_stack 0.140
+box_heap 1.078
+box_stack 0.144
+box_heap 1.041
+box_stack 0.116
+box_heap 1.025
+box_stack 0.162
+box_heap 1.125
+box_stack 0.148
+box_heap 0.991

@@ -1,0 +1,32 @@
+$ g++ -std=c++23 -g -o shelves shelves.cpp
+$ gdb -q shelves
+Reading symbols from shelves...
+(gdb) break 12
+Breakpoint 1 at 0x40456f: file shelves.cpp, line 12.
+(gdb) run
+Starting program: /cpp16/shelves 
+warning: File "/usr/local/lib64/libstdc++.so.6.0.36-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /usr/local/lib64/libstdc++.so.6.0.36-gdb.py
+line to your configuration file "/root/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/root/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at shelves.cpp:12
+12	    std::println("grade: byte {}", offsetof(Item, grade));
+(gdb) x/24xb &item
+0x7fffffffe900:	0x41	0x9b	0xbd	0xf7	0xff	0x7f	0x00	0x00
+0x7fffffffe908:	0x7b	0x14	0xae	0x47	0xe1	0xfa	0x23	0x40
+0x7fffffffe910:	0x03	0x00	0x00	0x00	0xb4	0xb5	0xb6	0xb7
+(gdb) quit
+A debugging session is active.
+
+	Inferior 1 [process 249] will be killed.
+
+Quit anyway? (y or n) y

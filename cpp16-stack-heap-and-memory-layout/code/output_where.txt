@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -Wall -o where where.cpp
+$ ./where
+show()     0x404556
+visits     0x42b23c
+scores[0]  0x3bbff2b0
+age        0x7fff07027818
+$ ./where
+show()     0x404556
+visits     0x42b23c
+scores[0]  0x54f02b0
+age        0x7ffeb1bc10a8

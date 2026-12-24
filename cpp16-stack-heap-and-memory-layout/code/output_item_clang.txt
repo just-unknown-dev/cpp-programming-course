@@ -1,0 +1,6 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o item item.cpp
+$ ./item
+24 bytes
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -o item item_sorted.cpp
+$ ./item
+16 bytes
