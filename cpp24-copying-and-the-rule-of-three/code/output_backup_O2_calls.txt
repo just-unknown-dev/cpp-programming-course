@@ -1,0 +1,4 @@
+$ nm -C backup | grep -c "operator new\[\]"
+0
+$ nm -C backup | grep -c "operator delete\[\]"
+0

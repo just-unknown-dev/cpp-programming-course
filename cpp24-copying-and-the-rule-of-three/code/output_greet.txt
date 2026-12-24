@@ -1,0 +1,17 @@
+$ g++ -std=c++23 -Wall -Wextra -o greet greet.cpp
+$ ./greet
+Ada: hello
+Ben: hello
+Ada: copied
+Ada: copied
+welcome, Ada
+Ada: goodbye
+Ada: goodbye
+Ben: copied
+Ben: copied
+welcome, Ben
+Ben: goodbye
+Ben: goodbye
+main is done
+Ben: goodbye
+Ada: goodbye

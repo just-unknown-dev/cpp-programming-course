@@ -50,6 +50,7 @@ Every command and output in the videos comes from a real run of this code in one
 |---|---|
 | CPP22 · Structs & Classes: Your Own Types | [`cpp22-structs-and-classes/`](cpp22-structs-and-classes/) |
 | CPP23 · Constructors, Destructors & Object Lifetime | [`cpp23-constructors-and-destructors/`](cpp23-constructors-and-destructors/) |
+| CPP24 · Copying Objects & the Rule of Three | [`cpp24-copying-and-the-rule-of-three/`](cpp24-copying-and-the-rule-of-three/) |
 
 The course is mapped at 52 episodes in seven acts and a finale; each episode's folder is added here when the episode comes out. Each folder has a `README.md` with the episode's practice problems and interview question, and a `code/` folder with every program and its saved runs.
 

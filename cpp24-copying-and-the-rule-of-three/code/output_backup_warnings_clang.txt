@@ -1,0 +1,8 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Wall -Wextra -Wdeprecated-copy-dtor -o backup backup.cpp
+backup.cpp:7:5: warning: definition of implicit copy constructor for 'Scores' is deprecated because it has a user-provided destructor [-Wdeprecated-copy-with-user-provided-dtor]
+    7 |     ~Scores() { delete[] data_; }
+      |     ^
+backup.cpp:21:21: note: in implicit copy constructor for 'Scores' first required here
+   21 |     Scores backup = scores;
+      |                     ^
+1 warning generated.

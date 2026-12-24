@@ -1,0 +1,10 @@
+by_value 1930.7
+by_reference 0.0
+by_value 1536.3
+by_reference 0.0
+by_value 1507.8
+by_reference 0.0
+by_value 1521.5
+by_reference 0.0
+by_value 1428.1
+by_reference 0.0

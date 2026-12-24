@@ -1,0 +1,16 @@
+$ g++ -std=c++23 -O2 -o bytes bytes.cpp
+$ objdump -d -C -M intel --no-addresses --no-show-raw-insn bytes | sed -n "/^<copy_.*>:/,/^\$/p"
+<copy_scores(Scores const&)>:
+	movdqu xmm0,XMMWORD PTR [rsi]
+	mov    rax,rdi
+	movups XMMWORD PTR [rdi],xmm0
+	ret
+	nop    DWORD PTR [rax+rax*1+0x0]
+
+<copy_level(Level const&)>:
+	sub    rsp,0x8
+	mov    edx,0xfa0
+	call   <memcpy@plt>
+	add    rsp,0x8
+	ret
+

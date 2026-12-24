@@ -1,0 +1,7 @@
+$ clang++ -std=c++23 -stdlib=libc++ -Xclang -fdump-record-layouts -fsyntax-only bytes.cpp | grep -A 5 '0 | class Scores'
+         0 | class Scores
+         0 |   int size_
+         8 |   int * data_
+           | [sizeof=16, dsize=16, align=8,
+           |  nvsize=16, nvalign=8]
+

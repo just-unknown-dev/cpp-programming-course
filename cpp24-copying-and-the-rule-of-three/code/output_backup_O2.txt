@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -O2 -o backup backup.cpp
+$ ./backup
+backup: 40

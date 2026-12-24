@@ -1,0 +1,4 @@
+g++ | backup: 40 | free(): double free detected in tcache 2 | Aborted (core dumped)
+g++ -O2 | backup: 40
+clang++ | backup: 40 | free(): double free detected in tcache 2 | Aborted (core dumped)
+clang++ -O2 | backup: 40

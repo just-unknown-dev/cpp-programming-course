@@ -1,0 +1,27 @@
+$ g++ -std=c++23 -g -fsanitize=address -o backup backup.cpp
+$ ./backup
+backup: 40
+=================================================================
+==60==ERROR: AddressSanitizer: attempting double-free on 0x727eb65e0010 in thread T0:
+    #0 0x765eb7a7df8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x000000407891 in Scores::~Scores() /cpp24/backup.cpp:7
+    #2 0x000000404951 in main /cpp24/backup.cpp:24
+    #3 0x765eb73beca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x765eb73bed64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x000000404650 in _start (/cpp24/backup+0x404650)
+
+0x727eb65e0010 is located 0 bytes inside of 12-byte region [0x727eb65e0010,0x727eb65e001c)
+freed by thread T0 here:
+    #0 0x765eb7a7df8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x000000407891 in Scores::~Scores() /cpp24/backup.cpp:7
+    #2 0x000000404945 in main /cpp24/backup.cpp:24
+    #3 0x765eb73beca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x765eb7a7d59f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x000000407796 in Scores::Scores(int) /cpp24/backup.cpp:6
+    #2 0x0000004047c0 in main /cpp24/backup.cpp:19
+    #3 0x765eb73beca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: double-free /cpp24/backup.cpp:7 in Scores::~Scores()
+==60==ABORTING

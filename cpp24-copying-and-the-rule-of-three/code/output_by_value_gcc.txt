@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -c by_value.cpp
+by_value.cpp:8:5: error: invalid constructor; you probably meant 'Scores (const Scores&)'
+    8 |     Scores(Scores other)
+      |     ^~~~~~
+by_value.cpp:9:29: error: expected unqualified-id before ',' token
+    9 |         : size_{other.size_}, data_{new int[other.size_]} {
+      |                             ^
+by_value.cpp:9:59: error: expected unqualified-id before '{' token
+    9 |         : size_{other.size_}, data_{new int[other.size_]} {
+      |                                                           ^

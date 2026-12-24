@@ -1,0 +1,8 @@
+$ g++ -std=c++23 -Wall -Wextra -Wdeprecated-copy-dtor -o backup backup.cpp
+backup.cpp: In function 'int main()':
+backup.cpp:21:21: warning: implicitly-declared 'constexpr Scores::Scores(const Scores&)' is deprecated [-Wdeprecated-copy-dtor]
+   21 |     Scores backup = scores;
+      |                     ^~~~~~
+backup.cpp:7:5: note: because 'Scores' has user-provided 'Scores::~Scores()'
+    7 |     ~Scores() { delete[] data_; }
+      |     ^

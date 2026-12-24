@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -o older older_inside.cpp
+/usr/bin/ld: /tmp/cceMqg45.o: in function `Scores::twin() const':
+older_inside.cpp:(.text._ZNK6Scores4twinEv[_ZNK6Scores4twinEv]+0x1f): undefined reference to `Scores::Scores(Scores const&)'
+collect2: error: ld returned 1 exit status

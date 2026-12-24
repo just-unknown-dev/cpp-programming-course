@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -Wall -Wextra -o player player.cpp
+$ ./player
+ada: 0 lives
+backup: 3 lives

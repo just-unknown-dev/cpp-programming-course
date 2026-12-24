@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -g -fsanitize=address -o restore restore_self.cpp
+$ ./restore
+restored: 95
+and again: -1094795586

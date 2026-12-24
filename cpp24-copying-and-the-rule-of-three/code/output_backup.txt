@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o backup backup.cpp
+$ ./backup
+backup: 40
+free(): double free detected in tcache 2
+Aborted (core dumped)

@@ -1,0 +1,27 @@
+$ g++ -std=c++23 -g -fsanitize=address -o board board.cpp
+$ ./board
+....X....
+=================================================================
+==338==ERROR: AddressSanitizer: attempting double-free on 0x77efaffe0010 in thread T0:
+    #0 0x7bcfb13f3f8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x0000004076bd in Board::~Board() /cpp24/board.cpp:9
+    #2 0x000000404810 in main /cpp24/board.cpp:25
+    #3 0x7bcfb0d34ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x7bcfb0d34d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x000000404640 in _start (/cpp24/board+0x404640)
+
+0x77efaffe0010 is located 0 bytes inside of 9-byte region [0x77efaffe0010,0x77efaffe0019)
+freed by thread T0 here:
+    #0 0x7bcfb13f3f8f in operator delete[](void*) (/usr/local/lib64/libasan.so.8+0x125f8f)
+    #1 0x0000004076bd in Board::~Board() /cpp24/board.cpp:9
+    #2 0x000000404804 in main /cpp24/board.cpp:25
+    #3 0x7bcfb0d34ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+previously allocated by thread T0 here:
+    #0 0x7bcfb13f359f in operator new[](unsigned long) (/usr/local/lib64/libasan.so.8+0x12559f)
+    #1 0x0000004075cb in Board::Board() /cpp24/board.cpp:6
+    #2 0x00000040478c in main /cpp24/board.cpp:21
+    #3 0x7bcfb0d34ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: double-free /cpp24/board.cpp:9 in Board::~Board()
+==338==ABORTING

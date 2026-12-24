@@ -1,0 +1,6 @@
+$ g++ -std=c++23 -O2 -Wall -Wextra -o by_value by_value.cpp
+$ ./by_value
+sum 9500, 1771.5 ms
+$ g++ -std=c++23 -O2 -Wall -Wextra -o by_reference by_reference.cpp
+$ ./by_reference
+sum 9500, 0.0 ms

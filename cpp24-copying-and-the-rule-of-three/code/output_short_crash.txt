@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -o crash crash.cpp
+$ ./crash
+so far, so good
+free(): double free detected in tcache 2
+Aborted (core dumped)

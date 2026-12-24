@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -Wextra -o backup backup_deep.cpp
+$ ./backup
+backup: 95

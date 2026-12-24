@@ -1,0 +1,13 @@
+$ g++ -std=c++23 -Wall -Wextra -o pushes pushes.cpp
+$ ./pushes
+Ada: hello
+Ben: hello
+Ada: copied
+Ben: copied
+Ada: copied
+Ada: goodbye
+main is done
+Ada: goodbye
+Ben: goodbye
+Ben: goodbye
+Ada: goodbye

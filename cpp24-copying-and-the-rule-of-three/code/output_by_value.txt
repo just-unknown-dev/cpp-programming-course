@@ -1,0 +1,6 @@
+$ clang++ -std=c++23 -stdlib=libc++ -c by_value.cpp
+by_value.cpp:8:19: error: copy constructor must pass its first argument by reference
+    8 |     Scores(Scores other)
+      |                   ^
+      |                   const &
+1 error generated.

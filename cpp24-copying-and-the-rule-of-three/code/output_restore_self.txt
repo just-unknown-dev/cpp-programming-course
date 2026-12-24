@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Wall -Wextra -o restore restore_self.cpp
+$ ./restore
+restored: 95
+and again: 14742
+$ ./restore
+restored: 95
+and again: 233493
+$ ./restore
+restored: 95
+and again: 233584

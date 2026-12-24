@@ -1,0 +1,3 @@
+$ g++ -std=c++23 -Wall -o fixed fixed.cpp
+$ ./fixed
+so far, so good

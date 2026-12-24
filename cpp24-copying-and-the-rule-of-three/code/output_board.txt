@@ -1,0 +1,5 @@
+$ g++ -std=c++23 -Wall -Wextra -o board board.cpp
+$ ./board
+....X....
+free(): double free detected in tcache 2
+Aborted (core dumped)

@@ -1,0 +1,9 @@
+$ g++ -std=c++23 -Wall -Wextra -o restore restore.cpp
+restore.cpp: In function 'int main()':
+restore.cpp:31:14: warning: implicitly-declared 'constexpr Scores& Scores::operator=(const Scores&)' is deprecated [-Wdeprecated-copy]
+   31 |     scores = backup;
+      |              ^~~~~~
+restore.cpp:8:5: note: because 'Scores' has user-provided 'Scores::Scores(const Scores&)'
+    8 |     Scores(const Scores& other)
+      |     ^~~~~~
+$ g++ -std=c++23 -Wall -o restore restore.cpp

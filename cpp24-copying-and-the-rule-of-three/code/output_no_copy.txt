@@ -1,0 +1,11 @@
+$ g++ -std=c++23 -c no_copy.cpp
+no_copy.cpp: In function 'int main()':
+no_copy.cpp:25:21: error: use of deleted function 'Scores::Scores(const Scores&)'
+   25 |     Scores backup = scores;
+      |                     ^~~~~~
+no_copy.cpp:8:5: note: declared here
+    8 |     Scores(const Scores&) = delete;
+      |     ^~~~~~
+no_copy.cpp:25:21: note: use '-fdiagnostics-all-candidates' to display considered candidates
+   25 |     Scores backup = scores;
+      |                     ^~~~~~

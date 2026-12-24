@@ -1,0 +1,4 @@
+$ g++ -std=c++23 -g -fsanitize=address,undefined -o scores scores_vector.cpp
+$ ./scores
+restored: 95
+and again: 95
